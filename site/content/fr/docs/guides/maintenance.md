@@ -6,7 +6,7 @@ weight: 80
 translationKey: xoa-manual-maintenance
 aliases: ["/fr/docs/xoa-hl/maintenance/"]
 translationStatus: reviewed
-sourceRevision: sha256:6dbeb2daa12ade4de1757eb7f046514c424d391007c4d3608d937592e4be24aa
+sourceRevision: sha256:2dcc6af1cfef044e565c40fe1502a42c9b54e0bcca37aac09710e4b31142e73f
 glossaryTerms: ["appliance", "backup", "host", "vm"]
 ---
 
@@ -60,6 +60,8 @@ Pour un mode planifié :
 2. Réglez la **Fréquence**, le **Jour** pour une planification hebdomadaire et l’**Heure de début locale**. L’exécution démarre à cette heure, sans délai aléatoire.
 3. Sélectionnez **Enregistrer les paramètres de mise à jour automatique**.
 4. Vérifiez les réglages enregistrés, ainsi que la liste des timers donnée par `systemctl list-timers 'xoa-hl-*'`.
+
+{{< screenshot src="guides/xoa-hl-updates.png" alt="Settings, XOA-HL Updates : canal de mise à jour, Check for update et le mode de mise à jour automatique" >}}
 
 Dans **Canal de mise à jour**, gardez **Stable** pour la maintenance habituelle. **Test** ajoute des paquets candidats : utilisez-le seulement sur une appliance de test jetable. Changer de canal n’installe rien et ne rétrograde pas un paquet candidat déjà installé.
 

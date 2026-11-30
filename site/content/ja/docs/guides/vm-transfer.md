@@ -6,7 +6,7 @@ weight: 43
 translationKey: xoa-manual-vm-transfer
 aliases: ["/ja/docs/xoa-hl/vm-transfer/"]
 translationStatus: reviewed
-sourceRevision: sha256:a95dc05d2a95272694c8c3464abe3919622f51e2373f53279059891031d46710
+sourceRevision: sha256:ff5a6d873222c2c83fc1bf3f90891bc9441cca534577d8dd56f556476d5464f5
 glossaryTerms: ["vm", "host", "pool", "sr", "snapshot", "backup"]
 ---
 
@@ -78,6 +78,8 @@ XVA には VM のディスクと構成が含まれます。中のデータと同
 5. インポートした VM は停止したままにします。ID を記録してください。名前が同じでも、元の VM とは別のオブジェクトです。混同しないよう名前を変更します。
 6. 初回起動の前に**ネットワーク**を開き、[すべての仮想インターフェースを削除](/docs/guides/storage-networks/)するか、確認済みの外部隔離を用意します。コピーには、元の VM と同じゲスト OS、IP 設定、ホスト名、認証情報、アプリケーションの識別情報が含まれます。
 7. コピーを起動し、コンソールと記録したテストデータを確認します。
+
+{{< screenshot src="guides/import-vm.png" alt="Import ページ：インポート先のプールと SR、XVA ファイルのドロップ領域" >}}
 
 インターフェースの MAC アドレスが、同じ VM の別のインターフェースや実行中の VM のインターフェースと重複している場合、XO は VM の起動を拒否します。エラーコードは `DUPLICATED_MAC_ADDRESS` です。強制起動はせず、先にインターフェースを削除または隔離してください。
 

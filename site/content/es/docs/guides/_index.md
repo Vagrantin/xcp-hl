@@ -1,14 +1,14 @@
 ---
-title: "Manual de XOA-HL"
+title: "Guías"
 weight: 2
 translationKey: xoa-manual-home
 aliases: ["/es/docs/xoa-hl/"]
 translationStatus: reviewed
-sourceRevision: sha256:9690e24c060de4d8fcc693f5a8507c57cce56c189f0a4c0c5abd9829f4c4abae
+sourceRevision: sha256:9f0c374234b1f093c651a057c7bcaa0a91aae660df77ee02a711286a3d18cf33
 glossaryTerms: ["appliance", "backup", "host", "pool", "snapshot", "sr", "vm", "xo-lite"]
 ---
 
-XOA-HL es el dispositivo virtual, una máquina virtual lista para usar, que ejecuta Xen Orchestra. Desde el navegador permite administrar sus hosts XCP-HL y sus máquinas virtuales. Este manual explica cómo configurarlo, ejecutar VM, protegerlas y mantenerlo todo actualizado.
+XOA-HL es el appliance, una máquina virtual lista para usar, que ejecuta Xen Orchestra. Desde el navegador permite administrar sus hosts XCP-hl y sus máquinas virtuales. Estas guías explican cómo configurarlo, ejecutar VM, protegerlas y mantenerlo todo actualizado.
 
 {{< callout type="info" >}}
 **Aplicable a** XOA-HL `v5.113.2_e281c536-ce40` (Xen Orchestra 5.113.2). Estas guías siguen el código publicado, pero todavía no se han probado de principio a fin en un laboratorio. Practique primero con VM de prueba.
@@ -24,7 +24,7 @@ XOA-HL es el dispositivo virtual, una máquina virtual lista para usar, que ejec
   {{< card link="backup-restore/" title="3. Copia de seguridad y restauración" subtitle="Cree una copia de seguridad de la VM y compruebe que una copia restaurada funciona." >}}
 {{< /cards >}}
 
-¿Todavía no lo ha desplegado? Primero [despliega XOA-HL desde XO Lite](/docs/start/#start-deploy-xoa). Para comprender la relación entre el host, XO Lite y el dispositivo virtual, lea la [descripción de la arquitectura](/docs/start/#start-architecture).
+¿Todavía no lo ha desplegado? Primero [despliega XOA-HL desde XO Lite](/docs/start/#start-deploy-xoa). Para comprender la relación entre el host, XO Lite y el appliance, lea la [descripción de la arquitectura](/docs/start/#start-architecture).
 
 ## Máquinas virtuales {#virtual-machines}
 
@@ -62,7 +62,7 @@ XOA-HL es el dispositivo virtual, una máquina virtual lista para usar, que ejec
 
 ## Mantener XOA-HL en funcionamiento {#keep-xoa-hl-running}
 
-- [Actualizar el dispositivo virtual](/docs/guides/updates/#updating-xoa-hl-the-appliance) y [actualizar el host](/docs/guides/updates/#updating-xcp-hl-the-host).
+- [Actualizar el appliance](/docs/guides/updates/#updating-xoa-hl-the-appliance) y [actualizar el host](/docs/guides/updates/#updating-xcp-hl-the-host).
 - [Planificar el mantenimiento y comprobar el resultado](/docs/guides/maintenance/).
 - [Exportar la configuración de XO](/docs/guides/configuration-backup/).
 - [Crear una copia de seguridad de los metadatos del pool](/docs/guides/configuration-backup/#pool-metadata).
@@ -81,4 +81,4 @@ XOA-HL es el dispositivo virtual, una máquina virtual lista para usar, que ejec
 
 La interfaz de XOA-HL y esta documentación tienen ajustes de idioma independientes. Utilice el selector de la parte superior de esta página para cambiar el idioma de la documentación. El [estado de revisión de las páginas](/docs/guides/translation-status/) indica qué páginas se han revisado.
 
-[Comunica un problema de documentación](https://github.com/Vagrantin/xcp-hl/issues/new?title=Documentation%3A%20XOA-HL%20manual). Incluya la dirección de la página, el paso que necesita corregirse y la versión de su dispositivo virtual. Nunca incluya contraseñas ni datos privados.
+[Comunica un problema de documentación](https://github.com/Vagrantin/xcp-hl/issues/new?title=Documentation%3A%20Guides). Incluya la dirección de la página, el paso que necesita corregirse y la versión de su appliance. Nunca incluya contraseñas ni datos privados.

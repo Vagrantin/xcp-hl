@@ -6,25 +6,25 @@ weight: 20
 translationKey: xoa-manual-create-vm
 aliases: ["/es/docs/xoa-hl/create-vm/"]
 translationStatus: reviewed
-sourceRevision: sha256:7ad93b382e01b5bcf49985b7bfa1aca1a167efcea5adc982557deeaf736346b8
+sourceRevision: sha256:351e2a10de00b66638803a6bddf96a041e2f7a4c74e7afb803962716d283c5fc
 glossaryTerms: ["backup", "host", "pool", "snapshot", "sr", "vm"]
 ---
 
 Cree una pequeña VM de prueba, instale su sistema operativo y compruebe que arranca desde su propio disco virtual.
 
 {{< callout type="info" >}}
-**Aplicable a** la imagen `xoa-image-20261027-ca44911`, el paquete `v5.113.2_e281c536-ce47` (Xen Orchestra 5.113.2). Probado en un dispositivo virtual de laboratorio el 27 de octubre de 2026 con un invitado Linux; otros sistemas invitados necesitan sus propias pruebas. Los tamaños siguientes son ejemplos, no una lista de sistemas admitidos. Recompilada el 27 de octubre de 2026 con la corrección de aprovisionamiento de `build-xoa-hl@fa0c987`. Consulte [cómo identificar el archivo corregido](/docs/guides/first-login/#identify-the-rebuilt-image). Los resultados de exportación/importación y de creación de VM registrados en [#315](https://github.com/Vagrantin/xcp-hl/pull/315) son anteriores a esta recompilación. Aquí no consta ninguna repetición de esas pruebas con el archivo recompilado.
+**Aplicable a** la imagen `xoa-image-20261027-ca44911`, el paquete `v5.113.2_e281c536-ce47` (Xen Orchestra 5.113.2). Probado en un appliance de laboratorio el 27 de octubre de 2026 con un invitado Linux; otros sistemas invitados necesitan sus propias pruebas. Los tamaños siguientes son ejemplos, no una lista de sistemas admitidos. Recompilada el 27 de octubre de 2026 con la corrección de aprovisionamiento de `build-xoa-hl@fa0c987`. Consulte [cómo identificar el archivo corregido](/docs/guides/first-login/#identify-the-rebuilt-image). Los resultados de exportación/importación y de creación de VM registrados en [#315](https://github.com/Vagrantin/xcp-hl/pull/315) son anteriores a esta recompilación. Aquí no consta ninguna repetición de esas pruebas con el archivo recompilado.
 {{< /callout >}}
 
 ## Antes de empezar {#before-you-begin}
 
 - [Inicie sesión y conecte el host](/docs/guides/first-login/). Esta guía utiliza una cuenta de administrador de XOA-HL.
 - Descargue una ISO de instalación del proveedor del sistema operativo. Compruébela con la suma de comprobación publicada por el proveedor.
-- Localice dos tipos de almacenamiento: un **SR de ISO** para los medios de instalación y un **SR con escritura** con espacio libre para los discos de las VM. No todos los hosts tienen la [biblioteca ISO de XCP-HL](/docs/features/#iso-storage).
+- Localice dos tipos de almacenamiento: un **SR de ISO** para los medios de instalación y un **SR con escritura** con espacio libre para los discos de las VM. No todos los hosts tienen la [biblioteca ISO de XCP-hl](/docs/features/#iso-storage).
 - ¿Necesita un SR nuevo para los discos de las VM? Primero [crea almacenamiento NFS en una exportación vacía y dedicada](/docs/guides/storage-networks/#nfs-vm-storage). Vuelva a sus comprobaciones de disco cuando esta VM esté instalada.
 - Elija una red de invitados que proporcione al instalador el acceso que necesita. Deje suficiente memoria y almacenamiento del host para XOA-HL y las demás VM.
 
-Administre la VM desde su **navegador**. El sistema operativo se instala en la **consola de la nueva VM**, nunca en el host XCP-HL ni en el dispositivo virtual XOA-HL.
+Administre la VM desde su **navegador**. El sistema operativo se instala en la **consola de la nueva VM**, nunca en el host XCP-hl ni en el appliance XOA-HL.
 
 ## 1. Obtener la ISO de instalación {#1-get-the-installer-iso}
 
@@ -37,11 +37,15 @@ La carga desde el navegador solo funciona si el SR de ISO acepta archivos nuevos
 3. Compruebe el nombre del archivo y el destino. Seleccione **Import** y espere a que termine.
 4. Abra la lista de discos del SR de destino y compruebe que la ISO está presente. No continúe con una carga incompleta.
 
+{{< screenshot src="guides/iso-library.png" alt="La pestaña Disks de la biblioteca ISO, con una ISO de instalación subida" >}}
+
 Si no aparece un SR de ISO adecuado, configúralo primero. Importar una ISO al almacenamiento normal de discos de VM no lo convierte en una biblioteca ISO.
 
 ## 2. Crear la VM {#2-create-the-vm}
 
 Abra **New → VM** (`/#/vms/new`) y seleccione su **pool**. Elija una plantilla que permita instalar su sistema operativo, no una plantilla que ya contenga un sistema instalado.
+
+{{< screenshot src="guides/new-vm.png" alt="El formulario New VM: plantilla, CPU y memoria, medio de instalación, red y disco" >}}
 
 Asigne a la VM un nombre claro, como `lab-first-vm`. Los siguientes tamaños sirven para un pequeño sistema Linux de prueba, siempre que cumplan los requisitos del proveedor:
 
@@ -68,8 +72,10 @@ Para los controles de la consola o una pantalla vacía o bloqueada, consulte [Us
 3. Cuando el instalador pida un disco de destino, compruebe que sea el **disco virtual de la nueva VM** (20 GiB en este ejemplo). Si el disco ya contiene datos, deténgase y compruebe que ha seleccionado la VM correcta.
 4. Cuando termine la instalación, abra la pestaña **Disks** de la VM y expulse la ISO de instalación de la unidad de CD virtual. Reinicie el invitado normalmente y compruebe que arranca desde su disco virtual.
 
+{{< screenshot src="guides/vm-console.png" alt="La pestaña Console de una VM, con el aviso de inicio de sesión del invitado" >}}
+
 {{< callout type="warning" >}}
-Trabaje únicamente en la nueva VM de prueba. Formatear un disco o forzar un apagado puede provocar pérdida de datos. Si el invitado responde, utilice su apagado o reinicio normal. Nunca detenga el dispositivo virtual XOA-HL ni el host para reiniciar un invitado.
+Trabaje únicamente en la nueva VM de prueba. Formatear un disco o forzar un apagado puede provocar pérdida de datos. Si el invitado responde, utilice su apagado o reinicio normal. Nunca detenga el appliance XOA-HL ni el host para reiniciar un invitado.
 {{< /callout >}}
 
 ## 4. Comprobar el resultado {#4-check-the-result}

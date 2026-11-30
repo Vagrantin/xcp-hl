@@ -6,14 +6,14 @@ weight: 30
 translationKey: xoa-manual-backup-restore
 aliases: ["/es/docs/xoa-hl/backup-restore/"]
 translationStatus: reviewed
-sourceRevision: sha256:1086c300f289c6bf85166266f4e7aac3092d477f4500f32b042493af06b7a089
+sourceRevision: sha256:0acd1e7e391e397d04b996dafa08f53e3be2266751000b6fb9a66328bd125cdf
 glossaryTerms: ["appliance", "backup", "host", "snapshot", "sr", "vm"]
 ---
 
 Protege su VM de prueba con una copia de seguridad completa en un almacenamiento independiente. Después restaure una copia y compruebe que sus datos sean utilizables. Un trabajo de copia de seguridad correcto es solo la mitad de la prueba: la restauración la completa.
 
 {{< callout type="info" >}}
-**Aplicable a** XOA-HL `v5.113.2_e281c536-ce47` (Xen Orchestra 5.113.2), imagen `xoa-image-20261027-ca44911`. Probado en un dispositivo virtual de laboratorio el 27 de octubre de 2026 con un remoto NFS y una copia completa. Otros remotos y modos de copia de seguridad necesitan sus propias pruebas.
+**Aplicable a** XOA-HL `v5.113.2_e281c536-ce47` (Xen Orchestra 5.113.2), imagen `xoa-image-20261027-ca44911`. Probado en un appliance de laboratorio el 27 de octubre de 2026 con un remoto NFS y una copia completa. Otros remotos y modos de copia de seguridad necesitan sus propias pruebas.
 {{< /callout >}}
 
 Las secciones 1 a 5 constituyen el tutorial: una copia completa en NFS y una restauración segura. Las secciones posteriores son pruebas opcionales que se apoyan en él: programaciones y retención, copias incrementales, recuperación de un archivo, una copia DR en otro pool y un remoto SMB.
@@ -21,17 +21,17 @@ Las secciones 1 a 5 constituyen el tutorial: una copia completa en NFS y una res
 ## Antes de empezar {#before-you-begin}
 
 - [Cree e instale una VM de prueba](/docs/guides/create-vm/). Utilice una cuenta de administrador de XOA-HL: las páginas de copia de seguridad la requieren en esta versión.
-- Obtenga una exportación NFS en un sistema de copia de seguridad independiente, no en el almacenamiento que contiene la VM o el dispositivo virtual. El dispositivo virtual debe poder acceder a ella y crear, leer y eliminar archivos. Pida al administrador del almacenamiento el servidor, la ruta de exportación y las opciones de montaje necesarias.
+- Obtenga una exportación NFS en un sistema de copia de seguridad independiente, no en el almacenamiento que contiene la VM o el appliance. El appliance debe poder acceder a ella y crear, leer y eliminar archivos. Pida al administrador del almacenamiento el servidor, la ruta de exportación y las opciones de montaje necesarias.
 - Compruebe el espacio libre en tres lugares: el destino de copia de seguridad, el SR de la VM (para instantáneas temporales) y el SR con escritura que recibirá los discos restaurados. Deje espacio para la retención configurada más una ejecución adicional. Los tamaños comprimidos no están garantizados.
 - En el invitado, cree un pequeño archivo inocuo y anote su contenido o suma de comprobación. Después apáguelo normalmente y compruebe que la VM esté detenida. No se garantiza que una copia de una VM en ejecución sea coherente para sus aplicaciones.
 - Reserve recursos para una segunda VM. La copia restaurada permanece detenida hasta **eliminar todas sus interfaces de red virtuales (NIC)**. Esta prueba solo utiliza la consola, por lo que la copia no necesita red.
 
-Administre las copias de seguridad desde el **navegador**. Cree y compruebe el archivo de muestra **dentro del invitado**. No necesita una consola en el host ni en el dispositivo virtual.
+Administre las copias de seguridad desde el **navegador**. Cree y compruebe el archivo de muestra **dentro del invitado**. No necesita una consola en el host ni en el appliance.
 
 ## 1. Añadir el destino de copia de seguridad {#1-add-the-backup-destination}
 
 1. Abra **Settings → Remotes** (`/#/settings/remotes`). Reutilice un remoto adecuado que ya haya comprobado o cree uno llamado `lab-backup-nfs`.
-2. Elija **NFS** e introduzca el servidor y la ruta de exportación del administrador del almacenamiento, junto con las opciones de montaje necesarias. Conserve los valores predeterminados de los campos avanzados salvo que su almacenamiento necesite un cambio. No utilice una carpeta local dentro del dispositivo virtual.
+2. Elija **NFS** e introduzca el servidor y la ruta de exportación del administrador del almacenamiento, junto con las opciones de montaje necesarias. Conserve los valores predeterminados de los campos avanzados salvo que su almacenamiento necesite un cambio. No utilice una carpeta local dentro del appliance.
 3. Guarde el remoto, habilítelo si es necesario y ejecute **Test your remote**. Lea cualquier error de conexión o de prueba antes de continuar.
 
 **Comprobación:** el remoto está habilitado, su prueba tiene éxito y no aparece ningún error de conexión. Esto demuestra el acceso, no que se pueda restaurar una copia de una VM.
@@ -45,6 +45,8 @@ Administre las copias de seguridad desde el **navegador**. Cree y compruebe el a
 5. Añada una programación. Establezca **Backup retention** en `2`, elija una zona horaria explícita como `Asia/Tokyo` y compruebe la vista previa de las próximas ejecuciones. La retención es el número de copias conservadas para esta programación, no un número de días.
 6. Deshabilite esta programación en la tabla de programaciones antes de guardar el trabajo. Ejecutará esta primera copia manualmente. La programación permanece deshabilitada hasta [Probar las programaciones y la retención](#backup-schedules).
 7. Guarde y compruebe después el resumen: una VM, el remoto correcto y una programación deshabilitada. No cambie los ajustes avanzados de copia para esta primera prueba.
+
+{{< screenshot src="guides/backup-new.png" alt="Backup, New: el nombre del trabajo, las VM que se copian, los modos de copia y las programaciones" >}}
 
 {{< callout type="warning" >}}
 La retención puede eliminar copias anteriores en ejecuciones posteriores. Utilice un destino dedicado al laboratorio y nunca reduzca la retención de un trabajo de producción para seguir este ejemplo. Una instantánea conservada en el propio SR de la VM no es una copia de seguridad independiente.
@@ -103,7 +105,7 @@ Esta prueba habilita la programación del trabajo de laboratorio, observa tres e
 
 - Con **Delete first** desactivado, una ejecución escribe la nueva copia antes de eliminar las anteriores. Si falla la eliminación, puede aparecer como fallida aunque exista la nueva copia. Compruebe los puntos reales antes de repetirla y pruebe una restauración antes de confiar en un punto.
 - La retención cuenta copias por VM, por modo y por **identificador de programación en cada remoto**. No cuenta días, nombres ni archivos. Otra programación conserva sus propios puntos. Una programación eliminada y recreada recibe un identificador nuevo, por lo que sus copias antiguas no se incorporan a la nueva política.
-- Una ejecución que empieza mientras el mismo trabajo sigue activo puede ser rechazada. Las ejecuciones perdidas mientras el dispositivo virtual estaba apagado no se recuperan después.
+- Una ejecución que empieza mientras el mismo trabajo sigue activo puede ser rechazada. Las ejecuciones perdidas mientras el appliance estaba apagado no se recuperan después.
 - Deshabilitar, editar o eliminar un trabajo no cancela una copia en ejecución.
 
 **Si falta una ejecución o falla**, guarde los identificadores del trabajo, la programación y el remoto, las horas esperadas y reales, el error y la lista de puntos de restauración. Hasta conocer el estado, suponga que todavía puede empezar una ejecución automática. Compruebe que el servidor esté operativo y su reloj sea correcto; después, el estado habilitado, la selección de VM, el acceso al remoto y el espacio libre. Una vez corregido, ejecute el trabajo manualmente una vez sin nada más en ejecución, compruebe el nuevo punto y pruebe una restauración antes de volver a habilitar la programación.
@@ -189,7 +191,7 @@ Si falla un paso, guarde las pruebas y detén las siguientes ejecuciones de copi
 
 **Antes de empezar**
 
-- Utilice una VM de prueba en el pool A y un segundo pool de prueba B administrado por el mismo dispositivo virtual XOA-HL.
+- Utilice una VM de prueba en el pool A y un segundo pool de prueba B administrado por el mismo appliance XOA-HL.
 - Pida al propietario del pool B un SR dedicado con escritura, `lab-dr-sr`, con espacio para dos copias completas y un clon. Debe estar en un almacenamiento diferente del pool A y no debe ser una biblioteca ISO. Anote los UUID de ambos pools y SR, el espacio libre y qué hosts pueden acceder al SR.
 - Conserve la copia NFS independiente del tutorial.
 - Utilice una VM de un solo disco sin discos compartidos o de acceso directo. Antes de cada ejecución, escriba una muestra (A, después B y después C), anote su SHA-256 y apague el invitado normalmente.
@@ -212,12 +214,12 @@ No se abordan aquí: cadenas CR, ejecuciones programadas, cambio de red, prevenc
 
 ## Probar una copia SMB en Windows Server {#smb-remote}
 
-Pruebe un remoto SMB con una copia completa y una restauración aislada. La interfaz de XO advierte de que los remotos SMB están destinados a **Windows Server** y recomienda NFS para Samba en Linux y la mayoría de los dispositivos NAS. Esta prueba no cubre otros servidores SMB, almacenamiento SMB para ISO o discos de VM, remotos en la nube ni uso en producción. XO monta el recurso compartido con CIFS y el paquete XOA-HL incluye `cifs-utils`, pero todavía no se ha comprobado el montaje en un dispositivo virtual real.
+Pruebe un remoto SMB con una copia completa y una restauración aislada. La interfaz de XO advierte de que los remotos SMB están destinados a **Windows Server** y recomienda NFS para Samba en Linux y la mayoría de los dispositivos NAS. Esta prueba no cubre otros servidores SMB, almacenamiento SMB para ISO o discos de VM, remotos en la nube ni uso en producción. XO monta el recurso compartido con CIFS y el paquete XOA-HL incluye `cifs-utils`, pero todavía no se ha comprobado el montaje en un appliance real.
 
 **Antes de empezar**
 
-- Pida al administrador de Windows Server un **recurso compartido dedicado a pruebas**, en un almacenamiento diferente del de la VM de origen y el dispositivo virtual, con espacio suficiente para la copia y la prueba de restauración.
-- Solicite una cuenta dedicada que pueda crear, leer y eliminar archivos en ese recurso, con acceso por red únicamente desde el dispositivo virtual. Obtenga el nombre del servidor, el recurso compartido, la subcarpeta opcional, el dominio y las credenciales por un canal seguro.
+- Pida al administrador de Windows Server un **recurso compartido dedicado a pruebas**, en un almacenamiento diferente del de la VM de origen y el appliance, con espacio suficiente para la copia y la prueba de restauración.
+- Solicite una cuenta dedicada que pueda crear, leer y eliminar archivos en ese recurso, con acceso por red únicamente desde el appliance. Obtenga el nombre del servidor, el recurso compartido, la subcarpeta opcional, el dominio y las credenciales por un canal seguro.
 - Escriba la contraseña únicamente en su campo. XO construye una URL interna del remoto que contiene las credenciales, por lo que debe tratar las exportaciones de configuración de XO como secretos. Nunca comparta esa URL ni incluya credenciales en capturas, incidencias, extractos de registros u opciones de montaje personalizadas.
 - Conserve la copia NFS independiente del tutorial. Utilice la misma VM de prueba pequeña, detenida y de un solo disco, con un nuevo archivo de muestra y su suma de comprobación. Reserve un SR con escritura y un lugar con acceso solo por consola para la copia restaurada.
 
@@ -237,7 +239,7 @@ No se abordan aquí: rotación de contraseñas, cortes del recurso compartido, r
 
 | Problema | Qué comprobar |
 | --- | --- |
-| Falla la prueba NFS | Compruebe que el dispositivo virtual pueda acceder al servidor y revise la ruta de exportación, los permisos y las opciones de montaje. Que su navegador llegue al NAS no basta. |
+| Falla la prueba NFS | Compruebe que el appliance pueda acceder al servidor y revise la ruta de exportación, los permisos y las opciones de montaje. Que su navegador llegue al NAS no basta. |
 | Falla la copia o no aparece un punto de restauración | Lea los registros de la VM y de exportación. Compruebe el acceso al remoto y su espacio libre, el espacio libre del SR de la VM y la VM seleccionada. Una instantánea residual no es una copia de seguridad. |
 | Falta el punto de restauración | Compruebe que el remoto esté habilitado y sin errores, actualice la lista y compruebe que el trabajo realmente exportó esta VM. |
 | Falla la restauración | Lea su registro y compruebe que se pueda leer el remoto, que el SR de destino tenga espacio y que el host pueda acceder a él. Busque una VM parcial antes de repetirlo. Nunca elimine solo por el nombre. |
@@ -266,8 +268,8 @@ Tras una prueba de restauración correcta, decida la frecuencia real de las copi
 Se aplica a: Xen Orchestra 5.113.2 (`e281c536`) en XOA-HL ce40 y ce47. La pequeña prueba NFS no certifica una política de copia de seguridad de producción. Antes de habilitar un trabajo de producción, acuerde un responsable, la pérdida máxima de datos aceptable (RPO), el tiempo de recuperación (RTO), la consistencia de las aplicaciones, las copias independientes o externas, la retención, la capacidad y la escalada de alertas.
 
 1. Use un trabajo NFS desechable aparte y un invitado pequeño. Conserve la copia independiente que sabe que es buena. Anote la selección de VM, los ID del remoto y de la programación, la zona horaria explícita, la expresión cron, el estado de habilitación, la retención y **Delete first** desactivado. Planifique la capacidad para la instantánea de origen, la nueva copia y los puntos retenidos, incluida la fusión de deltas. Pruebe a restaurar el punto retenido más antiguo y el más reciente; un trabajo en verde no basta para cumplir un RTO.
-2. Elija UTC si la ambigüedad del horario de verano no es aceptable. El programador inicia los trabajos según cron y la zona horaria; este mixin no guarda ninguna cola para reproducir ejecuciones perdidas. No suponga que una interrupción se recupera después. En un dispositivo virtual desechable, anote un minuto programado, detén el servicio durante ese minuto, reinícialo y revise los registros y los puntos antes de lanzar manualmente una única ejecución de sustitución, tras comprobar que no hay ningún trabajo activo.
-3. Con una zona horaria local que tenga horario de verano, revise las próximas horas de disparo alrededor de ambos cambios y anote los desfases UTC. Una hora de reloj omitida o repetida debe probarse con la implementación cron fijada y una ejecución programada real en el laboratorio antes de aceptar esa política. No cambie el reloj de un dispositivo virtual o host compartido para simular el horario de verano. Hasta verificarlo, use una programación UTC probada o mantenga deshabilitada esa política con horario de verano.
+2. Elija UTC si la ambigüedad del horario de verano no es aceptable. El programador inicia los trabajos según cron y la zona horaria; este mixin no guarda ninguna cola para reproducir ejecuciones perdidas. No suponga que una interrupción se recupera después. En un appliance desechable, anote un minuto programado, detén el servicio durante ese minuto, reinícialo y revise los registros y los puntos antes de lanzar manualmente una única ejecución de sustitución, tras comprobar que no hay ningún trabajo activo.
+3. Con una zona horaria local que tenga horario de verano, revise las próximas horas de disparo alrededor de ambos cambios y anote los desfases UTC. Una hora de reloj omitida o repetida debe probarse con la implementación cron fijada y una ejecución programada real en el laboratorio antes de aceptar esa política. No cambie el reloj de un appliance o host compartido para simular el horario de verano. Hasta verificarlo, use una programación UTC probada o mantenga deshabilitada esa política con horario de verano.
 4. Ejecute tres puntos programados correctos con retención 2, compruebe después la depuración por VM, programación y remoto, y restaure cada punto retenido de forma aislada. Mida la duración real de la copia y de la restauración frente al RPO/RTO acordado. Al terminar, deshabilite la programación de prueba y vuelva a leerla.
 5. Simule la indisponibilidad del remoto con un remoto de prueba aparte y no válido, no con el remoto que funciona; compruebe el fallo en las subtareas de VM, exportación y remoto, que no se anuncia ningún punto utilizable y que se conservan los puntos buenos conocidos. Corrija solo el remoto de prueba, pruébelo y después ejecute una sustitución supervisada y restáurela.
 6. Pruebe un trabajo aparte con una selección de VM deliberadamente no válida o un destino de prueba inaccesible, y una restauración aislada en un almacenamiento desechable insuficiente solo si el responsable del laboratorio lo ha proporcionado. Anote los errores, las VM y discos de destino parciales, las instantáneas de origen y el espacio restante. No llene un SR compartido, no rompa la gestión del host, no trunque una cadena de copias ni interrumpa trabajos de otras personas.
@@ -277,4 +279,4 @@ Se aplica a: Xen Orchestra 5.113.2 (`e281c536`) en XOA-HL ce40 y ce47. La peque�
 
 Implementación fijada: [packages/xo-server/src/xo-mixins/scheduling.mjs](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/xo-mixins/scheduling.mjs), [@xen-orchestra/cron/index.js](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/@xen-orchestra/cron/index.js), [packages/xo-web/src/xo-app/backup/new/schedules.js](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-web/src/xo-app/backup/new/schedules.js), [@xen-orchestra/backups/_runners/_writers/FullRemoteWriter.mjs](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/@xen-orchestra/backups/_runners/_writers/FullRemoteWriter.mjs), [packages/xo-web/src/xo-app/logs/backup-ng/index.js](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-web/src/xo-app/logs/backup-ng/index.js).
 
-**Resultado de laboratorio, 3 de noviembre de 2026 (parcial):** Con un remoto local en el dispositivo virtual y un trabajo de copia completa (retención 3, una ejecución por minuto), había tres puntos tras la tercera ejecución y siguieron siendo tres. Restaurar el punto más antiguo y el más reciente dio VM detenidas cuyos discos sin procesar coincidían con el origen; ese disco de origen estaba vacío, así que esto solo prueba el tamaño y la restauración. Con `xo-server` detenido durante dos minutos programados y luego iniciado, no hubo ejecuciones de recuperación y el siguiente punto llegó en el minuto siguiente: las ejecuciones perdidas no se reproducen. Detener el servicio tardó unos 90 segundos y dejó la unidad en estado `failed`. Un directorio de remoto local que falta se vuelve a crear sin aviso: el trabajo y `remote.test` tuvieron éxito y los puntos anteriores quedaron en el directorio antiguo. Una ruta de remoto situada bajo un archivo normal falló en `get remote adapter` con `ENOTDIR`, y los puntos del remoto correcto no se vieron afectados. No se probaron el horario de verano, la entrega de alertas ni la política de producción, así que este caso aún no está probado por completo.
+**Resultado de laboratorio, 3 de noviembre de 2026 (parcial):** Con un remoto local en el appliance y un trabajo de copia completa (retención 3, una ejecución por minuto), había tres puntos tras la tercera ejecución y siguieron siendo tres. Restaurar el punto más antiguo y el más reciente dio VM detenidas cuyos discos sin procesar coincidían con el origen; ese disco de origen estaba vacío, así que esto solo prueba el tamaño y la restauración. Con `xo-server` detenido durante dos minutos programados y luego iniciado, no hubo ejecuciones de recuperación y el siguiente punto llegó en el minuto siguiente: las ejecuciones perdidas no se reproducen. Detener el servicio tardó unos 90 segundos y dejó la unidad en estado `failed`. Un directorio de remoto local que falta se vuelve a crear sin aviso: el trabajo y `remote.test` tuvieron éxito y los puntos anteriores quedaron en el directorio antiguo. Una ruta de remoto situada bajo un archivo normal falló en `get remote adapter` con `ENOTDIR`, y los puntos del remoto correcto no se vieron afectados. No se probaron el horario de verano, la entrega de alertas ni la política de producción, así que este caso aún no está probado por completo.

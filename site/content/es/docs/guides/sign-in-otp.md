@@ -6,7 +6,7 @@ weight: 71
 translationKey: xoa-manual-sign-in-otp
 aliases: ["/es/docs/xoa-hl/sign-in-otp/"]
 translationStatus: reviewed
-sourceRevision: sha256:6f604065928488ccb7de9e406dcacd2046e30a3c536cd3dda7bde8d0e754546b
+sourceRevision: sha256:e60263abb93669f9c3664742bfe12dd320b1c04c014384987ce0ae2ac3bdbe2f
 glossaryTerms: ["appliance"]
 ---
 

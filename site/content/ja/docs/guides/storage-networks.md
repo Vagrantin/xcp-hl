@@ -6,7 +6,7 @@ weight: 50
 translationKey: xoa-manual-storage-networks
 aliases: ["/ja/docs/xoa-hl/storage-networks/"]
 translationStatus: reviewed
-sourceRevision: sha256:6b218f7883e9adad82150b7d367e0cedfb56ef5a0568b3daa76a54a3af3ce5dd
+sourceRevision: sha256:718a72829b15f9e922c4a69a21375f1f693c244e32c2f190799d1d630f3c362f
 glossaryTerms: ["vm", "sr", "host", "pool"]
 ---
 
@@ -33,6 +33,8 @@ VM のネットワークインターフェースは、ホストの管理イン�
 1. テスト VM が停止していることを確認します。**Disks**（`/#/vms/<id>/disks`）を開き、**新規仮想ディスクを作成** を選びます。
 2. 同じプール内の書き込み可能な SR、分かりやすいテスト用の名前、単位付きの小さなサイズを選びます。読み取り専用のオプションはオフのままにします。ディスクを 1 回だけ作成し、完了を待ちます。
 3. 新しい行で、名前、サイズ、SR、接続先の VM を確認します。ゲストを起動する前に、ディスクの ID と SR の残りの空き容量を控えます。
+
+{{< screenshot src="guides/vm-disks.png" alt="VM の Disks タブ。New disk と Attach disk のボタン" >}}
 
 ゲストのコンソールで、サイズとデバイス情報から新しいディスクを見つけます。XO はディスクを作成して接続しますが、ゲスト内でのパーティション作成、フォーマット、マウントは行いません。それは OS ごとに異なる別の作業です。推測したデバイス名だけを根拠にフォーマットしないでください。
 
@@ -137,7 +139,7 @@ SR を作成すると、入力した **ディスクまたはパーティショ�
 
 ### ホストでディスクを特定する
 
-ディスクがある **XCP-HL ホスト** で、コンソールまたは SSH から root として作業します。
+ディスクがある **XCP-hl ホスト** で、コンソールまたは SSH から root として作業します。
 
 1. ディスクとその識別情報を一覧にします。`/dev/sdX` は候補のディスクに、`<host-uuid>` はこのホストの UUID に置き換えます。
 

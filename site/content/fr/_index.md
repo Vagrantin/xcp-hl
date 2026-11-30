@@ -41,23 +41,23 @@ développement actif et n'a pas encore connu de cycle de stabilisation.
   >}}
   {{< hextra/feature-card
     title="Votre XO, votre choix"
-    subtitle="Déployez depuis XO Lite l’image hl (XOA-hl, l’interface Web d’administration), l’appliance officielle de Vates, le build de Ronivay ou votre propre image."
+    subtitle="Depuis XO Lite, déployez XOA-HL (le Xen Orchestra de ce projet), l’appliance officielle de Vates, le build de Ronivay ou votre propre image."
   >}}
   {{< hextra/feature-card
     title="Menus épurés"
-    subtitle="XOA-hl simplifie Xen Orchestra avec des menus épurés et des commandes de mise à jour XCP-hl intégrées."
+    subtitle="XOA-HL simplifie Xen Orchestra avec des menus épurés et des commandes de mise à jour XCP-hl intégrées."
   >}}
   {{< hextra/feature-card
     title="Bibliothèque d'ISO prête à l'emploi"
     subtitle="Sur un disque adapté d’au moins 100 Go, une nouvelle installation réserve une bibliothèque ISO de 20 Go et l’enregistre au premier démarrage."
   >}}
   {{< hextra/feature-card
-    title="Signé, mis à jour en place"
+    title="Signé et simple à mettre à jour"
     subtitle="Chaque ISO et RPM est signé avec la clé GPG XCP-hl, et un hôte en fonctionnement récupère les mises à jour depuis le dépôt yum du projet."
   >}}
   {{< hextra/feature-card
-    title="Figé, pas à la pointe"
-    subtitle="XO Lite et XOA-hl utilisent des révisions amont fixes. Ces révisions sont modifiées délibérément ; la matrice des versions indique le contenu de chaque build."
+    title="Versions fixes"
+    subtitle="XO Lite et XOA-HL sont construits à partir de versions amont fixes. Chaque changement de version est volontaire, et la matrice des versions indique le contenu de chaque build."
   >}}
 {{< /hextra/feature-grid >}}
 

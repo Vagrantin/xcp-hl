@@ -6,7 +6,7 @@ weight: 50
 translationKey: xoa-manual-storage-networks
 aliases: ["/fr/docs/xoa-hl/storage-networks/"]
 translationStatus: reviewed
-sourceRevision: sha256:6b218f7883e9adad82150b7d367e0cedfb56ef5a0568b3daa76a54a3af3ce5dd
+sourceRevision: sha256:718a72829b15f9e922c4a69a21375f1f693c244e32c2f190799d1d630f3c362f
 glossaryTerms: ["vm", "sr", "host", "pool"]
 ---
 
@@ -33,6 +33,8 @@ L’interface réseau d’une VM n’est pas l’interface de gestion de l’hô
 1. Vérifiez que la VM de test est arrêtée. Ouvrez **Disques** (`/#/vms/<id>/disks`) et choisissez **Nouveau disque**.
 2. Choisissez un SR accessible en écriture dans le même pool, un nom de test explicite et une petite taille avec son unité. Laissez l’option lecture seule désactivée. Créez le disque une seule fois et attendez la fin.
 3. Vérifiez la nouvelle ligne : nom, taille, SR et VM à laquelle le disque est attaché. Notez l’ID du disque et l’espace libre restant sur le SR avant de démarrer l’invité.
+
+{{< screenshot src="guides/vm-disks.png" alt="L’onglet Disks d’une VM, avec les boutons New disk et Attach disk" >}}
 
 Dans la console de l’invité, repérez le nouveau disque par sa taille et ses informations de périphérique. XO crée le disque et l’attache, mais ne le partitionne, ne le formate et ne le monte pas dans l’invité. C’est une tâche distincte, propre à chaque système d’exploitation. Ne formatez jamais un périphérique d’après un nom deviné.
 
@@ -137,7 +139,7 @@ Créer le SR **efface tout le disque ou la partition** que vous saisissez. XO ac
 
 ### Identifier le disque sur l’hôte
 
-Travaillez **sur l’hôte XCP-HL** qui contient le disque, en root, depuis sa console ou en SSH.
+Travaillez **sur l’hôte XCP-hl** qui contient le disque, en root, depuis sa console ou en SSH.
 
 1. Listez les disques et leurs identités. Remplacez `/dev/sdX` par le disque candidat, et `<host-uuid>` par l’UUID de cet hôte.
 

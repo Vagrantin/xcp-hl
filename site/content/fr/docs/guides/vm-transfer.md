@@ -6,7 +6,7 @@ weight: 43
 translationKey: xoa-manual-vm-transfer
 aliases: ["/fr/docs/xoa-hl/vm-transfer/"]
 translationStatus: reviewed
-sourceRevision: sha256:a95dc05d2a95272694c8c3464abe3919622f51e2373f53279059891031d46710
+sourceRevision: sha256:ff5a6d873222c2c83fc1bf3f90891bc9441cca534577d8dd56f556476d5464f5
 glossaryTerms: ["vm", "host", "pool", "sr", "snapshot", "backup"]
 ---
 
@@ -78,6 +78,8 @@ Il est possible d’exporter une VM en fonctionnement, mais XO exporte alors un 
 5. Gardez la VM importée arrêtée. Relevez son ID : c’est un objet différent de la VM source, même si le nom est identique. Renommez-la pour éviter toute confusion.
 6. Avant le premier démarrage, ouvrez **Réseaux** et [supprimez toutes les interfaces virtuelles](/docs/guides/storage-networks/) ou mettez en place une isolation externe vérifiée. La copie reprend le même système invité, les mêmes paramètres IP, nom d’hôte, identifiants et identités applicatives que la source.
 7. Démarrez la copie, puis vérifiez sa console et les données de test relevées.
+
+{{< screenshot src="guides/import-vm.png" alt="La page Import : pool et SR de destination, et la zone de dépôt des fichiers XVA" >}}
 
 XO refuse de démarrer une VM dont l’adresse MAC d’une interface duplique celle d’une autre de ses interfaces ou d’une VM en fonctionnement. Le code d’erreur est `DUPLICATED_MAC_ADDRESS`. Ne forcez pas le démarrage ; supprimez ou isolez d’abord l’interface.
 

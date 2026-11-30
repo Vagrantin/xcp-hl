@@ -5,10 +5,10 @@ translationKey: updates
 aliases: ["/fr/updates.html"]
 ---
 
-XCP-hl et XOA-hl se mettent tous deux à jour en place, à partir de paquets
+XCP-hl et XOA-HL se mettent tous deux à jour en place, à partir de paquets
 signés, sans réinstallation pour les mises à jour courantes. L'hôte (XCP-hl) se met à jour
 depuis l'onglet **Patches** de Xen Orchestra, comme XCP-ng standard.
-L'appliance (XOA-hl) se met à jour depuis sa propre page de réglages
+L'appliance (XOA-HL) se met à jour depuis sa propre page de réglages
 **XOA-HL Updates**.
 {class="lead"}
 
@@ -101,7 +101,7 @@ yum update                         # tout, comme l'onglet Patches
 ### Fonctionnement
 
 XCP-ng fournit un greffon XAPI, `updater.py`, auquel Xen Orchestra demande
-la liste des mises à jour disponibles. XOA-hl est modifié pour inclure les
+la liste des mises à jour disponibles. XOA-HL est modifié pour inclure les
 dépôts XCP-hl dans cette demande : c'est pourquoi les paquets XCP-hl
 apparaissent à côté de ceux de XCP-ng standard.
 
@@ -159,11 +159,11 @@ yum --showduplicates list xo-lite-ce
 yum downgrade xo-lite-ce-<version>
 ```
 
-## Mettre à jour XOA-hl (l’interface d’administration) {#mettre-à-jour-xoa-hl-lappliance}
+## Mettre à jour XOA-HL (l’interface d’administration) {#mettre-à-jour-xoa-hl-lappliance}
 
 ### Dans Xen Orchestra
 
-1. **Ouvrir la page de mise à jour.** Dans l'interface web de XOA-hl, allez
+1. **Ouvrir la page de mise à jour.** Dans l'interface web de XOA-HL, allez
    dans `Settings > XOA-HL Updates`. Elle affiche la version installée. Tant
    qu'aucune vérification n'a été lancée, le statut indique *Update status
    unknown*.
@@ -335,7 +335,7 @@ La disponibilité évolue. Pour `v5.113.2_e281c536-ce40`, la rétrogradation de 
 
 ## Vérification et confiance
 
-Les paquets et les métadonnées des dépôts de XCP-hl comme de XOA-hl sont
+Les paquets et les métadonnées des dépôts de XCP-hl comme de XOA-HL sont
 signés avec la clé GPG XCP-hl. La configuration côté client définit
 `repo_gpgcheck=1` avec `gpgcheck=0`.
 

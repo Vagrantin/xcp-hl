@@ -7,11 +7,11 @@ sidebar:
 translationKey: xoa-manual-translation-status
 aliases: ["/es/docs/xoa-hl/translation-status/"]
 translationStatus: reviewed
-sourceRevision: sha256:5ac95b32e30f1fc713edf8c9a8a6156f58e9bc9adefcb453108107de71074b30
+sourceRevision: sha256:2984fd243cab25e3621303a5441562d0dacd931739775d373add476e673b3feb
 glossaryTerms: []
 ---
 
-Esta tabla enumera cada página del manual XOA-HL en este idioma y su estado de revisión.
+Esta tabla enumera cada guía de XOA-HL en este idioma y su estado de revisión.
 
 ## Estado de las páginas {#page-status}
 
@@ -26,4 +26,4 @@ Esta tabla enumera cada página del manual XOA-HL en este idioma y su estado de 
 
 Una revisión comprueba el texto, no el appliance. Cada guía indica al principio si sus pasos se han probado en un laboratorio.
 
-[Volver al manual](/docs/guides/).
+[Volver a las guías](/docs/guides/).

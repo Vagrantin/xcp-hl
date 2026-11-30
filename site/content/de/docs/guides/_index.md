@@ -1,14 +1,14 @@
 ---
-title: "XOA-HL-Handbuch"
+title: "Anleitungen"
 weight: 2
 translationKey: xoa-manual-home
 aliases: ["/de/docs/xoa-hl/"]
 translationStatus: reviewed
-sourceRevision: sha256:9690e24c060de4d8fcc693f5a8507c57cce56c189f0a4c0c5abd9829f4c4abae
+sourceRevision: sha256:9f0c374234b1f093c651a057c7bcaa0a91aae660df77ee02a711286a3d18cf33
 glossaryTerms: ["appliance", "backup", "host", "pool", "snapshot", "sr", "vm", "xo-lite"]
 ---
 
-XOA-HL ist die Appliance, eine einsatzbereite virtuelle Maschine, auf der Xen Orchestra läuft. Sie verwalten damit Ihre XCP-HL-Hosts und virtuellen Maschinen im Browser. Dieses Handbuch zeigt, wie Sie die Appliance einrichten, VMs betreiben, sie schützen und alles aktuell halten.
+XOA-HL ist die Appliance, eine einsatzbereite virtuelle Maschine, auf der Xen Orchestra läuft. Sie verwalten damit Ihre XCP-hl-Hosts und virtuellen Maschinen im Browser. Diese Anleitungen zeigen, wie Sie die Appliance einrichten, VMs betreiben, sie schützen und alles aktuell halten.
 
 {{< callout type="info" >}}
 **Gilt für** XOA-HL `v5.113.2_e281c536-ce40` (Xen Orchestra 5.113.2). Diese Anleitungen folgen dem veröffentlichten Code, wurden jedoch noch nicht vollständig auf einem Laborsystem getestet. Üben Sie zunächst mit Test-VMs.
@@ -81,4 +81,4 @@ Noch nicht bereitgestellt? [Stellen Sie XOA-HL zunächst über XO Lite bereit](/
 
 Die XOA-HL-Oberfläche und diese Dokumentation haben getrennte Spracheinstellungen. Über die Auswahl oben auf dieser Seite ändern Sie die Dokumentationssprache. Der [Prüfstatus der Seiten](/docs/guides/translation-status/) zeigt, welche Seiten geprüft wurden.
 
-[Dokumentationsproblem melden](https://github.com/Vagrantin/xcp-hl/issues/new?title=Documentation%3A%20XOA-HL%20manual). Geben Sie die Seitenadresse, den zu korrigierenden Schritt und Ihre Appliance-Version an. Fügen Sie niemals Passwörter oder private Daten bei.
+[Dokumentationsproblem melden](https://github.com/Vagrantin/xcp-hl/issues/new?title=Documentation%3A%20Guides). Geben Sie die Seitenadresse, den zu korrigierenden Schritt und Ihre Appliance-Version an. Fügen Sie niemals Passwörter oder private Daten bei.

@@ -6,7 +6,7 @@ weight: 20
 translationKey: xoa-manual-create-vm
 aliases: ["/de/docs/xoa-hl/create-vm/"]
 translationStatus: reviewed
-sourceRevision: sha256:7ad93b382e01b5bcf49985b7bfa1aca1a167efcea5adc982557deeaf736346b8
+sourceRevision: sha256:351e2a10de00b66638803a6bddf96a041e2f7a4c74e7afb803962716d283c5fc
 glossaryTerms: ["backup", "host", "pool", "snapshot", "sr", "vm"]
 ---
 
@@ -20,11 +20,11 @@ Erstellen Sie eine kleine Test-VM, installieren Sie deren Betriebssystem und pr�
 
 - [Melden Sie sich an und verbinden Sie Ihren Host](/docs/guides/first-login/). Diese Anleitung verwendet ein XOA-HL-Administratorkonto.
 - Laden Sie ein Installations-ISO vom Betriebssystemanbieter herunter. Prüfen Sie es mit der vom Anbieter veröffentlichten Prüfsumme.
-- Ermitteln Sie zwei Speicherarten: ein **ISO-SR** für Installationsmedien und ein **beschreibbares SR** mit freiem Platz für VM-Festplatten. Nicht jeder Host besitzt die [XCP-HL-ISO-Bibliothek](/docs/features/#iso-storage).
+- Ermitteln Sie zwei Speicherarten: ein **ISO-SR** für Installationsmedien und ein **beschreibbares SR** mit freiem Platz für VM-Festplatten. Nicht jeder Host besitzt die [XCP-hl-ISO-Bibliothek](/docs/features/#iso-storage).
 - Brauchen Sie ein neues SR für VM-Festplatten? [Erstellen Sie zunächst NFS-Speicher auf einem leeren, dedizierten Export](/docs/guides/storage-networks/#nfs-vm-storage). Kehren Sie nach der VM-Installation zu dessen Festplattenprüfungen zurück.
 - Wählen Sie ein Gastnetzwerk, das dem Installationsprogramm die benötigten Zugriffe ermöglicht. Lassen Sie ausreichend Host-Arbeitsspeicher und Speicherplatz für XOA-HL und Ihre übrigen VMs frei.
 
-Sie verwalten die VM im **Browser**. Das Betriebssystem wird in der **Konsole der neuen VM** installiert, niemals auf dem XCP-HL-Host oder der XOA-HL-Appliance.
+Sie verwalten die VM im **Browser**. Das Betriebssystem wird in der **Konsole der neuen VM** installiert, niemals auf dem XCP-hl-Host oder der XOA-HL-Appliance.
 
 ## 1. Installations-ISO bereitstellen {#1-get-the-installer-iso}
 
@@ -37,11 +37,15 @@ Das Hochladen aus dem Browser funktioniert nur, wenn das ISO-SR neue Dateien ann
 3. Prüfen Sie Dateiname und Ziel. Wählen Sie **Import** und warten Sie auf den Abschluss.
 4. Öffnen Sie die Festplattenliste des Ziel-SR und prüfen Sie, dass das ISO vorhanden ist. Fahren Sie nicht mit einem unvollständigen Upload fort.
 
+{{< screenshot src="guides/iso-library.png" alt="Der Reiter Disks der ISO-Bibliothek mit einem hochgeladenen Installations-ISO" >}}
+
 Erscheint kein geeignetes ISO-SR, richten Sie zunächst eines ein. Der Import eines ISO in normalen VM-Festplattenspeicher macht diesen nicht zu einer ISO-Bibliothek.
 
 ## 2. VM erstellen {#2-create-the-vm}
 
 Öffnen Sie **New → VM** (`/#/vms/new`) und wählen Sie Ihren **Pool**. Wählen Sie eine Vorlage zur Installation Ihres Betriebssystems, keine Vorlage mit bereits installiertem System.
+
+{{< screenshot src="guides/new-vm.png" alt="Das Formular New VM: Vorlage, CPU und Arbeitsspeicher, Installationsmedium, Netzwerk und Datenträger" >}}
 
 Geben Sie der VM einen eindeutigen Namen wie `lab-first-vm`. Die folgenden Größen eignen sich für ein kleines Linux-Testsystem, sofern sie die Anbieteranforderungen erfüllen:
 
@@ -67,6 +71,8 @@ Für Konsolenbedienelemente oder einen leeren beziehungsweise eingefrorenen Bild
 2. Prüfen Sie, dass das Installationsprogramm startet. Folgen Sie den Installationsschritten des Anbieters innerhalb dieses Gasts.
 3. Fragt das Installationsprogramm nach dem Zieldatenträger, prüfen Sie, dass es sich um die **virtuelle Festplatte der neuen VM** handelt (hier 20 GiB). Enthält die Festplatte bereits Daten, halten Sie an und prüfen Sie die VM-Auswahl.
 4. Öffnen Sie nach der Installation den Reiter **Disks** der VM und werfen Sie das Installations-ISO aus dem virtuellen CD-Laufwerk aus. Starten Sie den Gast normal neu und prüfen Sie, dass er von seiner virtuellen Festplatte startet.
+
+{{< screenshot src="guides/vm-console.png" alt="Der Reiter Console einer VM mit der Anmeldeaufforderung des Gasts" >}}
 
 {{< callout type="warning" >}}
 Arbeiten Sie nur an der neuen Test-VM. Das Formatieren einer Festplatte oder ein erzwungenes Ausschalten kann Daten verlieren. Reagiert der Gast, fahren Sie ihn regulär herunter oder starten Sie ihn regulär neu. Stoppen Sie niemals die XOA-HL-Appliance oder den Host, um einen einzelnen Gast neu zu starten.

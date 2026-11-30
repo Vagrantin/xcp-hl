@@ -6,7 +6,7 @@ weight: 10
 translationKey: xoa-manual-first-login
 aliases: ["/fr/docs/xoa-hl/first-login/"]
 translationStatus: reviewed
-sourceRevision: sha256:fada0c60468337a6ff9bac62459262ad822b14b101201fd2ccba51590aa4909a
+sourceRevision: sha256:88a5e7e2bb6afe5e6c6268f8b59cf1ebe3af45bcb60f3a4a52004ff7c3ce09d0
 glossaryTerms: ["appliance", "host", "pool", "vm", "xo-lite"]
 ---
 
@@ -15,8 +15,6 @@ glossaryTerms: ["appliance", "host", "pool", "vm", "xo-lite"]
 {{< callout type="info" >}}
 **S’applique à** l’image `xoa-image-20261027-ca44911`, paquet `v5.113.2_e281c536-ce47` (Xen Orchestra 5.113.2). Testé sur une appliance de laboratoire le 2026-10-27. Les images plus anciennes et les mises à jour ultérieures peuvent différer. Image reconstruite le 2026-10-27 avec le correctif de configuration de `build-xoa-hl@fa0c987`. Voir [comment identifier le fichier corrigé](/docs/guides/first-login/#identify-the-rebuilt-image).
 {{< /callout >}}
-
-Cette connexion suppose un déploiement depuis le formulaire XO Lite. Une installation directe du RPM sur AlmaLinux est un autre artefact : l’appliance de laboratoire ce51 exposait un compte administrateur initial avant la configuration par l’opérateur ([#368](https://github.com/Vagrantin/xcp-hl/issues/368)). Isolez cet accès et définissez des identifiants administrateur uniques avant d’autoriser l’accès de gestion. Les étapes ci-dessous concernant les identifiants du formulaire ne s’appliquent pas à cette installation RPM.
 
 ## Avant de commencer
 
@@ -42,9 +40,7 @@ La plupart des étapes se font dans votre **navigateur**. La vérification de l�
 
 **Vérification :** l’interface Xen Orchestra s’ouvre. Un inventaire vide est normal tant qu’aucun hôte n’est connecté.
 
-{{< callout type="warning" >}}
-Sur les images construites avant le correctif du 2026-10-27, un premier démarrage en échec peut laisser le compte web `admin@admin.net` avec le mot de passe `admin`. Essayez-le uniquement sur un réseau de confiance, puis changez immédiatement son mot de passe. Sur l’image reconstruite, utilisez le compte du déploiement. S’il ne fonctionne pas, examinez les services de configuration décrits ci-dessous. Ne supposez pas que le compte par défaut doit fonctionner.
-{{< /callout >}}
+Votre image date d’avant le 2026-10-27, ou vous avez installé le RPM directement ? Lisez d’abord [Images plus anciennes et autres installations](#older-images).
 
 ## 2. Définir un mot de passe durable
 
@@ -52,7 +48,43 @@ Sur les images construites avant le correctif du 2026-10-27, un premier démarra
 2. Dans la section du mot de passe, saisissez le mot de passe actuel, puis deux fois le nouveau. Choisissez un mot de passe unique. Sélectionnez **OK**.
 3. Rangez le nouveau mot de passe en lieu sûr. Déconnectez-vous, puis reconnectez-vous avec le nouveau mot de passe.
 
+{{< screenshot src="guides/user-settings.png" alt="La page User de XOA-HL, avec les champs du mot de passe et la liste Language" >}}
+
 **Vérification :** la connexion avec le nouveau mot de passe réussit. Seul le compte web change. Le mot de passe `root` de l’hôte et celui du compte SSH de l’appliance restent identiques.
+
+## 3. Choisir la langue de l’interface
+
+1. Ouvrez l’**icône utilisateur → Utilisateur → Langue**.
+2. Sélectionnez **Français**. Les libellés changent aussitôt.
+
+Ce réglage ne modifie que l’interface de XOA-HL. La documentation a son propre sélecteur de langue, en haut de cette page. Certains libellés de l’appliance ne sont pas encore traduits. L’adresse `/#/user` ouvre toujours cet écran.
+
+## 4. Connecter l’hôte
+
+1. Ouvrez **Paramètres → Serveurs** (`/#/settings/servers`). Si votre hôte est déjà présent et connecté, vérifiez son inventaire au lieu de l’ajouter une seconde fois.
+2. Dans le formulaire, saisissez un libellé clair, l’**adresse IP de gestion ou le nom de l’hôte**, l’utilisateur `root` et le mot de passe défini à l’installation. Ne saisissez pas l’adresse de l’appliance.
+3. Sélectionnez **Connecter**. Si un avertissement de certificat autosigné apparaît, vérifiez d’abord qu’il s’agit bien de votre hôte. Acceptez ensuite le certificat pour ce serveur.
+4. Vérifiez l’absence d’indicateur d’erreur sur la ligne du serveur. Ouvrez ensuite l’inventaire et vérifiez que votre pool, votre hôte et vos dépôts de stockage (SR) apparaissent. **Enabled** signifie seulement que la connexion est activée, pas qu’elle fonctionne.
+
+{{< screenshot src="guides/settings-servers.png" alt="Settings, Servers : le formulaire d’ajout d’un hôte et la ligne de l’hôte connecté" >}}
+
+**Vérification :** votre hôte et son stockage apparaissent, sans erreur de connexion. Vous pouvez maintenant [créer votre première VM](/docs/guides/create-vm/).
+
+## 5. Noter les versions installées
+
+Ouvrez **À propos** (`/#/about`) avec un compte administrateur. Notez la **version XOA-HL** et la **version de la VM XOA-HL**. Conservez-les avec le nom du fichier d’origine, sa somme de contrôle et le tag de l’image. Les deux fichiers du 2026-10-27 affichent les mêmes versions dans À propos. La vérification ci-dessus distingue leurs réglages Redis par défaut. Les mises à jour de paquets peuvent ensuite changer la version de l’application.
+
+{{< screenshot src="guides/about.png" alt="La page About avec la version XOA-HL et la version de la VM XOA-HL" >}}
+
+La [matrice des versions](/docs/reference/release-matrix/) liste le contenu de chaque version publiée. Elle ne contient pas de résultats de tests.
+
+## Images plus anciennes et autres installations {#older-images}
+
+Cette connexion suppose un déploiement depuis le formulaire XO Lite. Une installation directe du RPM sur AlmaLinux est un autre artefact : l’appliance de laboratoire ce51 exposait un compte administrateur initial avant la configuration par l’opérateur ([#368](https://github.com/Vagrantin/xcp-hl/issues/368)). Isolez cet accès et définissez des identifiants administrateur uniques avant d’autoriser l’accès de gestion. Les étapes ci-dessous concernant les identifiants du formulaire ne s’appliquent pas à cette installation RPM.
+
+{{< callout type="warning" >}}
+Sur les images construites avant le correctif du 2026-10-27, un premier démarrage en échec peut laisser le compte web `admin@admin.net` avec le mot de passe `admin`. Essayez-le uniquement sur un réseau de confiance, puis changez immédiatement son mot de passe. Sur l’image reconstruite, utilisez le compte du déploiement. S’il ne fonctionne pas, examinez les services de configuration décrits ci-dessous. Ne supposez pas que le compte par défaut doit fonctionner.
+{{< /callout >}}
 
 {{< callout type="warning" >}}
 Ces problèmes concernent les images construites avant le correctif du 2026-10-27, dont `qa-xoa-build-58.xva` (SHA-256 commençant par `5f8427fd`). Ils ne décrivent pas un déploiement réussi de l’image reconstruite identifiée ci-dessous :
@@ -77,7 +109,7 @@ L’image reconstruite enregistre le compte du déploiement avant de marquer la 
 
 ### Nettoyer les déploiements anciens ou incomplets
 
-Avant de supprimer les clés, attendez que l’appliance ait appliqué les comptes et vérifiez la connexion avec les identifiants web prévus et, si SSH est activé, avec les identifiants SSH. Utilisez l’UUID exact de la VM de l’appliance. Dans un **shell root sur l’hôte XCP-HL**, vérifiez chaque clé sans afficher sa valeur :
+Avant de supprimer les clés, attendez que l’appliance ait appliqué les comptes et vérifiez la connexion avec les identifiants web prévus et, si SSH est activé, avec les identifiants SSH. Utilisez l’UUID exact de la VM de l’appliance. Dans un **shell root sur l’hôte XCP-hl**, vérifiez chaque clé sans afficher sa valeur :
 
 ```bash
 for key in admin-account system-account-xoa-password xoa-updater-credentials; do
@@ -89,31 +121,9 @@ done
 
 Une clé absente est normale ; examinez toute erreur de suppression. Ne copiez pas toute la table `xenstore-data` dans un journal ou un rapport. Les anciens journaux du premier démarrage, exports de VM et sauvegardes des métadonnées du pool peuvent encore contenir les mots de passe du déploiement. Changez les mots de passe web et SSH fournis au déploiement, puis protégez ou retirez ces anciennes copies. Supprimer les clés actuelles n’efface pas les copies historiques.
 
-Gardez l’onglet de déploiement XO Lite ouvert jusqu’à la fin. Sur l’image reconstruite, le nettoyage dans l’invité a aussi supprimé `vm-data/admin-account` et `vm-data/system-account-xoa-password` de la table persistante `xenstore-data` de XAPI après le premier démarrage. Ce résultat a été observé sur un seul hôte XCP-HL v8.3 dans [#311](https://github.com/Vagrantin/xcp-hl/issues/311#issuecomment-6439980771). Ne supposez pas le même résultat avec les images anciennes, Vates, Ronivay ou personnalisées, ni avec les déploiements en échec ou abandonnés. Vérifiez et supprimez les clés restantes sur l’hôte comme ci-dessus, après l’application des comptes. Le correctif XO Lite de [#310](https://github.com/Vagrantin/xcp-hl/issues/310) couvre aussi les autres sources d’images. Une mise à jour du seul RPM de l’application ne remplace pas les scripts de configuration d’une ancienne image.
+Gardez l’onglet de déploiement XO Lite ouvert jusqu’à la fin. Sur l’image reconstruite, le nettoyage dans l’invité a aussi supprimé `vm-data/admin-account` et `vm-data/system-account-xoa-password` de la table persistante `xenstore-data` de XAPI après le premier démarrage. Ce résultat a été observé sur un seul hôte XCP-hl v8.3 dans [#311](https://github.com/Vagrantin/xcp-hl/issues/311#issuecomment-6439980771). Ne supposez pas le même résultat avec les images anciennes, Vates, Ronivay ou personnalisées, ni avec les déploiements en échec ou abandonnés. Vérifiez et supprimez les clés restantes sur l’hôte comme ci-dessus, après l’application des comptes. Le correctif XO Lite de [#310](https://github.com/Vagrantin/xcp-hl/issues/310) couvre aussi les autres sources d’images. Une mise à jour du seul RPM de l’application ne remplace pas les scripts de configuration d’une ancienne image.
 
 Pour les images reconstruites avec les correctifs #310/#311, un échec de la collecte au premier démarrage bloque volontairement le réseau ; XO Lite peut afficher « XOA ne répond pas » sans adresse IP. Depuis la console de la VM, consultez `systemctl status xoa-first-boot.service` et `/var/log/xoa-first-boot.log`. Ces images exigent une adresse e-mail et un mot de passe administrateur complets fournis par XO Lite ; un import de XVA sans ces données n’est pas accepté silencieusement. Corrigez les données de déploiement avant de redémarrer et conservez les clés jusqu’à la réussite de la collecte. Si la collecte a réussi mais que les identifiants n’ont pas été appliqués, consultez `systemctl status xoa-credentials.service` et relancez ce service après avoir corrigé la cause. Ne copiez pas le fichier `/etc/xoa-first-boot.env`, réservé à root, dans les rapports.
-
-## 3. Choisir la langue de l’interface
-
-1. Ouvrez l’**icône utilisateur → Utilisateur → Langue**.
-2. Sélectionnez **Français**. Les libellés changent aussitôt.
-
-Ce réglage ne modifie que l’interface de XOA-HL. La documentation a son propre sélecteur de langue, en haut de cette page. Certains libellés de l’appliance ne sont pas encore traduits. L’adresse `/#/user` ouvre toujours cet écran.
-
-## 4. Connecter l’hôte
-
-1. Ouvrez **Paramètres → Serveurs** (`/#/settings/servers`). Si votre hôte est déjà présent et connecté, vérifiez son inventaire au lieu de l’ajouter une seconde fois.
-2. Dans le formulaire, saisissez un libellé clair, l’**adresse IP de gestion ou le nom de l’hôte**, l’utilisateur `root` et le mot de passe défini à l’installation. Ne saisissez pas l’adresse de l’appliance.
-3. Sélectionnez **Connecter**. Si un avertissement de certificat autosigné apparaît, vérifiez d’abord qu’il s’agit bien de votre hôte. Acceptez ensuite le certificat pour ce serveur.
-4. Vérifiez l’absence d’indicateur d’erreur sur la ligne du serveur. Ouvrez ensuite l’inventaire et vérifiez que votre pool, votre hôte et vos dépôts de stockage (SR) apparaissent. **Enabled** signifie seulement que la connexion est activée, pas qu’elle fonctionne.
-
-**Vérification :** votre hôte et son stockage apparaissent, sans erreur de connexion. Vous pouvez maintenant [créer votre première VM](/docs/guides/create-vm/).
-
-## 5. Noter les versions installées
-
-Ouvrez **À propos** (`/#/about`) avec un compte administrateur. Notez la **version XOA-HL** et la **version de la VM XOA-HL**. Conservez-les avec le nom du fichier d’origine, sa somme de contrôle et le tag de l’image. Les deux fichiers du 2026-10-27 affichent les mêmes versions dans À propos. La vérification ci-dessus distingue leurs réglages Redis par défaut. Les mises à jour de paquets peuvent ensuite changer la version de l’application.
-
-La [matrice des versions](/docs/reference/release-matrix/) liste le contenu de chaque version publiée. Elle ne contient pas de résultats de tests.
 
 ## En cas de problème
 

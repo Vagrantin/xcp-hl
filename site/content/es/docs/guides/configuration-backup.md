@@ -6,14 +6,14 @@ weight: 81
 translationKey: xoa-manual-configuration-backup
 aliases: ["/es/docs/xoa-hl/configuration-backup/"]
 translationStatus: reviewed
-sourceRevision: sha256:05633ef4f66758e8e6f2c91bc4724045aa4c54b899ca74810a99c0248758a312
+sourceRevision: sha256:7253bee39cdfbc3cae5005b54865004870c23646a89087e7f3f6ad399775ad9e
 glossaryTerms: ["appliance", "backup", "host", "vm"]
 ---
 
-Antes del mantenimiento del dispositivo virtual, guarde la configuración de XO en un archivo y consérvelo separado de las copias de seguridad de las VM. Después pruebe ese archivo en un dispositivo virtual desechable. Los metadatos del pool necesitan su propio trabajo de copia de seguridad, descrito más abajo. Trabaje en el **navegador**, con una sesión de administrador de XO en XOA-HL.
+Antes del mantenimiento del appliance, guarde la configuración de XO en un archivo y consérvelo separado de las copias de seguridad de las VM. Después pruebe ese archivo en un appliance desechable. Los metadatos del pool necesitan su propio trabajo de copia de seguridad, descrito más abajo. Trabaje en el **navegador**, con una sesión de administrador de XO en XOA-HL.
 
 {{< callout type="info" >}}
-**Aplicable a** la imagen `xoa-image-20261027-ca44911`, el paquete `v5.113.2_e281c536-ce47` (Xen Orchestra 5.113.2). Probado en dispositivos virtuales de laboratorio el 27 de octubre de 2026: exportación, importación y recuperación en un dispositivo virtual nuevo de la misma versión. Esta página no describe un procedimiento de recuperación o de vuelta a una versión anterior admitido. Recompilado el 27 de octubre de 2026 con la corrección de aprovisionamiento de `build-xoa-hl@fa0c987`. Consulte [cómo identificar el archivo corregido](/docs/guides/first-login/#identify-the-rebuilt-image). Los resultados de exportación/importación y de creación de VM registrados en [#315](https://github.com/Vagrantin/xcp-hl/pull/315) son anteriores a esta recompilación. Aquí no consta ninguna repetición de esas pruebas con el archivo recompilado.
+**Aplicable a** la imagen `xoa-image-20261027-ca44911`, el paquete `v5.113.2_e281c536-ce47` (Xen Orchestra 5.113.2). Probado en appliances de laboratorio el 27 de octubre de 2026: exportación, importación y recuperación en un appliance nuevo de la misma versión. Esta página no describe un procedimiento de recuperación o de vuelta a una versión anterior admitido. Recompilado el 27 de octubre de 2026 con la corrección de aprovisionamiento de `build-xoa-hl@fa0c987`. Consulte [cómo identificar el archivo corregido](/docs/guides/first-login/#identify-the-rebuilt-image). Los resultados de exportación/importación y de creación de VM registrados en [#315](https://github.com/Vagrantin/xcp-hl/pull/315) son anteriores a esta recompilación. Aquí no consta ninguna repetición de esas pruebas con el archivo recompilado.
 {{< /callout >}}
 
 ## Qué incluye la exportación {#export-contents}
@@ -25,7 +25,7 @@ La exportación guarda la configuración de XO: usuarios y grupos, reglas de acc
 | Configuración de XO | Esta exportación desde **Settings → Config** |
 | Discos y datos de los invitados | Una [copia de seguridad y restauración de VM](/docs/guides/backup-restore/) independiente |
 | Metadatos del host y del pool | Una [copia de seguridad de los metadatos del pool](#pool-metadata) independiente. No se incluyen en esta exportación |
-| Sistema operativo del dispositivo virtual, paquetes RPM y registros de ejecución | No se incluyen en la exportación |
+| Sistema operativo del appliance, paquetes RPM y registros de ejecución | No se incluyen en la exportación |
 | Archivo TOML del servidor, archivos TLS, ajustes de actualización y zona horaria | No se incluyen en la exportación. Regístrelos por separado |
 
 Que la exportación termine no demuestra que el archivo pueda restaurar su instalación. Conserve junto a él una nota con las versiones de la imagen y de la aplicación.
@@ -35,39 +35,41 @@ Que la exportación termine no demuestra que el archivo pueda restaurar su insta
 1. En el **navegador**, inicie sesión como administrador de XO. Anote las [versiones instaladas](/docs/guides/maintenance/#record-versions).
 2. Abra **Settings → Config** (`/#/settings/config`). En **Export**, seleccione **Download current config**.
 3. Introduzca una frase de contraseña exclusiva y confirme. Si la deja vacía, la exportación no se cifra.
-4. Guarde la frase de contraseña por separado para seguir disponiendo de ella si pierde el dispositivo virtual.
+4. Guarde la frase de contraseña por separado para seguir disponiendo de ella si pierde el appliance.
 5. Si el navegador bloquea la nueva ventana, permite la descarga. Compruebe que se guardó un archivo no vacío: `config.json.gz`, con `.enc` añadido cuando está cifrado. No le cambie el nombre para que parezca una copia de seguridad de VM.
-6. Traslade el archivo a un almacenamiento protegido fuera del dispositivo virtual. Anote la fecha, el tamaño, las versiones y si está cifrado.
-7. Conserve la exportación anterior hasta que la nueva supere una prueba de importación en un dispositivo virtual aislado.
+6. Traslade el archivo a un almacenamiento protegido fuera del appliance. Anote la fecha, el tamaño, las versiones y si está cifrado.
+7. Conserve la exportación anterior hasta que la nueva supere una prueba de importación en un appliance aislado.
 
-**Comprobación:** puede acceder al archivo y a su frase de contraseña sin el dispositivo virtual original. Nunca adjunte el archivo a una incidencia pública ni pegue su contenido descifrado en un informe.
+{{< screenshot src="guides/settings-config.png" alt="Settings, XO config: Import y el botón Download current config" >}}
 
-## 2. Probar una importación en un dispositivo virtual aislado {#import-test}
+**Comprobación:** puede acceder al archivo y a su frase de contraseña sin el appliance original. Nunca adjunte el archivo a una incidencia pública ni pegue su contenido descifrado en un informe.
+
+## 2. Probar una importación en un appliance aislado {#import-test}
 
 {{< callout type="warning" >}}
-Una importación puede reconectar servidores guardados y habilitar programaciones guardadas. Puede modificar entradas existentes y sustituir usuarios en conflicto. No hay una operación de reversión de toda la importación: un error puede dejar cambios parciales. Nunca utilice un dispositivo virtual de producción para descubrir qué hace una exportación que no ha probado.
+Una importación puede reconectar servidores guardados y habilitar programaciones guardadas. Puede modificar entradas existentes y sustituir usuarios en conflicto. No hay una operación de reversión de toda la importación: un error puede dejar cambios parciales. Nunca utilice un appliance de producción para descubrir qué hace una exportación que no ha probado.
 {{< /callout >}}
 
 **Antes de empezar**
 
-- Utilice un dispositivo virtual desechable con las mismas versiones de imagen y paquete que anotó.
+- Utilice un appliance desechable con las mismas versiones de imagen y paquete que anotó.
 - Restrinja su red antes de importar: el navegador de prueba puede acceder a él, pero él no puede acceder a hosts de producción, remotos de copia de seguridad ni servicios externos.
 - Imponga esta restricción fuera de XO. Deshabilitar conexiones o programaciones antes de importar no basta, porque la importación puede restaurarlas.
-- Anote el estado del dispositivo virtual nuevo. Tenga preparadas las credenciales de la configuración exportada: la importación puede cambiar las cuentas.
+- Anote el estado del appliance nuevo. Tenga preparadas las credenciales de la configuración exportada: la importación puede cambiar las cuentas.
 
 1. Abra **Settings → Config**. Seleccione o arrastre el archivo exportado, seleccione **Import** e introduzca la frase de contraseña de la exportación. Espere al mensaje de éxito o de error.
 2. Si la importación tiene éxito, cierre la sesión y vuelva a iniciarla con una cuenta de administrador de la exportación.
 3. Compare los usuarios, permisos, remotos, servidores, trabajos y programaciones con sus registros del origen. Es normal que haya errores de conexión de servidores mientras la red esté bloqueada. La importación no elimina las cuentas que no están en el archivo: borre cualquier cuenta que no espere, por ejemplo `admin@admin.net`.
 4. Antes de permitir el acceso a cualquier recurso de prueba desechable, deshabilite las programaciones importadas y elimine o sustituya los destinos de producción. Vuelva a comprobar estos ajustes antes de cada prueba.
-5. Si falla la importación, registre el error y los registros de `xo-server`, eliminando los secretos. Descarte el dispositivo virtual y empiece con uno nuevo para el siguiente intento. No suponga que una importación fallida no cambió nada.
+5. Si falla la importación, registre el error y los registros de `xo-server`, eliminando los secretos. Descarte el appliance y empiece con uno nuevo para el siguiente intento. No suponga que una importación fallida no cambió nada.
 
-Compruebe primero que el administrador restaurado puede iniciar sesión. En **Settings → Users**, elimine las cuentas inesperadas o asigne contraseñas nuevas y únicas a las cuentas que conserve deliberadamente. Nunca elimine su único administrador operativo. Compruebe en una sesión privada del navegador que `admin@admin.net` con la contraseña `admin` se rechaza, y guarde el estado corregido con un reinicio limpio del dispositivo virtual antes de volver a conectar recursos de producción. La recompilación del 27 de octubre de 2026 corrige el aprovisionamiento. No cambia este comportamiento de la importación: los usuarios que no figuran en la exportación pueden permanecer en el destino.
+Compruebe primero que el administrador restaurado puede iniciar sesión. En **Settings → Users**, elimine las cuentas inesperadas o asigne contraseñas nuevas y únicas a las cuentas que conserve deliberadamente. Nunca elimine su único administrador operativo. Compruebe en una sesión privada del navegador que `admin@admin.net` con la contraseña `admin` se rechaza, y guarde el estado corregido con un reinicio limpio del appliance antes de volver a conectar recursos de producción. La recompilación del 27 de octubre de 2026 corrige el aprovisionamiento. No cambia este comportamiento de la importación: los usuarios que no figuran en la exportación pueden permanecer en el destino.
 
 **Comprobación:** el administrador exportado puede iniciar sesión y los usuarios, permisos, remotos, trabajos y programaciones coinciden con sus registros. Un mensaje de éxito por sí solo no demuestra que pueda recuperar el sistema. No se abordan aquí una frase de contraseña incorrecta, usuarios en conflicto ni una importación interrumpida.
 
 ## Configurar la protección de metadatos del pool {#pool-metadata}
 
-Un trabajo independiente de **Pool metadata** copia los metadatos de un pool. XO lee un flujo XAPI `/pool/xmldbdump` del pool seleccionado. Escriba `data` y `metadata.json` en un remoto, bajo `xo-pool-metadata-backups/<schedule>/<pool>/<timestamp>/`. No es la exportación de **Settings → Config**, una copia de seguridad de discos de VM, una imagen del dispositivo virtual ni un método probado para recuperar un host. Los metadatos pueden revelar detalles de su infraestructura: restrinja el acceso al remoto y nunca adjunte estos archivos a una incidencia pública.
+Un trabajo independiente de **Pool metadata** copia los metadatos de un pool. XO lee un flujo XAPI `/pool/xmldbdump` del pool seleccionado. Escriba `data` y `metadata.json` en un remoto, bajo `xo-pool-metadata-backups/<schedule>/<pool>/<timestamp>/`. No es la exportación de **Settings → Config**, una copia de seguridad de discos de VM, una imagen del appliance ni un método probado para recuperar un host. Los metadatos pueden revelar detalles de su infraestructura: restrinja el acceso al remoto y nunca adjunte estos archivos a una incidencia pública.
 
 **Antes de empezar**
 
@@ -117,17 +119,17 @@ Solo después de revisar estos requisitos, elija un punto exacto y un pool de de
 
 ## Límites de recuperación y reversión {#recovery-limits}
 
-Ante una pérdida real, conserve el dispositivo virtual averiado y las pruebas. Identifique las versiones exactas y utilice un plan de recuperación que haya superado una prueba aislada para esas versiones. Nunca conecte dos copias con programaciones activas a los mismos destinos de producción.
+Ante una pérdida real, conserve el appliance averiado y las pruebas. Identifique las versiones exactas y utilice un plan de recuperación que haya superado una prueba aislada para esas versiones. Nunca conecte dos copias con programaciones activas a los mismos destinos de producción.
 
 Un paquete RPM anterior no constituye una reversión completa. Volver a una versión anterior no deshace las actualizaciones del sistema operativo, no restaura los datos de XO ni recupera los archivos independientes enumerados arriba. Las importaciones entre `v5.113.2_e281c536-ce43` y `v5.113.2_e281c536-ce47`, que usan la misma versión de Xen Orchestra, funcionaron en el laboratorio en ambos sentidos. No se han probado las importaciones entre versiones de Xen Orchestra ni la recuperación mediante una versión anterior. Si falla una actualización, consulte [mantenimiento](/docs/guides/maintenance/#update-problems) y [solución de problemas](/docs/guides/troubleshooting/).
 
 ### Límite de la recuperación admitida (OP04/OP05) {#supported-recovery-boundary}
 
-Se aplica a: Xen Orchestra 5.113.2 (`e281c536`) en XOA-HL ce40 y ce47. **Este manual no admite para estas versiones una reversión o vuelta a una versión anterior completa del dispositivo virtual, ni un procedimiento de recuperación ante desastres con una imagen nueva.** Es un límite de soporte documentado, no una afirmación de que instalar un RPM anterior o importar la configuración sea técnicamente imposible.
+Se aplica a: Xen Orchestra 5.113.2 (`e281c536`) en XOA-HL ce40 y ce47. **Para estas versiones, estas guías no cubren la vuelta completa del appliance a una versión anterior ni la recuperación ante desastres con una imagen nueva.** Es un límite de soporte documentado, no una afirmación de que instalar un RPM anterior o importar la configuración sea técnicamente imposible.
 
-El exportador de configuración serializa los ajustes registrados de XO, no el sistema operativo del dispositivo virtual, la transacción RPM, los discos de los invitados, las claves TLS ni los archivos del operador. El actualizador de XOA-HL ejecuta un `dnf update` hacia delante; no ofrece ninguna reversión coordinada de datos y sistema operativo. Las observaciones anteriores sobre la importación de ajustes entre ce43 y ce47 no validan la recuperación del dispositivo virtual completo.
+El exportador de configuración serializa los ajustes registrados de XO, no el sistema operativo del appliance, la transacción RPM, los discos de los invitados, las claves TLS ni los archivos del operador. El actualizador de XOA-HL ejecuta un `dnf update` hacia delante; no ofrece ninguna reversión coordinada de datos y sistema operativo. Las observaciones anteriores sobre la importación de ajustes entre ce43 y ce47 no validan la recuperación del appliance completo.
 
-Antes de poder ofrecer una receta de recuperación, conserve una imagen conocida y la identidad RPM exacta, una exportación de configuración cifrada con su frase de contraseña, la configuración del operador con TLS y otros archivos locales protegidos por separado, y copias de seguridad independientes de las VM. Conserve desconectado el dispositivo virtual averiado. Un sustituto debe arrancar aislado de todos los hosts gestionados, destinos de copias y de la red de producción **antes** de importar los ajustes, porque la importación puede activar conexiones y programaciones. Después necesita un acceso local verificado, ajustes y archivos restaurados, programaciones deshabilitadas, una reconexión deliberada de hosts y remotos, una restauración aislada de un invitado y comprobaciones de trabajos duplicados. Los errores de importación pueden dejar un estado parcial; reconstruya el destino desechable en lugar de reintentar a ciegas.
+Antes de poder ofrecer una receta de recuperación, conserve una imagen conocida y la identidad RPM exacta, una exportación de configuración cifrada con su frase de contraseña, la configuración del operador con TLS y otros archivos locales protegidos por separado, y copias de seguridad independientes de las VM. Conserve desconectado el appliance averiado. Un sustituto debe arrancar aislado de todos los hosts gestionados, destinos de copias y de la red de producción **antes** de importar los ajustes, porque la importación puede activar conexiones y programaciones. Después necesita un acceso local verificado, ajustes y archivos restaurados, programaciones deshabilitadas, una reconexión deliberada de hosts y remotos, una restauración aislada de un invitado y comprobaciones de trabajos duplicados. Los errores de importación pueden dejar un estado parcial; reconstruya el destino desechable en lugar de reintentar a ciegas.
 
 Estos son requisitos previos para una prueba futura, no una secuencia verificada de recuperación con una imagen nueva. Hasta que se supere ese ejercicio concreto para la versión, obtenga un plan de recuperación aprobado por los mantenedores. No ejecute `dnf downgrade`, no sobrescriba Redis ni conecte un sustituto sin verificar junto al programador antiguo como atajo de recuperación.
 

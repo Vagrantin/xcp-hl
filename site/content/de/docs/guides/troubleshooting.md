@@ -6,7 +6,7 @@ weight: 82
 translationKey: xoa-manual-troubleshooting
 aliases: ["/de/docs/xoa-hl/troubleshooting/"]
 translationStatus: reviewed
-sourceRevision: sha256:405040047beeed6d8744dfd1777a03cc8297a35882523191c843fc74ef00cd80
+sourceRevision: sha256:5211f66269aa6acf5e3bc92579beed2c5ca2074618b0522ee503a96db798a9a8
 glossaryTerms: ["appliance", "backup", "host", "vm"]
 ---
 
@@ -16,7 +16,7 @@ Beginnen Sie mit dem Symptom und dem letzten vorherigen Vorgang und folgen Sie d
 **Gilt für** Image `xoa-image-20261022-a280852`, Paket `v5.113.2_e281c536-ce40` (Xen Orchestra 5.113.2). Grundlage ist der veröffentlichte Code; noch nicht auf einem Laborsystem getestet. Zum am 27.10.2026 mit der Bereitstellungskorrektur (`build-xoa-hl@fa0c987`) neu erstellten Image siehe [Erste Anmeldung](/docs/guides/first-login/#identify-the-rebuilt-image). Der oben genannte Testumfang bleibt unverändert.
 {{< /callout >}}
 
-Die beiden Zeilen unten zu Betriebszustand und Größenänderung von VMs stützen sich auf die [Ergebnisse des Labortests](https://github.com/Vagrantin/xcp-hl/issues/198#issuecomment-6459388202) mit einem Gast auf XOA-HL `v5.113.2_e281c536-ce47` und einem verschachtelten XCP-HL-v8.3-ce44-Host vom 28.10.2026. Die übrigen Verfahren auf dieser Seite wurden in diesem Labor nicht getestet.
+Die beiden Zeilen unten zu Betriebszustand und Größenänderung von VMs stützen sich auf die [Ergebnisse des Labortests](https://github.com/Vagrantin/xcp-hl/issues/198#issuecomment-6459388202) mit einem Gast auf XOA-HL `v5.113.2_e281c536-ce47` und einem verschachtelten XCP-hl-v8.3-ce44-Host vom 28.10.2026. Die übrigen Verfahren auf dieser Seite wurden in diesem Labor nicht getestet.
 
 ## Mit dem Symptom beginnen {#symptoms}
 
@@ -268,7 +268,7 @@ Existiert der Name nicht, erstellt der Befehl einen neuen lokalen Administrator.
 
 ## Problem melden {#report-a-problem}
 
-[Öffnen Sie ein XCP-HL-Issue](https://github.com/Vagrantin/xcp-hl/issues/new). Geben Sie als Text an:
+[Öffnen Sie ein XCP-hl-Issue](https://github.com/Vagrantin/xcp-hl/issues/new). Geben Sie als Text an:
 
 - Seiten-URL und Sprache oder Appliance-Route des Problems.
 - Image-Tag, Versionen unter **About**, installierte RPM- und Node-Versionen sowie Stable- oder Testing-Kanal.
@@ -286,7 +286,7 @@ Entfernen Sie Passwörter, Token, Cookies, private Hostnamen und Adressen sowie 
 {{< /details >}}
 ## FAQ zu Bereitstellung, Speicher und Anmeldung (OP06) {#failure-faq}
 
-Gilt fÃ¼r: Xen Orchestra 5.113.2 (`e281c536`) in XOA-HL ce40 und ce47. Erfassen Sie zuerst das tatsächliche Image, das RPM, die Host-Version, die UTC-Zeit und den Aufgabenfehler. Diese Prüfungen zeigen, welche Schicht ausfällt. Eine Korrektur zählt erst, wenn ihre Prüfung erfolgreich ist.
+Gilt für: Xen Orchestra 5.113.2 (`e281c536`) in XOA-HL ce40 und ce47. Erfassen Sie zuerst das tatsächliche Image, das RPM, die Host-Version, die UTC-Zeit und den Aufgabenfehler. Diese Prüfungen zeigen, welche Schicht ausfällt. Eine Korrektur zählt erst, wenn ihre Prüfung erfolgreich ist.
 
 | Symptom | Sichere Diagnose und nächster Schritt | Erfolgsprüfung |
 | --- | --- | --- |

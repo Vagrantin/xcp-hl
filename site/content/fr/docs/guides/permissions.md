@@ -6,7 +6,7 @@ weight: 70
 translationKey: xoa-manual-permissions
 aliases: ["/fr/docs/xoa-hl/permissions/"]
 translationStatus: reviewed
-sourceRevision: sha256:9467c21156c251b0b8a86c2027824bd1e42d34a0c362cca2775f2feb997a8dea
+sourceRevision: sha256:36a1fd474e0908017ea2cac0bbb6a2753ef1e9932baf1c2e9e5916dae165df51
 glossaryTerms: ["appliance", "vm", "host", "pool"]
 ---
 
@@ -16,7 +16,7 @@ Créez un utilisateur de test, donnez-lui accès à une VM, puis essayez un grou
 **S’applique à** l’image `xoa-image-20261022-a280852`, paquet `v5.113.2_e281c536-ce40` (Xen Orchestra 5.113.2). Rédigé d’après le code publié ; pas encore testé en laboratoire. Les permissions contrôlent ce qu’un utilisateur peut faire, pas ce qu’il peut lire : dans cette version, tout compte connecté peut lire tout l’inventaire par l’API. Avec le plan open source par défaut de ce build, le code active les écrans des droits et du libre-service : aucun abonnement Vates n’est nécessaire.
 {{< /callout >}}
 
-**Test en laboratoire, 2026-10-28 :** un compte normal de test et un invité jetable sur XOA-HL `v5.113.2_e281c536-ce47` (`ca44911`), sur un seul hôte XCP-HL v8.3-ce44 imbriqué. Dans l’interface web, le compte sans droits voyait « There are no VMs! ». Les pages Utilisateurs et ACL des paramètres renvoyaient « Page not found ». Les demandes de démarrage et de modification avec Viewer étaient refusées avec « not enough permissions », sans changer la VM. Avec Operator, le démarrage fonctionnait, mais le renommage et la suppression étaient refusés. Le démarrage restait refusé après le retrait du droit Viewer. Ce sont les restrictions appliquées par l’interface web et ses demandes d’action dans le [compte rendu du test](https://github.com/Vagrantin/xcp-hl/issues/198#issuecomment-6459388202). Les résultats ultérieurs sur l’accès par groupe sont liés dans la section ci-dessous ; les procédures détaillées dans le navigateur reposent uniquement sur le code publié.
+**Test en laboratoire, 2026-10-28 :** un compte normal de test et un invité jetable sur XOA-HL `v5.113.2_e281c536-ce47` (`ca44911`), sur un seul hôte XCP-hl v8.3-ce44 imbriqué. Dans l’interface web, le compte sans droits voyait « There are no VMs! ». Les pages Utilisateurs et ACL des paramètres renvoyaient « Page not found ». Les demandes de démarrage et de modification avec Viewer étaient refusées avec « not enough permissions », sans changer la VM. Avec Operator, le démarrage fonctionnait, mais le renommage et la suppression étaient refusés. Le démarrage restait refusé après le retrait du droit Viewer. Ce sont les restrictions appliquées par l’interface web et ses demandes d’action dans le [compte rendu du test](https://github.com/Vagrantin/xcp-hl/issues/198#issuecomment-6459388202). Les résultats ultérieurs sur l’accès par groupe sont liés dans la section ci-dessous ; les procédures détaillées dans le navigateur reposent uniquement sur le code publié.
 
 La liste d’objets de l’API n’est pas limitée aux objets autorisés ([#309](https://github.com/Vagrantin/xcp-hl/issues/309)). Ne donnez donc pas d’accès API à un compte qui ne doit pas voir l’inventaire.
 
@@ -54,6 +54,8 @@ Vérifiez que cette session est bien celle de l’utilisateur de test, et non un
 1. En tant qu’administrateur, ouvrez **Paramètres → Droits** (`/#/settings/acls`).
 2. Choisissez uniquement l’utilisateur de test comme sujet, uniquement la VM jetable comme objet et **Viewer** comme rôle. Sélectionnez **Créer**.
 3. Vérifiez le sujet, l’objet et le rôle de la nouvelle ligne.
+
+{{< screenshot src="guides/settings-acls.png" alt="Settings, ACLs : choisissez un utilisateur ou un groupe, un objet et un rôle, puis Create" >}}
 
 Ne choisissez pas tous les objets ni le pool entier. Le formulaire accepte plusieurs sujets et objets, et crée une règle pour chaque paire. Vérifiez les identités plutôt que des noms d’affichage proches. Les filtres d’objets et de tags sélectionnent les objets actuels ; ils ne créent aucune règle pour les objets futurs.
 

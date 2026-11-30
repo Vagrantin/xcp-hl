@@ -1,19 +1,19 @@
 ---
-title: "Configurar el servicio del dispositivo virtual"
+title: "Configurar el servicio del appliance"
 linkTitle: "Configuración del servicio"
 description: "Localizar los archivos de configuración del servicio, comprobar las vías de acceso y el certificado HTTPS y aplicar un cambio de forma segura."
 weight: 91
 translationKey: xoa-manual-configuration
 aliases: ["/es/docs/xoa-hl/configuration/"]
 translationStatus: reviewed
-sourceRevision: sha256:5419892ac92728d479fa68109b697d1544c89416fdc8b3178b392327295da3dc
+sourceRevision: sha256:1d281532cd40f4d3f9a7d783717d577c09bc7069b56b74a1d6b0ec19156b6e3c
 glossaryTerms: ["appliance", "host", "pool"]
 ---
 
-Localice los archivos de configuración de xo-server del dispositivo virtual XOA-HL, compruebe su acceso de administración y su certificado HTTPS y aplique un cambio de forma segura. Trabaje como root en una consola dentro del dispositivo virtual, con otra consola independiente preparada. Estos archivos son independientes de los ajustes y registros que exporta la interfaz web.
+Localice los archivos de configuración de xo-server del appliance XOA-HL, compruebe su acceso de administración y su certificado HTTPS y aplique un cambio de forma segura. Trabaje como root en una consola dentro del appliance, con otra consola independiente preparada. Estos archivos son independientes de los ajustes y registros que exporta la interfaz web.
 
 {{< callout type="info" >}}
-**Aplicable a** la imagen `xoa-image-20261022-a280852`, el paquete `v5.113.2_e281c536-ce47` (Xen Orchestra 5.113.2). Probado en un dispositivo virtual de laboratorio el 27 de octubre de 2026.
+**Aplicable a** la imagen `xoa-image-20261022-a280852`, el paquete `v5.113.2_e281c536-ce47` (Xen Orchestra 5.113.2). Probado en un appliance de laboratorio el 27 de octubre de 2026.
 {{< /callout >}}
 
 ## Localizar los archivos de configuración {#settings-files}
@@ -24,18 +24,18 @@ Localice los archivos de configuración de xo-server del dispositivo virtual XOA
 | `/root/.config/xo-server/config.toml` | Sus propios ajustes (archivo del operador). Se crea durante la instalación solo si no existe | Guarde una copia privada antes de editarlo. La instalación del paquete conserva este archivo |
 | `/root/.config/xo-server/config.z-auto.json` | Ajustes que escribe el propio servidor | Compruebe si existe al buscar valores sobrescritos. No lo sobrescriba a ciegas |
 | Base de datos Redis | Registros de la aplicación XO | Utilice la exportación e importación de la interfaz web dentro de su alcance documentado |
-| `/etc/xoa-hl/update.conf` | Modo, programación y canal de las actualizaciones del dispositivo virtual | Utilice **Settings → XOA-HL Updates** y la guía de actualización |
-| `/opt/xo/xoahl.crt` y `xoahl.key` | Certificado TLS y clave privada del dispositivo virtual | Conserve una copia independiente. Nunca adjunte la clave privada a un informe |
+| `/etc/xoa-hl/update.conf` | Modo, programación y canal de las actualizaciones del appliance | Utilice **Settings → XOA-HL Updates** y la guía de actualización |
+| `/opt/xo/xoahl.crt` y `xoahl.key` | Certificado TLS y clave privada del appliance | Conserve una copia independiente. Nunca adjunte la clave privada a un informe |
 
 El servicio systemd distribuido se ejecuta como root y lee la configuración de usuario en `/root/.config`. xo-server también lee `/etc/xo-server/config.*` y los archivos locales `.xo-server.*`, y combina varios archivos. Antes de decidir qué valor se aplica, compruebe si hay ajustes personalizados del servicio y otros archivos de configuración. Esta página solo aborda el servicio distribuido, no una cuenta de servicio personalizada.
 
-La [exportación de configuración](/docs/guides/configuration-backup/) no incluye su archivo TOML, los archivos TLS ni los ajustes de actualización. Para ellos, consulte [mantenimiento del dispositivo virtual](/docs/guides/maintenance/) y [actualizaciones](/docs/guides/updates/).
+La [exportación de configuración](/docs/guides/configuration-backup/) no incluye su archivo TOML, los archivos TLS ni los ajustes de actualización. Para ellos, consulte [mantenimiento del appliance](/docs/guides/maintenance/) y [actualizaciones](/docs/guides/updates/).
 
-## Establecer la URL del dispositivo virtual para descubrir pools {#public-url}
+## Establecer la URL del appliance para descubrir pools {#public-url}
 
-`http.publicUrl` establece la URL del dispositivo virtual que XO registra en cada pool conectado para su descubrimiento. No crea un punto de escucha, un certificado ni un registro DNS. Utilice una URL HTTPS real del dispositivo virtual, con DNS coincidente y un certificado de confianza, y compruebe primero que se abre en un navegador. Lea [Hosts y pools](/docs/guides/hosts-pools/) antes de cambiarla.
+`http.publicUrl` establece la URL del appliance que XO registra en cada pool conectado para su descubrimiento. No crea un punto de escucha, un certificado ni un registro DNS. Utilice una URL HTTPS real del appliance, con DNS coincidente y un certificado de confianza, y compruebe primero que se abre en un navegador. Lea [Hosts y pools](/docs/guides/hosts-pools/) antes de cambiarla.
 
-Pruébelo en un dispositivo virtual de laboratorio que pueda reconstruir. Añada la propiedad a la tabla `[http]` **existente**. Este ejemplo mínimo conserva el punto de escucha HTTPS y la dirección de Redis distribuidos. No sustituye un archivo que haya personalizado:
+Pruébelo en un appliance de laboratorio que pueda reconstruir. Añada la propiedad a la tabla `[http]` **existente**. Este ejemplo mínimo conserva el punto de escucha HTTPS y la dirección de Redis distribuidos. No sustituye un archivo que haya personalizado:
 
 ```toml
 [http]
@@ -64,12 +64,12 @@ Esta comprobación solo lee; no cambia nada. La configuración distribuida escuc
 
 | Vía | Qué anotar y comprobar |
 | --- | --- |
-| Navegador autorizado → XOA-HL | Anote la VM del dispositivo virtual y su dirección, el nombre resuelto, el endpoint HTTPS real y la identidad del certificado. Desde un cliente autorizado, vuelva a iniciar sesión y compruebe la lista de hosts. El punto de escucha distribuido es `443`, pero comprueba la configuración instalada y el endpoint real. `http.publicUrl` solo anuncia una dirección; no abre un puerto. |
-| XOA-HL → hosts y pools | En **Settings → Servers**, anote la dirección del servidor conectado, los identificadores esperados del pool y del host, y cómo se trata el certificado. Compruebe la lista de hosts en vivo y, si ya las ha probado en el laboratorio, las [estadísticas de hosts](/docs/guides/hosts-pools/#host-statistics) recientes de solo lectura. Iniciar sesión en el navegador no demuestra por sí solo que el dispositivo virtual llegue a los hosts. |
-| Navegador → consola a través de XOA-HL → host de la VM | Si necesita la consola, abra una VM de prueba en ejecución con la [guía de consola](/docs/guides/vm-operations/#vm-console). Anote el resultado en el navegador y el host donde se ejecuta la VM. La consola utiliza una conexión WebSocket independiente desde el dispositivo virtual a ese host; una lista de hosts que funciona no la demuestra. |
-| XOA-HL → remotos de copia de seguridad y actualizaciones | Enumere cada remoto de copia de seguridad y los servicios de paquetes, DNS y hora del dispositivo virtual, con sus responsables. Pruebe un remoto con su [procedimiento de copia de seguridad](/docs/guides/backup-restore/) y el acceso a paquetes con la [guía de actualización del dispositivo virtual](/docs/guides/maintenance/). Un inicio de sesión web correcto no demuestra estas vías. |
+| Navegador autorizado → XOA-HL | Anote la VM del appliance y su dirección, el nombre resuelto, el endpoint HTTPS real y la identidad del certificado. Desde un cliente autorizado, vuelva a iniciar sesión y compruebe la lista de hosts. El punto de escucha distribuido es `443`, pero comprueba la configuración instalada y el endpoint real. `http.publicUrl` solo anuncia una dirección; no abre un puerto. |
+| XOA-HL → hosts y pools | En **Settings → Servers**, anote la dirección del servidor conectado, los identificadores esperados del pool y del host, y cómo se trata el certificado. Compruebe la lista de hosts en vivo y, si ya las ha probado en el laboratorio, las [estadísticas de hosts](/docs/guides/hosts-pools/#host-statistics) recientes de solo lectura. Iniciar sesión en el navegador no demuestra por sí solo que el appliance llegue a los hosts. |
+| Navegador → consola a través de XOA-HL → host de la VM | Si necesita la consola, abra una VM de prueba en ejecución con la [guía de consola](/docs/guides/vm-operations/#vm-console). Anote el resultado en el navegador y el host donde se ejecuta la VM. La consola utiliza una conexión WebSocket independiente desde el appliance a ese host; una lista de hosts que funciona no la demuestra. |
+| XOA-HL → remotos de copia de seguridad y actualizaciones | Enumere cada remoto de copia de seguridad y los servicios de paquetes, DNS y hora del appliance, con sus responsables. Pruebe un remoto con su [procedimiento de copia de seguridad](/docs/guides/backup-restore/) y el acceso a paquetes con la [guía de actualización del appliance](/docs/guides/maintenance/). Un inicio de sesión web correcto no demuestra estas vías. |
 
-En un dispositivo virtual de laboratorio cuya versión haya identificado:
+En un appliance de laboratorio cuya versión haya identificado:
 
 1. Para cada vía necesaria, anote el cliente de origen, el nombre o la dirección de destino, el servicio, el resultado y la hora.
 2. Pida al responsable de la red que compruebe que un cliente de prueba no autorizado no pueda acceder a la página web de inicio de sesión, con una prueba permitida y registros independientes. Un ping bloqueado no demuestra ni aislamiento HTTPS ni que la administración siga funcionando.
@@ -89,8 +89,8 @@ El paquete no distribuye una clave privada compartida. Durante la instalación g
 
 1. Asegúrese de disponer de una consola independiente y de una cuenta de administrador local.
 2. Anote de forma privada la imagen y el paquete instalados, los valores efectivos de `http.listen` y cualquier ajuste sobrescrito por la configuración combinada. Ejecute `systemctl cat xo-server` para ver los ajustes del servicio.
-3. Anote si hay un proxy inverso, un balanceador de carga u otro endpoint TLS delante del dispositivo virtual. `http.publicUrl` solo anuncia una dirección: no muestra el punto de escucha ni el certificado que ven los navegadores. Deténgase si encuentra varios puntos de escucha o algo inesperado en el puerto `443`.
-4. En el **dispositivo virtual**, lea únicamente los metadatos del certificado, la clave y el marcador configurados. Para las rutas distribuidas, estos comandos de solo lectura muestran los modos de archivo y los campos públicos del certificado sin imprimir la clave privada:
+3. Anote si hay un proxy inverso, un balanceador de carga u otro endpoint TLS delante del appliance. `http.publicUrl` solo anuncia una dirección: no muestra el punto de escucha ni el certificado que ven los navegadores. Deténgase si encuentra varios puntos de escucha o algo inesperado en el puerto `443`.
+4. En el **appliance**, lea únicamente los metadatos del certificado, la clave y el marcador configurados. Para las rutas distribuidas, estos comandos de solo lectura muestran los modos de archivo y los campos públicos del certificado sin imprimir la clave privada:
 
    ```bash
    stat -c '%n %U:%G %a %s %y' /opt/xo/xoahl.crt /opt/xo/xoahl.key /var/lib/xoa-hl/tls-generated
@@ -102,9 +102,9 @@ El paquete no distribuye una clave privada compartida. Durante la instalación g
 6. Si OpenSSL está disponible y el responsable le ha proporcionado la cadena de confianza, ejecute `openssl s_client -connect <name>:<port> -servername <name> -verify_hostname <name> -verify_return_error -brief </dev/null` con el nombre DNS y el puerto reales. Para una CA privada, añada el `-CAfile <ca-path>` aprobado por el responsable. Compruebe la versión de OpenSSL instalada antes de utilizar estas opciones.
 7. Compare la huella digital, el nombre, la cadena y la fecha de caducidad del certificado con el endpoint esperado.
 
-**Comprobación:** ha anotado el certificado que recibe el navegador y los archivos de los que procede. El certificado autofirmado creado durante la instalación puede no superar la comprobación de confianza: anote ese resultado, pero no desactive la verificación ni afirme que es un certificado de confianza. Si un proxy gestiona TLS, su certificado puede diferir del archivo del dispositivo virtual; anote ambos por separado.
+**Comprobación:** ha anotado el certificado que recibe el navegador y los archivos de los que procede. El certificado autofirmado creado durante la instalación puede no superar la comprobación de confianza: anote ese resultado, pero no desactive la verificación ni afirme que es un certificado de confianza. Si un proxy gestiona TLS, su certificado puede diferir del archivo del appliance; anote ambos por separado.
 
-**Antes de planificar una sustitución**, acuerde con los responsables del certificado y del dispositivo virtual:
+**Antes de planificar una sustitución**, acuerde con los responsables del certificado y del appliance:
 
 - la nueva cadena de certificados, su clave privada correspondiente, los nombres que cubre y su fecha de caducidad;
 - el almacenamiento seguro, el propietario de los archivos y sus permisos;
@@ -118,11 +118,11 @@ Un archivo de configuración válido, los archivos presentes o un reinicio corre
 
 **Antes de empezar**
 
-- Conserve una copia privada del archivo original del operador fuera del dispositivo virtual y anote sus permisos.
+- Conserve una copia privada del archivo original del operador fuera del appliance y anote sus permisos.
 - Tenga preparado el acceso a consola.
 - Espere a que terminen los trabajos de copia de seguridad, restauración y administración.
 
-Después de editar el archivo, ejecute esta comprobación dentro del dispositivo virtual como root:
+Después de editar el archivo, ejecute esta comprobación dentro del appliance como root:
 
 ```bash
 cd /opt/xo/packages/xo-server

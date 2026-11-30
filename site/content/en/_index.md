@@ -40,23 +40,23 @@ through a stabilisation cycle. **Expect breaking changes at every release.**
   >}}
   {{< hextra/feature-card
     title="Your choice of XO"
-    subtitle="Deploy the hl image (XOA-hl, the administration WebUI), the official Vates appliance, Ronivay’s build, or your own image from XO Lite."
+    subtitle="From XO Lite, deploy XOA-HL (this project’s Xen Orchestra), the official Vates appliance, Ronivay’s build, or your own image."
   >}}
   {{< hextra/feature-card
-    title="Cleaned up menus"
-    subtitle="XOA-hl simplifies Xen Orchestra with focused menus and integrated XCP-hl update controls."
+    title="Simpler menus"
+    subtitle="XOA-HL simplifies Xen Orchestra with focused menus and integrated XCP-hl update controls."
   >}}
   {{< hextra/feature-card
     title="Ready-to-use ISO library"
     subtitle="On a suitable disk of at least 100 GB, a fresh install reserves a 20 GB ISO library and registers it on first boot."
   >}}
   {{< hextra/feature-card
-    title="Signed, updatable in place"
+    title="Signed and easy to update"
     subtitle="Every ISO and RPM is signed with the XCP-hl GPG key, and a running host picks up updates from the project's yum repository."
   >}}
   {{< hextra/feature-card
-    title="Pinned, not bleeding edge"
-    subtitle="XO Lite and XOA-hl use fixed upstream revisions. Changes to those pins are deliberate; the release matrix records what each build shipped."
+    title="Fixed versions"
+    subtitle="XO Lite and XOA-HL are built from fixed upstream versions. Each version change is deliberate, and the release matrix lists what every build contains."
   >}}
 {{< /hextra/feature-grid >}}
 

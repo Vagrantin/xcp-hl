@@ -6,7 +6,7 @@ weight: 41
 translationKey: xoa-manual-guest-tools
 aliases: ["/de/docs/xoa-hl/guest-tools/"]
 translationStatus: reviewed
-sourceRevision: sha256:b33c81ebb5d81c67bc786f64145b80c80a063e3836134f53b46590995ecf327e
+sourceRevision: sha256:f79ddfd9b70ff7cd25ecfdc236168088b6d042cd5a6095c656010ffa315932bb
 glossaryTerms: ["appliance", "backup", "host", "vm"]
 ---
 
@@ -24,7 +24,7 @@ Installieren Sie den Verwaltungsagenten innerhalb einer Linux-Gast-VM, prüfen S
 - Planen Sie ein Wartungsfenster für den Herunterfahrtest. Speichern Sie die Arbeit im Gast und nehmen Sie die VM aus geplanten Jobs. Bevor Sie einen wichtigen Gast ändern, erstellen Sie eine unabhängige [Sicherung und testen eine isolierte Wiederherstellung](/docs/guides/backup-restore/).
 - Der Gast benötigt funktionierendes DNS, richtige Uhrzeit und Zugriff auf seine genehmigten Ubuntu-Noble-Repositories einschließlich `universe`. Verwenden Sie ein genehmigtes Labornetz. Ändern Sie nicht das Host-Verwaltungsnetz zum Erreichen eines Paketspiegels. Diese Anleitung fügt keine Repositories hinzu und verwendet kein Tools-ISO.
 
-Führen Sie die Shell-Befehle dieser Seite ausschließlich **in der Gastkonsole** aus, niemals auf dem XCP-HL-Host oder der XOA-HL-Appliance. Lesen Sie den VM-Status und verwenden Sie ihre Stromschaltflächen im **Browser** unter der Appliance-Adresse.
+Führen Sie die Shell-Befehle dieser Seite ausschließlich **in der Gastkonsole** aus, niemals auf dem XCP-hl-Host oder der XOA-HL-Appliance. Lesen Sie den VM-Status und verwenden Sie ihre Stromschaltflächen im **Browser** unter der Appliance-Adresse.
 
 ## Status der Gastwerkzeuge prüfen {#guest-tools-status}
 
@@ -133,6 +133,6 @@ Planen Sie für spätere Updates ein eigenes Wartungsfenster für Gastbetriebssy
 - **Werkzeugstatus und Stromaktionen**: [Reihenfolge der Werkzeugmeldungen](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-web/src/xo-app/vm/tab-general.js), [Felder zum Gastbetriebssystem](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-web/src/xo-app/vm/tab-advanced.js), [Zuordnung der Gastmetriken](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/xapi-object-to-xo.mjs), [Stopp- und Erzwingen-Bestätigungen](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-web/src/common/xo/index.js), [VM-Berechtigung operate](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/api/vm.mjs).
 - **HomeLab-Build**: [Patch-Auswahl in xoa-hl](https://github.com/Vagrantin/xoa-hl/blob/a28085219cdfe9d20700e6060377f5059e42e6b5/scripts/build-xo.sh).
 - **Ubuntu-Paket (am 2026-10-15 geprüft)**: [Paket `7.20.2-0ubuntu1`](https://packages.ubuntu.com/noble/xe-guest-utilities), [amd64-Dateiliste](https://packages.ubuntu.com/noble/amd64/xe-guest-utilities/filelist), [Debian-Paketierung](https://archive.ubuntu.com/ubuntu/pool/universe/x/xe-guest-utilities/xe-guest-utilities_7.20.2-0ubuntu1.debian.tar.xz) (`debian/xe-guest-utilities.xe-daemon.service`, `debian/proc-xen.mount`).
-- **Hintergrund**: [XCP-ng-Linux-Gastwerkzeuge](https://docs.xcp-ng.org/vms/#linux-guest-tools) (allgemeine Informationen, keine Kompatibilitätsaussage für XCP-HL).
+- **Hintergrund**: [XCP-ng-Linux-Gastwerkzeuge](https://docs.xcp-ng.org/vms/#linux-guest-tools) (allgemeine Informationen, keine Kompatibilitätsaussage für XCP-hl).
 - **Oberflächenbeschriftungen**: [XO-Beschriftungskataloge](https://github.com/vatesfr/xen-orchestra/tree/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-web/src/common/intl), [HomeLab-Übersetzungsfallback](https://github.com/Vagrantin/xoa-hl/blob/a28085219cdfe9d20700e6060377f5059e42e6b5/scripts/compact-xo-locales.py).
 {{< /details >}}

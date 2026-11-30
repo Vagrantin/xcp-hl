@@ -1,14 +1,14 @@
 ---
-title: Manuel XOA-HL
+title: Guides
 weight: 2
 translationKey: xoa-manual-home
 aliases: ["/fr/docs/xoa-hl/"]
 translationStatus: reviewed
-sourceRevision: sha256:9690e24c060de4d8fcc693f5a8507c57cce56c189f0a4c0c5abd9829f4c4abae
+sourceRevision: sha256:9f0c374234b1f093c651a057c7bcaa0a91aae660df77ee02a711286a3d18cf33
 glossaryTerms: ["appliance", "backup", "host", "pool", "snapshot", "sr", "vm", "xo-lite"]
 ---
 
-XOA-HL est l’appliance, une machine virtuelle prête à l’emploi, qui exécute Xen Orchestra. Depuis votre navigateur, elle vous permet de gérer vos hôtes XCP-HL et vos machines virtuelles. Ce manuel explique comment la mettre en service, faire fonctionner vos VM, les protéger et tout maintenir à jour.
+XOA-HL est l’appliance, une machine virtuelle prête à l’emploi, qui exécute Xen Orchestra. Depuis votre navigateur, elle vous permet de gérer vos hôtes XCP-hl et vos machines virtuelles. Ces guides expliquent comment la mettre en service, faire fonctionner vos VM, les protéger et tout maintenir à jour.
 
 {{< callout type="info" >}}
 **S’applique à** XOA-HL `v5.113.2_e281c536-ce40` (Xen Orchestra 5.113.2). Ces guides suivent le code publié, mais n’ont pas encore été testés de bout en bout sur un laboratoire. Entraînez-vous d’abord sur des VM de test.
@@ -81,4 +81,4 @@ XOA-HL n’est pas encore déployée ? Commencez par [la déployer depuis XO Lit
 
 L’interface de XOA-HL et cette documentation ont chacune leur propre réglage de langue. Utilisez le sélecteur en haut de cette page pour changer la langue de la documentation. L’[état de relecture des pages](/docs/guides/translation-status/) indique quelles pages ont été relues.
 
-[Signaler un problème dans la documentation](https://github.com/Vagrantin/xcp-hl/issues/new?title=Documentation%3A%20XOA-HL%20manual). Indiquez l’adresse de la page, l’étape à corriger et la version de votre appliance. N’y mettez jamais de mot de passe ni de donnée privée.
+[Signaler un problème dans la documentation](https://github.com/Vagrantin/xcp-hl/issues/new?title=Documentation%3A%20Guides). Indiquez l’adresse de la page, l’étape à corriger et la version de votre appliance. N’y mettez jamais de mot de passe ni de donnée privée.

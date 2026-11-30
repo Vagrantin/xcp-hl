@@ -6,7 +6,7 @@ weight: 20
 translationKey: xoa-manual-create-vm
 aliases: ["/fr/docs/xoa-hl/create-vm/"]
 translationStatus: reviewed
-sourceRevision: sha256:7ad93b382e01b5bcf49985b7bfa1aca1a167efcea5adc982557deeaf736346b8
+sourceRevision: sha256:351e2a10de00b66638803a6bddf96a041e2f7a4c74e7afb803962716d283c5fc
 glossaryTerms: ["backup", "host", "pool", "snapshot", "sr", "vm"]
 ---
 
@@ -20,11 +20,11 @@ Créez une petite VM de test, installez son système d’exploitation et vérifi
 
 - [Connectez-vous et ajoutez votre hôte](/docs/guides/first-login/). Ce guide utilise un compte administrateur XOA-HL.
 - Téléchargez un ISO d’installation auprès de l’éditeur du système. Vérifiez-le avec la somme de contrôle publiée par l’éditeur.
-- Repérez deux types de stockage : un **SR ISO** pour les médias d’installation, et un **SR accessible en écriture** avec de l’espace libre pour les disques de VM. Tous les hôtes n’ont pas la [bibliothèque ISO XCP-HL](/docs/features/#iso-storage).
+- Repérez deux types de stockage : un **SR ISO** pour les médias d’installation, et un **SR accessible en écriture** avec de l’espace libre pour les disques de VM. Tous les hôtes n’ont pas la [bibliothèque ISO XCP-hl](/docs/features/#iso-storage).
 - Besoin d’un nouveau SR pour les disques de VM ? Commencez par [créer un stockage NFS sur un export vide et dédié](/docs/guides/storage-networks/#nfs-vm-storage). Revenez à ses vérifications de disque une fois cette VM installée.
 - Choisissez un réseau invité qui donne à l’installateur les accès nécessaires. Gardez assez de mémoire et de stockage sur l’hôte pour XOA-HL et vos autres VM.
 
-Vous gérez la VM dans votre **navigateur**. Le système s’installe dans la **console de la nouvelle VM**, jamais sur l’hôte XCP-HL ni dans l’appliance XOA-HL.
+Vous gérez la VM dans votre **navigateur**. Le système s’installe dans la **console de la nouvelle VM**, jamais sur l’hôte XCP-hl ni dans l’appliance XOA-HL.
 
 ## 1. Préparer l’ISO d’installation
 
@@ -37,11 +37,15 @@ L’envoi depuis le navigateur ne fonctionne que si le SR ISO accepte de nouveau
 3. Vérifiez le nom du fichier et la destination. Sélectionnez **Importer** et attendez la fin de l’opération.
 4. Ouvrez la liste des disques du SR de destination et vérifiez que l’ISO s’y trouve. Ne continuez pas avec un envoi incomplet.
 
+{{< screenshot src="guides/iso-library.png" alt="L’onglet Disks de la bibliothèque ISO, avec un ISO d’installation importé" >}}
+
 Si aucun SR ISO adapté n’apparaît, préparez-en un d’abord. Importer un ISO dans un stockage ordinaire de disques de VM n’en fait pas une bibliothèque ISO.
 
 ## 2. Créer la VM
 
 Ouvrez **Nouveau → VM** (`/#/vms/new`) et sélectionnez votre **pool**. Choisissez un modèle qui installe votre système, et non un modèle qui contient déjà un système installé.
+
+{{< screenshot src="guides/new-vm.png" alt="Le formulaire New VM : modèle, CPU et mémoire, support d’installation, réseau et disque" >}}
 
 Donnez à la VM un nom clair, par exemple `lab-first-vm`. Les tailles ci-dessous conviennent à un petit système Linux de test, si elles respectent les exigences de l’éditeur :
 
@@ -67,6 +71,8 @@ Pour les commandes de la console, ou un écran noir ou figé, consultez [Utilise
 2. Vérifiez que l’installateur démarre. Suivez les étapes d’installation de l’éditeur dans cet invité.
 3. Quand l’installateur demande le disque cible, vérifiez qu’il s’agit du **disque virtuel de la nouvelle VM** (20 Gio dans cet exemple). Si le disque contient déjà des données, arrêtez-vous et vérifiez que vous avez choisi la bonne VM.
 4. Une fois l’installation terminée, ouvrez l’onglet **Disques** de la VM et éjectez l’ISO du lecteur CD virtuel. Redémarrez normalement l’invité et vérifiez qu’il démarre depuis son disque virtuel.
+
+{{< screenshot src="guides/vm-console.png" alt="L’onglet Console d’une VM, avec l’invite de connexion de l’invité" >}}
 
 {{< callout type="warning" >}}
 N’agissez que sur la nouvelle VM de test. Formater un disque ou forcer un arrêt peut faire perdre des données. Si l’invité répond, utilisez son arrêt ou son redémarrage normal. N’arrêtez jamais l’appliance XOA-HL ni l’hôte pour redémarrer un seul invité.

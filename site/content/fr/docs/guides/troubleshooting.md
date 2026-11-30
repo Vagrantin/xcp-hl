@@ -6,7 +6,7 @@ weight: 82
 translationKey: xoa-manual-troubleshooting
 aliases: ["/fr/docs/xoa-hl/troubleshooting/"]
 translationStatus: reviewed
-sourceRevision: sha256:405040047beeed6d8744dfd1777a03cc8297a35882523191c843fc74ef00cd80
+sourceRevision: sha256:5211f66269aa6acf5e3bc92579beed2c5ca2074618b0522ee503a96db798a9a8
 glossaryTerms: ["appliance", "backup", "host", "vm"]
 ---
 
@@ -16,7 +16,7 @@ Partez du symptôme et de la dernière opération qui l’a précédé, puis sui
 **S’applique à** l’image `xoa-image-20261022-a280852`, paquet `v5.113.2_e281c536-ce40` (Xen Orchestra 5.113.2). Rédigé d’après le code publié ; pas encore testé en laboratoire. Pour l’image reconstruite le 2026-10-27 avec le correctif de configuration (`build-xoa-hl@fa0c987`), voir la [première connexion](/docs/guides/first-login/#identify-the-rebuilt-image). Le périmètre des tests ci-dessus reste inchangé.
 {{< /callout >}}
 
-Les deux lignes ci-dessous sur l’alimentation et les ressources des VM utilisent les [résultats du test en laboratoire](https://github.com/Vagrantin/xcp-hl/issues/198#issuecomment-6459388202) d’un invité sur XOA-HL `v5.113.2_e281c536-ce47` et d’un seul hôte XCP-HL v8.3-ce44 imbriqué, le 2026-10-28. Les autres procédures de cette page n’ont pas été testées dans ce laboratoire.
+Les deux lignes ci-dessous sur l’alimentation et les ressources des VM utilisent les [résultats du test en laboratoire](https://github.com/Vagrantin/xcp-hl/issues/198#issuecomment-6459388202) d’un invité sur XOA-HL `v5.113.2_e281c536-ce47` et d’un seul hôte XCP-hl v8.3-ce44 imbriqué, le 2026-10-28. Les autres procédures de cette page n’ont pas été testées dans ce laboratoire.
 
 ## Partir du symptôme {#symptoms}
 
@@ -268,7 +268,7 @@ Si aucun compte ne porte ce nom, la commande crée un nouvel administrateur loca
 
 ## Signaler un problème {#report-a-problem}
 
-[Ouvrez un ticket XCP-HL](https://github.com/Vagrantin/xcp-hl/issues/new). Donnez ces informations sous forme de texte :
+[Ouvrez un ticket XCP-hl](https://github.com/Vagrantin/xcp-hl/issues/new). Donnez ces informations sous forme de texte :
 
 - L’URL et la langue de la page, ou le chemin de l’écran de l’appliance où le problème se produit.
 - Le tag de l’image, les versions affichées dans **À propos**, les versions RPM et Node installées, et le canal stable ou testing.

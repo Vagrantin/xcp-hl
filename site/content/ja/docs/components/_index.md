@@ -25,7 +25,7 @@ Vagrantin/xcp-hl          ← ドキュメント（このサイト）
       ├── Vagrantin/xcp-ng-ce-iso   ← ISO の組み立て + ISO の GitHub リリース
       │         │ xolite-ce と xoa-proxy から RPM を取得し、ISO を組み立て
       │
-      ├── Vagrantin/xoa-hl          ← XOA-hl：手を入れた Xen Orchestra（RPM + コンテナ）
+      ├── Vagrantin/xoa-hl          ← XOA-HL：手を入れた Xen Orchestra（RPM + コンテナ）
       │         ▼
       ├── Vagrantin/build-xoa-hl    ← Packer のパイプライン → XCP-ng 上で XOA の XVA イメージを作成
       │         │ XVA を GitHub リリースとして公開（xoa-image-* タグ）
@@ -36,7 +36,7 @@ Vagrantin/xcp-hl          ← ドキュメント（このサイト）
 これらは**疎結合**です。`xolite-ce` と `xoa-proxy` はバージョン付きの RPM
 成果物を公開し、`xcp-ng-ce-iso` はそれをリリースタグで取得します。通常の
 ビルドで、これらを同時にチェックアウトする必要はありません。`xoa-hl` は
-コミュニティが手を入れた Xen Orchestra（XOA-hl）をビルドし、
+コミュニティが手を入れた Xen Orchestra（XOA-HL）をビルドし、
 `build-xoa-hl` がそれを XVA イメージにまとめます。
 
 ---
@@ -51,7 +51,7 @@ Vagrantin/xcp-hl          ← ドキュメント（このサイト）
 | RPM のパッケージング | `rpmbuild`、`rpmsign`、`createrepo_c` |
 | ISO の組み立て | `create-install-image`（XCP-ng のツールチェーン、master ブランチ） |
 | ISO 関連のツール | `mksquashfs`、`xorriso`、`isohybrid`、`implantisomd5` |
-| XOA-hl のビルド | Node.js 24 · Yarn workspaces · AlmaLinux 9 のコンテナ |
+| XOA-HL のビルド | Node.js 24 · Yarn workspaces · AlmaLinux 9 のコンテナ |
 | XVA イメージのビルド | Packer · `ddelnano/xenserver` プラグイン · Kickstart |
 | ビルド環境 | Docker（`xcp-ng-build-env:8.3`） |
 | プロキシサーバー | Rust · `hyper` · `tokio` · `tokio_util::io::ReaderStream` |
@@ -128,7 +128,7 @@ Vagrantin/xcp-hl          ← ドキュメント（このサイト）
 
 ### ISO 側を 3 つのリポジトリに分ける方針
 これは ISO のパイプライン（`xolite-ce`、`xoa-proxy`、`xcp-ng-ce-iso`）に
-限った話です。XOA-hl 自身のリポジトリがビルド全体のどこに位置するかは、
+限った話です。XOA-HL 自身のリポジトリがビルド全体のどこに位置するかは、
 上の図を参照してください。RPM のビルドと ISO の組み立てを分けることで、
 責任範囲がはっきりします。`xolite-ce`（画面のパッチとパッケージング）と
 `xoa-proxy`（Rust のプロキシとパッケージング）は、ISO のツールチェーンに
@@ -174,5 +174,5 @@ XCP-hl は、**オフラインのマスターキーとサブキー**という形
 | [xoa-proxy](/docs/components/xoa-proxy) | XVA 配信用の Rust 製 HTTP/gzip プロキシ |
 | [xolite-ce](/docs/components/xolite-ce) | XO Lite のパッチ、RPM の spec、ビルドのパイプライン |
 | [xcp-ng-ce-iso](/docs/components/xcp-ng-ce-iso) | ISO の組み立て、ツールチェーン、CI のワークフロー |
-| [xoa-hl](/docs/components/xoa-hl) | 手を入れた Xen Orchestra（XOA-hl）。ビルドして RPM にパッケージ化 |
+| [xoa-hl](/docs/components/xoa-hl) | 手を入れた Xen Orchestra（XOA-HL）。ビルドして RPM にパッケージ化 |
 | [build-xoa-hl](/docs/components/build-xoa-hl) | XCP-ng 上で XOA の XVA イメージを作る Packer のパイプライン |

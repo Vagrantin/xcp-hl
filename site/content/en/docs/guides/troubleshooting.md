@@ -6,7 +6,7 @@ weight: 82
 translationKey: xoa-manual-troubleshooting
 aliases: ["/docs/xoa-hl/troubleshooting/"]
 translationStatus: source
-sourceRevision: sha256:405040047beeed6d8744dfd1777a03cc8297a35882523191c843fc74ef00cd80
+sourceRevision: sha256:5211f66269aa6acf5e3bc92579beed2c5ca2074618b0522ee503a96db798a9a8
 glossaryTerms: ["appliance", "backup", "host", "vm"]
 ---
 
@@ -16,7 +16,7 @@ Start from the symptom and the last operation before it, then follow the matchin
 **Applies to** image `xoa-image-20261022-a280852`, package `v5.113.2_e281c536-ce40` (Xen Orchestra 5.113.2). Based on the released code; not yet tested on a lab system. For the image rebuilt on 2026-10-27 with the provisioning fix (`build-xoa-hl@fa0c987`), see [first sign-in](/docs/guides/first-login/#identify-the-rebuilt-image). The test scope above remains unchanged.
 {{< /callout >}}
 
-The two VM power and resize rows below use the [lab test results](https://github.com/Vagrantin/xcp-hl/issues/198#issuecomment-6459388202) from one guest on XOA-HL `v5.113.2_e281c536-ce47` and one nested XCP-HL v8.3-ce44 host on 2026-10-28. The other procedures in this page were not tested in that lab.
+The two VM power and resize rows below use the [lab test results](https://github.com/Vagrantin/xcp-hl/issues/198#issuecomment-6459388202) from one guest on XOA-HL `v5.113.2_e281c536-ce47` and one nested XCP-hl v8.3-ce44 host on 2026-10-28. The other procedures in this page were not tested in that lab.
 
 ## Start from the symptom {#symptoms}
 
@@ -268,7 +268,7 @@ If no account has that name, the command creates a new local administrator.
 
 ## Report a problem {#report-a-problem}
 
-[Open an XCP-HL issue](https://github.com/Vagrantin/xcp-hl/issues/new). Give this information as text:
+[Open an XCP-hl issue](https://github.com/Vagrantin/xcp-hl/issues/new). Give this information as text:
 
 - The page URL and language, or the appliance route where the problem occurs.
 - The image tag, the versions shown in **About**, the installed RPM and Node versions, and the stable or testing channel.

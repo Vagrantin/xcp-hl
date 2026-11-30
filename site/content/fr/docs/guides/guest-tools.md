@@ -6,7 +6,7 @@ weight: 41
 translationKey: xoa-manual-guest-tools
 aliases: ["/fr/docs/xoa-hl/guest-tools/"]
 translationStatus: reviewed
-sourceRevision: sha256:b33c81ebb5d81c67bc786f64145b80c80a063e3836134f53b46590995ecf327e
+sourceRevision: sha256:f79ddfd9b70ff7cd25ecfdc236168088b6d042cd5a6095c656010ffa315932bb
 glossaryTerms: ["appliance", "backup", "host", "vm"]
 ---
 
@@ -24,7 +24,7 @@ Installez l’agent de gestion dans une VM invitée Linux, vérifiez ce qu’en 
 - Prévoyez une fenêtre de maintenance pour le test d’arrêt. Enregistrez votre travail dans l’invité et retirez la VM des tâches planifiées. Avant de modifier un invité important, faites une [sauvegarde indépendante et testez une restauration isolée](/docs/guides/backup-restore/).
 - L’invité doit avoir un DNS qui fonctionne, l’heure juste et l’accès à ses dépôts Ubuntu Noble approuvés, dont `universe`. Utilisez un réseau de laboratoire approuvé. Ne modifiez pas le réseau de gestion de l’hôte pour atteindre un miroir de paquets. Ce guide n’ajoute pas de dépôt et n’utilise pas d’ISO d’outils.
 
-Lancez les commandes de cette page **dans la console de l’invité** uniquement, jamais sur l’hôte XCP-HL ni sur l’appliance XOA-HL. Lisez l’état de la VM et utilisez ses boutons d’alimentation dans votre **navigateur**, à l’adresse de l’appliance.
+Lancez les commandes de cette page **dans la console de l’invité** uniquement, jamais sur l’hôte XCP-hl ni sur l’appliance XOA-HL. Lisez l’état de la VM et utilisez ses boutons d’alimentation dans votre **navigateur**, à l’adresse de l’appliance.
 
 ## Vérifier l’état des outils invités {#guest-tools-status}
 
@@ -133,6 +133,6 @@ Pour les mises à jour ultérieures, prévoyez une fenêtre de maintenance disti
 - **État des outils et alimentation** : [ordre des messages des outils](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-web/src/xo-app/vm/tab-general.js), [champs OS invité](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-web/src/xo-app/vm/tab-advanced.js), [correspondance des métriques invitées](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/xapi-object-to-xo.mjs), [confirmations d’arrêt et de forçage](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-web/src/common/xo/index.js), [permission operate sur la VM](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/api/vm.mjs).
 - **Build HomeLab** : [sélection des correctifs dans xoa-hl](https://github.com/Vagrantin/xoa-hl/blob/a28085219cdfe9d20700e6060377f5059e42e6b5/scripts/build-xo.sh).
 - **Paquet Ubuntu (vérifié le 2026-10-15)** : [paquet `7.20.2-0ubuntu1`](https://packages.ubuntu.com/noble/xe-guest-utilities), [liste des fichiers amd64](https://packages.ubuntu.com/noble/amd64/xe-guest-utilities/filelist), [paquetage Debian](https://archive.ubuntu.com/ubuntu/pool/universe/x/xe-guest-utilities/xe-guest-utilities_7.20.2-0ubuntu1.debian.tar.xz) (`debian/xe-guest-utilities.xe-daemon.service`, `debian/proc-xen.mount`).
-- **Contexte** : [outils invités Linux de XCP-ng](https://docs.xcp-ng.org/vms/#linux-guest-tools) (informations générales, pas une déclaration de compatibilité avec XCP-HL).
+- **Contexte** : [outils invités Linux de XCP-ng](https://docs.xcp-ng.org/vms/#linux-guest-tools) (informations générales, pas une déclaration de compatibilité avec XCP-hl).
 - **Libellés de l’interface** : [catalogues de libellés XO](https://github.com/vatesfr/xen-orchestra/tree/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-web/src/common/intl), [repli de traduction HomeLab](https://github.com/Vagrantin/xoa-hl/blob/a28085219cdfe9d20700e6060377f5059e42e6b5/scripts/compact-xo-locales.py).
 {{< /details >}}

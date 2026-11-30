@@ -5,9 +5,9 @@ translationKey: updates
 aliases: ["/updates.html"]
 ---
 
-XCP-hl and XOA-hl both update in place from signed packages, without reinstalling for routine package updates. The host (XCP-hl) updates from Xen
+XCP-hl and XOA-HL both update in place from signed packages, without reinstalling for routine package updates. The host (XCP-hl) updates from Xen
 Orchestra's **Patches** tab, the same way stock XCP-ng does. The appliance
-(XOA-hl) updates from its own **XOA-HL Updates** settings page.
+(XOA-HL) updates from its own **XOA-HL Updates** settings page.
 {class="lead"}
 
 The package repositories use `rpm.xcp-hl.org` after the move tracked in [#190](https://github.com/Vagrantin/xcp-hl/issues/190). An update of `xcp-hl-release` or `xoa-hl` carries the new repository addresses. The old addresses are retained during the transition. The bootstrap commands below use the new address.
@@ -96,7 +96,7 @@ yum update                         # everything, as the Patches tab does
 ### How it works
 
 XCP-ng ships an XAPI plugin, `updater.py`, that Xen Orchestra asks for the
-list of available updates. XOA-hl is patched to include the XCP-hl
+list of available updates. XOA-HL is patched to include the XCP-hl
 repositories in that request, which is why XCP-hl packages appear next to
 the stock XCP-ng ones.
 
@@ -152,11 +152,11 @@ yum --showduplicates list xo-lite-ce
 yum downgrade xo-lite-ce-<version>
 ```
 
-## Updating XOA-hl (the administration UI) {#updating-xoa-hl-the-appliance}
+## Updating XOA-HL (the administration UI) {#updating-xoa-hl-the-appliance}
 
 ### In Xen Orchestra
 
-1. **Open the update page.** In the XOA-hl web UI, go to
+1. **Open the update page.** In the XOA-HL web UI, go to
    `Settings > XOA-HL Updates`. It shows the installed version. Until you
    run a check, the status reads *Update status unknown*.
 
@@ -316,7 +316,7 @@ Availability changes over time. For `v5.113.2_e281c536-ce40`, package downgrade 
 
 ## Verification and trust
 
-Packages and repository metadata for both XCP-hl and XOA-hl are signed
+Packages and repository metadata for both XCP-hl and XOA-HL are signed
 with the XCP-hl GPG key. The client configuration sets `repo_gpgcheck=1`
 with `gpgcheck=0`.
 

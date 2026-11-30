@@ -6,7 +6,7 @@ weight: 50
 translationKey: xoa-manual-storage-networks
 aliases: ["/es/docs/xoa-hl/storage-networks/"]
 translationStatus: reviewed
-sourceRevision: sha256:6b218f7883e9adad82150b7d367e0cedfb56ef5a0568b3daa76a54a3af3ce5dd
+sourceRevision: sha256:718a72829b15f9e922c4a69a21375f1f693c244e32c2f190799d1d630f3c362f
 glossaryTerms: ["vm", "sr", "host", "pool"]
 ---
 
@@ -33,6 +33,8 @@ La interfaz de una VM no es la interfaz de administración del host. Elegir una 
 1. Compruebe que la VM de prueba está detenida. Abra **Disks** (`/#/vms/<id>/disks`) y seleccione **New disk**.
 2. Elija un SR con escritura en el mismo pool, un nombre claro de prueba y un tamaño pequeño con su unidad. Deje desactivada la opción de solo lectura. Cree el disco una vez y espere a que termine.
 3. Compruebe la fila nueva: nombre, tamaño, SR y VM conectada. Anote el ID del disco y espacio libre restante del SR antes de arrancar.
+
+{{< screenshot src="guides/vm-disks.png" alt="La pestaña Disks de una VM, con los botones New disk y Attach disk" >}}
 
 En la consola del invitado, identifique el disco nuevo por su tamaño y datos del dispositivo. XO lo crea y conecta, pero no lo particiona, formatea ni monta dentro del invitado. Esa es una tarea independiente específica del SO. Nunca formatee un dispositivo basándose solo en un nombre supuesto.
 
@@ -137,7 +139,7 @@ Crear el SR **borra todo el disco o partición** que introduzca. XO acepta cualq
 
 ### Identifique el disco en el host {#identify-the-disk-on-the-host}
 
-Trabaje **en el host XCP-HL** que contiene el disco, como root, mediante consola o SSH.
+Trabaje **en el host XCP-hl** que contiene el disco, como root, mediante consola o SSH.
 
 1. Enumere discos e identidades. Sustituya `/dev/sdX` por el candidato y `<host-uuid>` por el UUID del host.
 

@@ -6,7 +6,7 @@ weight: 43
 translationKey: xoa-manual-vm-transfer
 aliases: ["/docs/xoa-hl/vm-transfer/"]
 translationStatus: source
-sourceRevision: sha256:a95dc05d2a95272694c8c3464abe3919622f51e2373f53279059891031d46710
+sourceRevision: sha256:ff5a6d873222c2c83fc1bf3f90891bc9441cca534577d8dd56f556476d5464f5
 glossaryTerms: ["vm", "host", "pool", "sr", "snapshot", "backup"]
 ---
 
@@ -78,6 +78,8 @@ Exporting a running VM is possible, but XO then exports a temporary snapshot nam
 5. Keep the imported VM stopped. Record its ID: it is a different object from the source VM even when the name is the same. Rename it so that nobody confuses the two.
 6. Before the first start, open **Network** and [remove every virtual interface](/docs/guides/storage-networks/) or arrange verified external isolation. The copy carries the same guest operating system, IP settings, host name, credentials and application identities as the source.
 7. Start the copy and check its console and the recorded test data.
+
+{{< screenshot src="guides/import-vm.png" alt="The Import page: destination pool and SR, and the drop zone for XVA files" >}}
 
 XO refuses to start a VM whose interface MAC address duplicates one of its own interfaces or a running VM's interface. The error code is `DUPLICATED_MAC_ADDRESS`. Do not force the start; remove or isolate the interface first.
 

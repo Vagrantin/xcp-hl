@@ -6,7 +6,7 @@ weight: 40
 translationKey: xoa-manual-vm-operations
 aliases: ["/ja/docs/xoa-hl/vm-operations/"]
 translationStatus: reviewed
-sourceRevision: sha256:adb773febb4999ba94956e1fbeeda805e4fd3f747d70f301a63ae32f349b158f
+sourceRevision: sha256:68a7283fd93120dead4d1035cf1ab1b0dd353383109afd00f5711d5d938aa21f
 glossaryTerms: ["vm", "snapshot", "backup", "sr"]
 ---
 
@@ -16,7 +16,7 @@ VM の日常的な操作を説明します。コンソールの利用、VM の�
 **対象:** イメージ `xoa-image-20261022-a280852`、パッケージ `v5.113.2_e281c536-ce40`（Xen Orchestra 5.113.2）。公開済みのコードに基づく手順で、検証環境でのテストはまだです。今後のバージョンでは異なる場合があります。
 {{< /callout >}}
 
-**ラボテスト（2026-10-28）:** ネストした XCP-HL v8.3-ce44 ホスト 1 台上の XOA-HL `v5.113.2_e281c536-ce47`（`ca44911`）。PV ドライバーはあるものの管理エージェントのないゲスト 1 台の使い捨てクローンで試しました。[検証記録](https://github.com/Vagrantin/xcp-hl/issues/198#issuecomment-6459388202)が裏付けるのは、以下の電源操作、停止中のスナップショットと復元、高速クローン、ディスク、リソース変更、削除の観測です。ほかの手順は公開済みのコードだけに基づきます。スナップショットと保護に関する後のラボ結果は、以下のリンクにあります。メモリを含むスナップショット、共有ディスク、削除処理の失敗は未検証です。
+**ラボテスト（2026-10-28）:** ネストした XCP-hl v8.3-ce44 ホスト 1 台上の XOA-HL `v5.113.2_e281c536-ce47`（`ca44911`）。PV ドライバーはあるものの管理エージェントのないゲスト 1 台の使い捨てクローンで試しました。[検証記録](https://github.com/Vagrantin/xcp-hl/issues/198#issuecomment-6459388202)が裏付けるのは、以下の電源操作、停止中のスナップショットと復元、高速クローン、ディスク、リソース変更、削除の観測です。ほかの手順は公開済みのコードだけに基づきます。スナップショットと保護に関する後のラボ結果は、以下のリンクにあります。メモリを含むスナップショット、共有ディスク、削除処理の失敗は未検証です。
 
 ## VM のコンソールを使う {#vm-console}
 
@@ -46,6 +46,8 @@ VM の日常的な操作を説明します。コンソールの利用、VM の�
 ## VM の起動、停止、再起動 {#vm-power}
 
 まず VM の **一般** タブ（`/#/vms/<id>/general`）で、管理エージェントが検出されているか確認します。管理エージェントがなければ、XO からゲストを正常にシャットダウンしたり再起動したりできません。[ゲストツールの状態とインストール](/docs/guides/guest-tools/#guest-tools-status)を参照してください。
+
+{{< screenshot src="guides/vm-general.png" alt="VM の General タブ。上部に起動、停止、再起動、スナップショットのボタン" >}}
 
 このラボテストで試した管理エージェントのないゲスト 1 台では、正常な停止要求が 1200 秒待った後、`VM_SHUTDOWN_TIMEOUT` で失敗しました。VM は **Running** のままでした。再起動は「VM lacks feature」で即座に拒否されました。強制停止では数秒で **Halted** になりました。
 

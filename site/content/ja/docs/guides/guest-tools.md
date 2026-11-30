@@ -6,7 +6,7 @@ weight: 41
 translationKey: xoa-manual-guest-tools
 aliases: ["/ja/docs/xoa-hl/guest-tools/"]
 translationStatus: reviewed
-sourceRevision: sha256:b33c81ebb5d81c67bc786f64145b80c80a063e3836134f53b46590995ecf327e
+sourceRevision: sha256:f79ddfd9b70ff7cd25ecfdc236168088b6d042cd5a6095c656010ffa315932bb
 glossaryTerms: ["appliance", "backup", "host", "vm"]
 ---
 
@@ -24,7 +24,7 @@ Linux ゲスト VM に管理エージェントをインストールし、XOA-HL 
 - シャットダウンのテストのために保守時間を確保します。ゲストの作業を保存し、VM をスケジュールされたジョブから外します。重要なゲストを変更する前に、独立した[バックアップを取り、隔離した復元を試します](/docs/guides/backup-restore/)。
 - ゲストでは DNS が使え、時刻が正しく、承認済みの Ubuntu Noble リポジトリ（`universe` を含む）にアクセスできる必要があります。承認済みの検証用ネットワークを使います。パッケージのミラーに届かせるために、ホストの管理ネットワークを変更しないでください。この手順では、リポジトリの追加やツール ISO の利用は行いません。
 
-このページのシェルコマンドは、必ず**ゲストのコンソール**で実行します。XCP-HL ホストや XOA-HL アプライアンスでは実行しません。VM の状態の確認と電源操作は、アプライアンスのアドレスを開いた**ブラウザー**で行います。
+このページのシェルコマンドは、必ず**ゲストのコンソール**で実行します。XCP-hl ホストや XOA-HL アプライアンスでは実行しません。VM の状態の確認と電源操作は、アプライアンスのアドレスを開いた**ブラウザー**で行います。
 
 ## ゲストツールの状態を確認する {#guest-tools-status}
 
@@ -133,6 +133,6 @@ Linux カーネルの PV ドライバーと管理エージェント（ゲスト�
 - **ツールの状態と電源操作**：[ツールのメッセージの順序](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-web/src/xo-app/vm/tab-general.js)、[Guest OS の項目](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-web/src/xo-app/vm/tab-advanced.js)、[ゲストメトリクスの対応付け](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/xapi-object-to-xo.mjs)、[終了と強制の確認](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-web/src/common/xo/index.js)、[VM の operate 権限](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/api/vm.mjs)。
 - **HomeLab のビルド**：[xoa-hl のパッチ選択](https://github.com/Vagrantin/xoa-hl/blob/a28085219cdfe9d20700e6060377f5059e42e6b5/scripts/build-xo.sh)。
 - **Ubuntu パッケージ（2026-10-15 確認）**：[パッケージ `7.20.2-0ubuntu1`](https://packages.ubuntu.com/noble/xe-guest-utilities)、[amd64 のファイル一覧](https://packages.ubuntu.com/noble/amd64/xe-guest-utilities/filelist)、[Debian パッケージのソース](https://archive.ubuntu.com/ubuntu/pool/universe/x/xe-guest-utilities/xe-guest-utilities_7.20.2-0ubuntu1.debian.tar.xz)（`debian/xe-guest-utilities.xe-daemon.service`、`debian/proc-xen.mount`）。
-- **背景情報**：[XCP-ng の Linux ゲストツール](https://docs.xcp-ng.org/vms/#linux-guest-tools)（一般的な説明で、XCP-HL との互換性を示すものではありません）。
+- **背景情報**：[XCP-ng の Linux ゲストツール](https://docs.xcp-ng.org/vms/#linux-guest-tools)（一般的な説明で、XCP-hl との互換性を示すものではありません）。
 - **UI のラベル**：[XO のラベル一覧](https://github.com/vatesfr/xen-orchestra/tree/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-web/src/common/intl)、[HomeLab の翻訳フォールバック](https://github.com/Vagrantin/xoa-hl/blob/a28085219cdfe9d20700e6060377f5059e42e6b5/scripts/compact-xo-locales.py)。
 {{< /details >}}

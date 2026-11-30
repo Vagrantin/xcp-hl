@@ -6,11 +6,11 @@ weight: 41
 translationKey: xoa-manual-guest-tools
 aliases: ["/es/docs/xoa-hl/guest-tools/"]
 translationStatus: reviewed
-sourceRevision: sha256:b33c81ebb5d81c67bc786f64145b80c80a063e3836134f53b46590995ecf327e
+sourceRevision: sha256:f79ddfd9b70ff7cd25ecfdc236168088b6d042cd5a6095c656010ffa315932bb
 glossaryTerms: ["appliance", "backup", "host", "vm"]
 ---
 
-Instale el agente de administración dentro de una VM Linux, compruebe lo que XOA-HL informa sobre ella y pruebe un apagado normal. El agente se ejecuta en el invitado, no en XOA-HL. Los pasos utilizan como ejemplo un invitado Ubuntu 24.04 porque se comprobó su paquete; otras distribuciones Linux proporcionan el agente mediante sus propios paquetes. Utilice el **dispositivo virtual XOA-HL** en el navegador con una sesión de administrador y ejecute los comandos en la consola del invitado. Siga las secciones en orden. Otros sistemas, incluido Windows, necesitan su propio procedimiento.
+Instale el agente de administración dentro de una VM Linux, compruebe lo que XOA-HL informa sobre ella y pruebe un apagado normal. El agente se ejecuta en el invitado, no en XOA-HL. Los pasos utilizan como ejemplo un invitado Ubuntu 24.04 porque se comprobó su paquete; otras distribuciones Linux proporcionan el agente mediante sus propios paquetes. Utilice el **appliance XOA-HL** en el navegador con una sesión de administrador y ejecute los comandos en la consola del invitado. Siga las secciones en orden. Otros sistemas, incluido Windows, necesitan su propio procedimiento.
 
 {{< callout type="info" >}}
 **Aplicable a** la imagen `xoa-image-20261022-a280852`, el paquete `v5.113.2_e281c536-ce40` (Xen Orchestra 5.113.2). Basado en el código publicado; todavía no se ha probado en un laboratorio. Paquete del invitado: `xe-guest-utilities` `7.20.2-0ubuntu1` para Ubuntu 24.04 LTS (Noble), amd64.
@@ -19,12 +19,12 @@ Instale el agente de administración dentro de una VM Linux, compruebe lo que XO
 ## Antes de empezar {#before-you-begin}
 
 - Utilice una VM de prueba Ubuntu 24.04 amd64 recién instalada y sin datos valiosos, por ejemplo la de [Crear su primera VM](/docs/guides/create-vm/). Necesita una consola que funcione y una cuenta del invitado que pueda utilizar `sudo`.
-- Anote el UUID completo de la VM, su host, el sistema operativo y el kernel del invitado, y las versiones instaladas del host y del dispositivo virtual. El nombre de una plantilla no indica por sí solo qué sistema operativo está instalado.
+- Anote el UUID completo de la VM, su host, el sistema operativo y el kernel del invitado, y las versiones instaladas del host y del appliance. El nombre de una plantilla no indica por sí solo qué sistema operativo está instalado.
 - Utilice una cuenta de administrador de XOA-HL. Arrancar y detener una VM requiere el permiso **operate** sobre ella. Administrar paquetes en el invitado es un permiso independiente: iniciar sesión en XOA-HL no le concede `sudo` en el invitado.
 - Planifique una ventana de mantenimiento para probar el apagado. Guarde el trabajo en el invitado y excluya la VM de los trabajos programados. Antes de modificar un invitado importante, haga una [copia de seguridad independiente y pruebe una restauración aislada](/docs/guides/backup-restore/).
 - El invitado necesita DNS operativo, la hora correcta y acceso a sus repositorios Ubuntu Noble aprobados, incluido `universe`. Utilice una red de laboratorio autorizada. No cambie la red de administración del host para acceder a un servidor de paquetes. Esta guía no añade repositorios ni utiliza una ISO de herramientas.
 
-Ejecute los comandos de esta página únicamente **en la consola del invitado**, nunca en el host XCP-HL ni en el dispositivo virtual XOA-HL. Lea el estado de la VM y utilice sus botones de encendido y apagado en el **navegador**, en la dirección del dispositivo virtual.
+Ejecute los comandos de esta página únicamente **en la consola del invitado**, nunca en el host XCP-hl ni en el appliance XOA-HL. Lea el estado de la VM y utilice sus botones de encendido y apagado en el **navegador**, en la dirección del appliance.
 
 ## Comprobar el estado de las herramientas del invitado {#guest-tools-status}
 
@@ -119,7 +119,7 @@ Anote los resultados de apagado y arranque por separado de la detección del age
 
 | Problema | Qué comprobar |
 | --- | --- |
-| Falta el paquete o procede de un origen inesperado | Compruebe el sistema operativo y la versión del invitado, `apt-cache policy`, la disponibilidad del repositorio `universe` autorizado, la hora, el DNS y los errores de actualización. Corrija el repositorio con su responsable. No instale un paquete del host o del dispositivo virtual en el invitado. |
+| Falta el paquete o procede de un origen inesperado | Compruebe el sistema operativo y la versión del invitado, `apt-cache policy`, la disponibilidad del repositorio `universe` autorizado, la hora, el DNS y los errores de actualización. Corrija el repositorio con su responsable. No instale un paquete del host o del appliance en el invitado. |
 | Falta el servicio, está inactivo o ha fallado | Compruebe el paquete instalado y sus archivos con `dpkg -L xe-guest-utilities`. Lea `systemctl status xe-daemon.service proc-xen.mount --no-pager` y `sudo journalctl -u xe-daemon.service -u proc-xen.mount -b --no-pager`. Compruebe las condiciones de Xen y los errores de dependencias antes de cambiar cualquier configuración. |
 | El servicio está activo, pero XO muestra que falta el agente o que no está actualizado | Compruebe la identidad de la VM, que esté **Running** y la conexión del host. Compare los resultados del paquete y servicio del invitado con **General** y **Advanced**, y la hora de cada uno. No reinicie el hipervisor, ocultes la advertencia ni sustituya controladores a ciegas. |
 | **Stop** falla u ofrece forzar el apagado | Cancele el apagado forzado o la omisión. Conserve el error exacto de la tarea y compruebe la consola del invitado. Apague desde dentro del invitado si puede. Un apagado forzado puede perder datos y requiere una decisión aparte. |
@@ -133,6 +133,6 @@ Para futuras actualizaciones, planifique una ventana de mantenimiento independie
 - **Estado de herramientas y acciones de encendido y apagado**: [orden de los mensajes de herramientas](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-web/src/xo-app/vm/tab-general.js), [campos del sistema operativo invitado](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-web/src/xo-app/vm/tab-advanced.js), [correspondencia de métricas del invitado](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/xapi-object-to-xo.mjs), [confirmaciones de apagado y apagado forzado](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-web/src/common/xo/index.js), [permiso operate de la VM](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/api/vm.mjs).
 - **Compilación HomeLab**: [selección de parches en xoa-hl](https://github.com/Vagrantin/xoa-hl/blob/a28085219cdfe9d20700e6060377f5059e42e6b5/scripts/build-xo.sh).
 - **Paquete Ubuntu (comprobado el 2026-10-15)**: [paquete `7.20.2-0ubuntu1`](https://packages.ubuntu.com/noble/xe-guest-utilities), [lista de archivos amd64](https://packages.ubuntu.com/noble/amd64/xe-guest-utilities/filelist), [empaquetado Debian](https://archive.ubuntu.com/ubuntu/pool/universe/x/xe-guest-utilities/xe-guest-utilities_7.20.2-0ubuntu1.debian.tar.xz) (`debian/xe-guest-utilities.xe-daemon.service`, `debian/proc-xen.mount`).
-- **Contexto**: [herramientas de invitado Linux de XCP-ng](https://docs.xcp-ng.org/vms/#linux-guest-tools) (información general, no una declaración de compatibilidad con XCP-HL).
+- **Contexto**: [herramientas de invitado Linux de XCP-ng](https://docs.xcp-ng.org/vms/#linux-guest-tools) (información general, no una declaración de compatibilidad con XCP-hl).
 - **Etiquetas de la interfaz**: [catálogos de etiquetas de XO](https://github.com/vatesfr/xen-orchestra/tree/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-web/src/common/intl), [respaldo de traducciones de HomeLab](https://github.com/Vagrantin/xoa-hl/blob/a28085219cdfe9d20700e6060377f5059e42e6b5/scripts/compact-xo-locales.py).
 {{< /details >}}

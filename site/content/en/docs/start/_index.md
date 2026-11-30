@@ -4,16 +4,16 @@ weight: 1
 translationKey: getting-started
 ---
 
-Install the hypervisor, open XO Lite, and deploy XOA-hl to manage your virtual machines.
+Install the hypervisor, open XO Lite, and deploy XOA-HL to manage your virtual machines.
 {class="lead"}
 
 <span id="start-overview"></span>
 
 ## What is XCP-hl?
 
-XCP-hl is a homelab distribution based on XCP-ng 8.3. It runs directly on your hardware and hosts your virtual machines. **XO Lite** is the small management interface served by the host. **XOA-hl** is a separate virtual machine running Xen Orchestra, the administration WebUI for your hosts and VMs.
+XCP-hl is a homelab distribution based on XCP-ng 8.3. It runs directly on your hardware and hosts your virtual machines. **XO Lite** is the small management interface served by the host. **XOA-HL** is a separate virtual machine running Xen Orchestra, the administration WebUI for your hosts and VMs.
 
-XO Lite offers four appliance choices: **XOA-hl** (default), the official Vates appliance, Ronivay’s image, or a custom XVA image. This guide follows the XOA-hl path. See [Features](/docs/features) for the differences.
+XO Lite offers four appliance choices: **XOA HomeLab Edition** (XOA-HL, the default), the official Vates appliance, Ronivay’s image, or a custom XVA image. This guide follows the XOA-HL path. See [Features](/docs/features) for the differences.
 
 <span id="start-requirements"></span>
 
@@ -102,15 +102,19 @@ XO Lite is already served by the host; there is no separate XO Lite VM to instal
 
 ### 3 · Deploy XOA
 
-Click **Deploy XOA** in XO Lite and choose **XOA-hl**. Fill in the network and deployment fields shown by the form, review the selected image and credentials, and start deployment. Wait for the appliance VM to start and obtain its address. Change any supplied default passwords on first login.
+Click **Deploy XOA** in XO Lite and choose **XOA HomeLab Edition (latest build)**. Fill in the network and deployment fields shown by the form, review the selected image and credentials, and start deployment. Wait for the appliance VM to start and obtain its address. Change any supplied default passwords on first login.
 
-The host’s xoa-proxy streams the selected XVA image into XAPI, which creates the appliance VM. The XOA-hl image is resolved at deployment time, independently of the ISO version.
+{{< screenshot src="guides/xolite-deploy-xoa.png" alt="The Deploy XOA form in XO Lite, with XOA HomeLab Edition selected as the image" >}}
+
+The host downloads the selected image and creates the appliance VM from it. The image is fetched at deployment time, so its version does not depend on the ISO version.
 
 <span id="start-connect-host"></span>
 
 ### 4 · Connect XO to your host
 
-Open the XOA-hl appliance’s address in your browser. In Xen Orchestra, use `Settings → Servers → Add server`, enter the host address and its root credentials, and confirm the connection. The appliance has its own address; it is different from the host’s XO Lite address.
+Open the XOA-HL appliance’s address in your browser. In Xen Orchestra, use `Settings → Servers → Add server`, enter the host address and its root credentials, and confirm the connection. The appliance has its own address; it is different from the host’s XO Lite address.
+
+{{< screenshot src="guides/settings-servers.png" alt="Settings, Servers: the form to add a host and the connected host row" >}}
 
 Once connected, check the host and storage in Xen Orchestra, upload an installation ISO to the ISO library, and create your first VM.
 
@@ -118,7 +122,7 @@ Once connected, check the host and storage in Xen Orchestra, upload an installat
 
 ### 5 · Keep it up to date
 
-Host updates and appliance updates are separate operations. Use the host’s **Patches** tab for XCP-hl and **Settings → XOA-HL Updates** for XOA-hl. Read the [Updates guide](/docs/guides/updates) before starting either operation.
+Host updates and appliance updates are separate operations. Use the host’s **Patches** tab for XCP-hl and **Settings → XOA-HL Updates** for XOA-HL. Read the [Updates guide](/docs/guides/updates) before starting either operation.
 
 <span id="start-architecture"></span>
 
@@ -126,7 +130,7 @@ Host updates and appliance updates are separate operations. Use the host’s **P
 
 {{< architecture >}}
 
-Your browser can connect directly to **XO Lite on the host**, or to **Xen Orchestra inside the XOA-hl VM**. XOA-hl then manages the host through XAPI. Other guest VMs run alongside XOA-hl; they do not run inside it.
+Your browser can connect directly to **XO Lite on the host**, or to **Xen Orchestra inside the XOA-HL VM**. XOA-HL then manages the host through XAPI. Other guest VMs run alongside XOA-HL; they do not run inside it.
 
 <span id="start-components"></span><span id="start-license"></span>
 

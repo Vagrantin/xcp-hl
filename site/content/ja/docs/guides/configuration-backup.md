@@ -6,7 +6,7 @@ weight: 81
 translationKey: xoa-manual-configuration-backup
 aliases: ["/ja/docs/xoa-hl/configuration-backup/"]
 translationStatus: reviewed
-sourceRevision: sha256:05633ef4f66758e8e6f2c91bc4724045aa4c54b899ca74810a99c0248758a312
+sourceRevision: sha256:7253bee39cdfbc3cae5005b54865004870c23646a89087e7f3f6ad399775ad9e
 glossaryTerms: ["appliance", "backup", "host", "vm"]
 ---
 
@@ -39,6 +39,8 @@ glossaryTerms: ["appliance", "backup", "host", "vm"]
 5. ブラウザーが新しいウィンドウをブロックした場合は、ダウンロードを許可します。空でないファイルが保存されたことを確認します。ファイル名は `config.json.gz` で、暗号化した場合は `.enc` が付きます。VM のバックアップに見える名前に変えないでください。
 6. ファイルを、アプライアンスの外にある保護されたストレージに移します。日付、ファイルサイズ、バージョン、暗号化の有無を記録します。
 7. 新しいエクスポートが、隔離したアプライアンスでのインポートテストに合格するまで、以前のエクスポートも残します。
+
+{{< screenshot src="guides/settings-config.png" alt="Settings の XO config：Import と Download current config ボタン" >}}
 
 **確認:** 元のアプライアンスがなくても、ファイルとパスフレーズを取り出せます。ファイルを公開 Issue に添付したり、復号した内容を報告に貼り付けたりしないでください。
 
@@ -127,7 +129,7 @@ glossaryTerms: ["appliance", "backup", "host", "vm"]
 {{< /details >}}
 ### 対応する復旧の境界 (OP04/OP05) {#supported-recovery-boundary}
 
-対象: XOA-HL ce40 と ce47 の Xen Orchestra 5.113.2（`e281c536`）です。**この版について、本書は完全なロールバック/ダウングレードや新規イメージからの災害復旧手順をサポートしません。** これは文書化したサポートの制限であり、古い RPM の導入や設定インポートが技術的に不可能という意味ではありません。
+対象: XOA-HL ce40 と ce47 の Xen Orchestra 5.113.2（`e281c536`）です。**この版について、これらのガイドは完全なロールバック/ダウングレードや新規イメージからの災害復旧手順をサポートしません。** これは文書化したサポートの制限であり、古い RPM の導入や設定インポートが技術的に不可能という意味ではありません。
 
 設定エクスポートは登録された XO 設定を保存し、OS、RPM トランザクション、ゲストディスク、TLS 鍵、運用者ファイルを保存しません。XOA-HL の更新は `dnf update` であり、データ/OS を一括で戻す機構ではありません。前記 ce43/ce47 設定インポートの結果は完全復旧の証明ではありません。
 

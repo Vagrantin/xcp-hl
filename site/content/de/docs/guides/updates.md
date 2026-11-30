@@ -5,7 +5,7 @@ translationKey: updates
 aliases: ["/de/updates.html"]
 ---
 
-XCP-hl und XOA-hl werden beide mit signierten Paketen im laufenden System aktualisiert; für reguläre Paketupdates ist keine Neuinstallation erforderlich. Der Host (XCP-hl) wird wie das ursprüngliche XCP-ng über die Registerkarte **Patches** von Xen Orchestra aktualisiert. Die Appliance (XOA-hl) wird über ihre eigene Einstellungsseite **XOA-HL Updates** aktualisiert.
+XCP-hl und XOA-HL werden beide mit signierten Paketen im laufenden System aktualisiert; für reguläre Paketupdates ist keine Neuinstallation erforderlich. Der Host (XCP-hl) wird wie das ursprüngliche XCP-ng über die Registerkarte **Patches** von Xen Orchestra aktualisiert. Die Appliance (XOA-HL) wird über ihre eigene Einstellungsseite **XOA-HL Updates** aktualisiert.
 {class="lead"}
 
 Die Paketrepositories verwenden `rpm.xcp-hl.org` nach dem in [#190](https://github.com/Vagrantin/xcp-hl/issues/190) verfolgten Umzug. Ein Update von `xcp-hl-release` oder `xoa-hl` bringt die neuen Repository-Adressen mit. Die alten Adressen bleiben während des Übergangs erhalten. Die folgenden Bootstrap-Befehle verwenden die neue Adresse.
@@ -72,7 +72,7 @@ yum update                         # everything, as the Patches tab does
 
 ### Funktionsweise {#how-it-works}
 
-XCP-ng liefert das XAPI-Plugin `updater.py`, das Xen Orchestra nach der Liste verfügbarer Updates fragt. XOA-hl ist so angepasst, dass die Anfrage auch die XCP-hl-Repositorys enthält. Deshalb erscheinen XCP-hl-Pakete neben den ursprünglichen XCP-ng-Paketen.
+XCP-ng liefert das XAPI-Plugin `updater.py`, das Xen Orchestra nach der Liste verfügbarer Updates fragt. XOA-HL ist so angepasst, dass die Anfrage auch die XCP-hl-Repositorys enthält. Deshalb erscheinen XCP-hl-Pakete neben den ursprünglichen XCP-ng-Paketen.
 
 Die Repositorys sind in einer einzigen Datei definiert: `/etc/yum.repos.d/xcp-hl.repo`, die zum Paket `xcp-hl-release` gehört:
 
@@ -115,11 +115,11 @@ yum --showduplicates list xo-lite-ce
 yum downgrade xo-lite-ce-<version>
 ```
 
-## XOA-hl aktualisieren (Verwaltungsoberfläche) {#updating-xoa-hl-the-appliance}
+## XOA-HL aktualisieren (Verwaltungsoberfläche) {#updating-xoa-hl-the-appliance}
 
 ### In Xen Orchestra {#in-xen-orchestra-1}
 
-1. **Update-Seite öffnen.** Gehen Sie in der XOA-hl-Weboberfläche zu `Settings > XOA-HL Updates`. Die installierte Version wird angezeigt. Bis zur ersten Prüfung lautet der Status *Update status unknown*.
+1. **Update-Seite öffnen.** Gehen Sie in der XOA-HL-Weboberfläche zu `Settings > XOA-HL Updates`. Die installierte Version wird angezeigt. Bis zur ersten Prüfung lautet der Status *Update status unknown*.
 
    {{< screenshot src="updates/xoa-hl-1-update-tab.png" alt="Seite XOA-HL Updates vor einer Prüfung" >}}
 
@@ -245,7 +245,7 @@ Die Verfügbarkeit ändert sich mit der Zeit. Für `v5.113.2_e281c536-ce40` wurd
 
 ## Prüfung und Vertrauen {#verification-and-trust}
 
-Pakete und Repository-Metadaten von XCP-hl und XOA-hl werden mit dem XCP-hl-GPG-Schlüssel signiert. Die Clientkonfiguration setzt `repo_gpgcheck=1` zusammen mit `gpgcheck=0`.
+Pakete und Repository-Metadaten von XCP-hl und XOA-HL werden mit dem XCP-hl-GPG-Schlüssel signiert. Die Clientkonfiguration setzt `repo_gpgcheck=1` zusammen mit `gpgcheck=0`.
 
 Die RPMs werden von einem GPG-**Unterschlüssel** signiert, nicht vom Hauptschlüssel. Das `rpm`-Werkzeug im Hostsystem von XCP-ng 8.3 (Version 4.11) hat dabei eine bekannte Einschränkung: Beim Import eines Schlüssels registriert es nur den Hauptschlüssel. Deshalb meldet es für eine Unterschlüsselsignatur `NOKEY` und kann das Paket nicht direkt prüfen, obwohl die Signatur echt ist.
 

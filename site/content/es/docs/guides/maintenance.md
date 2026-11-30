@@ -6,7 +6,7 @@ weight: 80
 translationKey: xoa-manual-maintenance
 aliases: ["/es/docs/xoa-hl/maintenance/"]
 translationStatus: reviewed
-sourceRevision: sha256:6dbeb2daa12ade4de1757eb7f046514c424d391007c4d3608d937592e4be24aa
+sourceRevision: sha256:2dcc6af1cfef044e565c40fe1502a42c9b54e0bcca37aac09710e4b31142e73f
 glossaryTerms: ["appliance", "backup", "host", "vm"]
 ---
 
@@ -60,6 +60,8 @@ Para un modo programado:
 2. Configure **Frequency**, **Day** si la programación es semanal y **Local start time**. La ejecución comienza a esa hora, sin retraso aleatorio.
 3. Seleccione **Save automatic update settings**.
 4. Compruebe los ajustes guardados y la lista de temporizadores de `systemctl list-timers 'xoa-hl-*'`.
+
+{{< screenshot src="guides/xoa-hl-updates.png" alt="Settings, XOA-HL Updates: canal de actualización, Check for update y el modo de actualización automática" >}}
 
 En **Update channel**, mantenga **Stable** para el mantenimiento habitual. **Testing** añade paquetes candidatos: úselo solo en un appliance de pruebas desechable. Cambiar el canal no instala nada ni degrada un paquete candidato ya instalado.
 

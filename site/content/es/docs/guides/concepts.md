@@ -6,7 +6,7 @@ weight: 90
 translationKey: xoa-manual-concepts
 aliases: ["/es/docs/xoa-hl/concepts/"]
 translationStatus: reviewed
-sourceRevision: sha256:9457bbb19ed144e4eabca2b0c7af226bd1db4d60fb67217e695f2165868fc341
+sourceRevision: sha256:79782c44a6a93cdfd4cee6ff111cf1571fedff81e533a16d15b589650d20acdc
 glossaryTerms: ["appliance", "backup", "host", "pool", "snapshot", "sr", "vm", "xo-lite"]
 ---
 
@@ -21,10 +21,10 @@ Esta página de referencia explica con qué componente trabajas, qué significan
 | Componente | Función | Dónde acceder |
 | --- | --- | --- |
 | Host del hipervisor o pool | Ejecuta las VM y proporciona la interfaz de administración XAPI | La dirección de administración del host |
-| XO Lite CE | Interfaz de navegador servida por el host. Despliega y localiza el dispositivo virtual | La dirección HTTPS del host |
-| Dispositivo virtual XOA-HL | VM independiente que ejecuta xo-server, la interfaz web XO 5 y Redis | La dirección HTTPS del dispositivo virtual |
+| XO Lite CE | Interfaz de navegador servida por el host. Despliega y localiza el appliance | La dirección HTTPS del host |
+| Appliance XOA-HL | VM independiente que ejecuta xo-server, la interfaz web XO 5 y Redis | La dirección HTTPS del appliance |
 
-Para comprender cómo encajan estas partes, consulte la [guía de arquitectura y despliegue](/docs/start/#start-architecture). Administre cada host o pool con un único gestor admitido. Lea [Hosts y pools](/docs/guides/hosts-pools/) antes de trasladar una conexión. Las actualizaciones del host y del dispositivo virtual son independientes, con sus propios destinos y horarios: consulte la [guía de actualización](/docs/guides/updates/).
+Para comprender cómo encajan estas partes, consulte la [guía de arquitectura y despliegue](/docs/start/#start-architecture). Administre cada host o pool con un único gestor admitido. Lea [Hosts y pools](/docs/guides/hosts-pools/) antes de trasladar una conexión. Las actualizaciones del host y del appliance son independientes, con sus propios destinos y horarios: consulte la [guía de actualización](/docs/guides/updates/).
 
 ## VM, almacenamiento y protección {#objects}
 
@@ -41,9 +41,9 @@ Para obtener más información, consulte el [glosario](/docs/guides/glossary/), 
 | XO 5.113.2, commit del proyecto original `e281c536` | La versión de Xen Orchestra de la aplicación y de la interfaz web. Se eligió deliberadamente: no es XO 6 |
 | `xo-server` 5.193.1 | La versión del paquete del servidor en esa misma versión. Utiliza una numeración diferente |
 | `v5.113.2_e281c536-ce40` | La versión del paquete XOA-HL con su conjunto de parches |
-| `xoa-image-20261022-a280852` | La compilación de la imagen del dispositivo virtual. Es un número independiente: actualizar la aplicación no lo cambia |
+| `xoa-image-20261022-a280852` | La compilación de la imagen del appliance. Es un número independiente: actualizar la aplicación no lo cambia |
 
-Anote los valores instalados como se explica en [mantenimiento del dispositivo virtual](/docs/guides/maintenance/). La [matriz de versiones](/docs/reference/release-matrix/) enumera las versiones distribuidas juntas; no significa que hayan superado pruebas de integración. La ISO de instalación no fija qué imagen del dispositivo virtual obtendrás: la imagen se elige después, durante el despliegue.
+Anote los valores instalados como se explica en [mantenimiento del appliance](/docs/guides/maintenance/). La [matriz de versiones](/docs/reference/release-matrix/) enumera las versiones distribuidas juntas; no significa que hayan superado pruebas de integración. La ISO de instalación no fija qué imagen del appliance obtendrás: la imagen se elige después, durante el despliegue.
 
 ## Qué incluye esta versión {#feature-scope}
 
@@ -52,7 +52,7 @@ Anote los valores instalados como se explica en [mantenimiento del dispositivo v
 | Encendido y apagado de VM, instantáneas, discos y redes | Están presentes las acciones y pantallas de XO 5 | Las guías de uso cotidiano todavía no se han probado en un laboratorio |
 | Usuarios y permisos de objetos (ACL) | La compilación publicada conserva el plan predeterminado del proyecto original (OpenSource). Las pantallas ACL están en el código | Compruebe la interfaz instalada y realice pruebas en otra sesión iniciada como usuario normal |
 | Copia de seguridad completa y restauración | Se documenta un procedimiento NFS basado en el código | Todavía no se han probado una copia real y una restauración aislada |
-| Actualizaciones del dispositivo virtual | API de actualización de XOA-HL, canales `stable` y `testing`, y horarios configurables | Siga la guía de actualización correspondiente a su versión |
+| Actualizaciones del appliance | API de actualización de XOA-HL, canales `stable` y `testing`, y horarios configurables | Siga la guía de actualización correspondiente a su versión |
 | Hub, sección XOA de Vates, proxies de copia de seguridad y menús XOSTOR | Un parche del menú de este paquete oculta estas entradas | Un menú oculto no convierte una función en admitida. Tampoco demuestra que la API correspondiente haya desaparecido |
 
 Esta versión del paquete declara 16 parches. No significan que se hayan probado todas las opciones del proyecto original. Los planes de suscripción de Vates, el soporte comercial y las interfaces de XO 6 no se aplican a este paquete. Antes de depender de una función, consulte [Usuarios y permisos](/docs/guides/permissions/) y la guía de esa tarea.

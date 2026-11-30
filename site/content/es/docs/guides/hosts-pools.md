@@ -6,7 +6,7 @@ weight: 60
 translationKey: xoa-manual-hosts-pools
 aliases: ["/es/docs/xoa-hl/hosts-pools/"]
 translationStatus: reviewed
-sourceRevision: sha256:6ade76bbc4328f8c9c50e11f0871e5809dda89e8f6f6c2d1fda8e5c6c988f73e
+sourceRevision: sha256:b336998da73830fca5ffa3eb13397102230c28d3bec10fc451949955bf4d11d8
 glossaryTerms: ["appliance", "host", "pool", "xo-lite", "backup"]
 ---
 
@@ -21,6 +21,8 @@ Compruebe qué appliance administra cada pool, transfiera la administración a o
 1. Abra **Settings → Servers** (`/#/settings/servers`).
 2. Compruebe que la conexión esperada está habilitada y conectada.
 3. Compruebe que el inventario muestra el host, pool, VM y almacenamiento previstos.
+
+{{< screenshot src="guides/pool-general.png" alt="La pestaña General de un pool, con sus hosts, almacenamiento, VM y uso de memoria" >}}
 
 Una entrada de servidor guardada no demuestra que funcione la conexión. Si falla, lea su error y compruebe dirección, credenciales y gestión del certificado con la [guía de conexión](/docs/guides/first-login/).
 
@@ -190,7 +192,7 @@ Cuando la alta disponibilidad (HA) está activada, puede aislar mediante fencing
 - Use un **pool de laboratorio de tres hosts** con versión conocida, reconstruible y con sus comprobaciones superadas. Excluya cargas normales.
 - Adminístrelo desde un appliance XOA-HL que se ejecute **fuera** del pool. Mantenga appliance y vía de acceso fuera del dominio de fallo.
 - Conserve acceso independiente por consola y alimentación a cada host y un plan de recuperación autorizado.
-- Lea la [guía de planificación HA de XCP-ng](https://docs.xcp-ng.org/management/ha/). Recomienda tres hosts y describe requisitos de latidos de red y almacenamiento, capacidad y fencing. Contrástelos con la versión real de los hosts XCP-HL.
+- Lea la [guía de planificación HA de XCP-ng](https://docs.xcp-ng.org/management/ha/). Recomienda tres hosts y describe requisitos de latidos de red y almacenamiento, capacidad y fencing. Contrástelos con la versión real de los hosts XCP-hl.
 - Una incorporación de dos hosts, una migración exitosa o un SR con el mismo nombre no demuestran preparación para HA.
 
 1. En **XOA-HL**, anote ID exactos de pool, maestro y tres hosts, versiones, direcciones e IP estáticas de administración, estado HA, VM, tareas activas y el único appliance XOA-HL responsable.

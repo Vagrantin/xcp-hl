@@ -6,7 +6,7 @@ weight: 30
 translationKey: xoa-manual-backup-restore
 aliases: ["/de/docs/xoa-hl/backup-restore/"]
 translationStatus: reviewed
-sourceRevision: sha256:1086c300f289c6bf85166266f4e7aac3092d477f4500f32b042493af06b7a089
+sourceRevision: sha256:0acd1e7e391e397d04b996dafa08f53e3be2266751000b6fb9a66328bd125cdf
 glossaryTerms: ["appliance", "backup", "host", "snapshot", "sr", "vm"]
 ---
 
@@ -45,6 +45,8 @@ Sie verwalten Sicherungen im **Browser**. Die Beispieldatei erstellen und prüfe
 5. Fügen Sie einen Zeitplan hinzu. Setzen Sie **Backup retention** auf `2`, wählen Sie eine ausdrückliche Zeitzone wie `Asia/Tokyo` und prüfen Sie die Vorschau der nächsten Läufe. Aufbewahrung ist die Anzahl der für diesen Zeitplan behaltenen Sicherungen, keine Tagesanzahl.
 6. Deaktivieren Sie diesen Zeitplan in der Zeitplantabelle, bevor Sie den Job speichern. Diese erste Sicherung führen Sie manuell aus. Der Zeitplan bleibt bis [Sicherungszeitpläne und Aufbewahrung testen](#backup-schedules) deaktiviert.
 7. Speichern Sie und prüfen Sie die Übersicht: eine VM, richtiges Remote und deaktivierter Zeitplan. Lassen Sie erweiterte Sicherungseinstellungen für diesen ersten Test unverändert.
+
+{{< screenshot src="guides/backup-new.png" alt="Backup, New: Jobname, zu sichernde VMs, Sicherungsmodi und Zeitpläne" >}}
 
 {{< callout type="warning" >}}
 Aufbewahrung kann in späteren Läufen ältere Sicherungen löschen. Verwenden Sie ein dediziertes Laborziel und verringern Sie niemals die Aufbewahrung eines produktiven Jobs für dieses Beispiel. Ein Snapshot auf dem eigenen SR der VM ist keine unabhängige Sicherung.
@@ -263,7 +265,7 @@ Entscheiden Sie nach erfolgreichem Wiederherstellungstest über tatsächliche Si
 {{< /details >}}
 ## Produktionsrichtlinie, verpasste Läufe und Fehlerübungen {#backup-policy}
 
-Gilt fÃ¼r: Xen Orchestra 5.113.2 (`e281c536`) in XOA-HL ce40 und ce47. Der kleine NFS-Test zertifiziert keine Sicherungsrichtlinie für die Produktion. Legen Sie vor dem Aktivieren eines produktiven Jobs fest: verantwortliche Person, maximal tolerierbaren Datenverlust (RPO), Wiederherstellungszeit (RTO), Anwendungskonsistenz, unabhängige bzw. externe Kopien, Aufbewahrung, Kapazität und Eskalation von Warnungen.
+Gilt für: Xen Orchestra 5.113.2 (`e281c536`) in XOA-HL ce40 und ce47. Der kleine NFS-Test zertifiziert keine Sicherungsrichtlinie für die Produktion. Legen Sie vor dem Aktivieren eines produktiven Jobs fest: verantwortliche Person, maximal tolerierbaren Datenverlust (RPO), Wiederherstellungszeit (RTO), Anwendungskonsistenz, unabhängige bzw. externe Kopien, Aufbewahrung, Kapazität und Eskalation von Warnungen.
 
 1. Verwenden Sie einen separaten, entbehrlichen NFS-Job und einen kleinen Gast. Behalten Sie die unabhängige, als gut bekannte Sicherung. Notieren Sie VM-Auswahl, Remote- und Zeitplan-IDs, explizite Zeitzone, Cron-Ausdruck, Aktivierungsstatus, Aufbewahrung und **Delete first** (aus). Planen Sie Kapazität für den Quell-Snapshot, die neue Sicherung und die aufbewahrten Punkte ein, einschließlich der Delta-Zusammenführung. Testen Sie die Wiederherstellung des ältesten und des neuesten aufbewahrten Punkts; ein grüner Job allein erfüllt kein RTO.
 2. Wählen Sie UTC, wenn Mehrdeutigkeiten durch die Sommerzeit nicht akzeptabel sind. Der Scheduler startet Jobs anhand von Cron und Zeitzone; dieses Mixin speichert keine Warteschlange zum Nachholen verpasster Läufe. Gehen Sie nicht davon aus, dass ein Ausfall nachgeholt wird. Notieren Sie auf einer entbehrlichen Appliance eine geplante Minute, stoppen Sie den Dienst über diese hinweg, starten Sie ihn neu und prüfen Sie dann Protokolle und Punkte, bevor Sie manuell einen einzelnen Ersatzlauf starten, nachdem Sie geprüft haben, dass kein Job aktiv ist.

@@ -6,7 +6,7 @@ weight: 43
 translationKey: xoa-manual-vm-transfer
 aliases: ["/de/docs/xoa-hl/vm-transfer/"]
 translationStatus: reviewed
-sourceRevision: sha256:a95dc05d2a95272694c8c3464abe3919622f51e2373f53279059891031d46710
+sourceRevision: sha256:ff5a6d873222c2c83fc1bf3f90891bc9441cca534577d8dd56f556476d5464f5
 glossaryTerms: ["vm", "host", "pool", "sr", "snapshot", "backup"]
 ---
 
@@ -79,6 +79,8 @@ Eine laufende VM kann exportiert werden; XO exportiert dann jedoch einen tempor�
 6. Öffnen Sie vor dem ersten Start **Network** und [entfernen Sie jede virtuelle Schnittstelle](/docs/guides/storage-networks/) oder sorgen Sie für nachgewiesene externe Isolation. Die Kopie enthält dasselbe Gastbetriebssystem, dieselben IP-Einstellungen, Hostnamen, Zugangsdaten und Anwendungsidentitäten wie die Quelle.
 7. Starten Sie die Kopie und prüfen Sie ihre Konsole sowie die notierten Testdaten.
 
+{{< screenshot src="guides/import-vm.png" alt="Die Seite Import: Zielpool und SR sowie der Ablagebereich für XVA-Dateien" >}}
+
 XO verweigert den Start einer VM, deren Schnittstellen-MAC-Adresse eine ihrer eigenen oder die einer laufenden VM dupliziert. Der Fehlercode lautet `DUPLICATED_MAC_ADDRESS`. Erzwingen Sie den Start nicht; entfernen oder isolieren Sie zuerst die Schnittstelle.
 
 Bei einem fehlgeschlagenen Import (**VM import failed**) können Objekte zurückbleiben. Prüfen Sie vor einem neuen Versuch die Datenträger des Ziel-SRs und die VM-Liste auf während des Versuchs erstellte Objekte. Entfernen Sie nur eindeutig identifizierte Überreste anhand des [Verfahrens zum Entfernen einer entbehrlichen VM](/docs/guides/vm-operations/#delete-vm).
@@ -96,7 +98,7 @@ Geprüft anhand von XO-5-Commit `e281c536` mit den veröffentlichten HomeLab-Pat
 {{< /details >}}
 ## Weitere Übertragungsmodi {#transfer-modes}
 
-Gilt fÃ¼r: Xen Orchestra 5.113.2 (`e281c536`) in XOA-HL ce40 und ce47. Verwenden Sie einen Administrator und eine entbehrliche, über die Konsole erreichbare VM mit gewöhnlichen Datenträgern, einer auf den Datenträger geschriebenen Prüfsummen-Stichprobe, ohne VIFs, mit deaktivierten Jobs und genug Platz für temporäre Snapshots und Importe. Behalten Sie eine unabhängige Sicherung. Die Laborabnahme gilt jeweils nur für einen Modus.
+Gilt für: Xen Orchestra 5.113.2 (`e281c536`) in XOA-HL ce40 und ce47. Verwenden Sie einen Administrator und eine entbehrliche, über die Konsole erreichbare VM mit gewöhnlichen Datenträgern, einer auf den Datenträger geschriebenen Prüfsummen-Stichprobe, ohne VIFs, mit deaktivierten Jobs und genug Platz für temporäre Snapshots und Importe. Behalten Sie eine unabhängige Sicherung. Die Laborabnahme gilt jeweils nur für einen Modus.
 
 1. **Export im laufenden Betrieb:** Schreiben Sie die Stichprobe auf den Datenträger, lassen Sie die isolierte VM laufen, wählen Sie **Export**, Typ **XVA** und Komprimierung **Disabled**. Laden Sie die Datei vollständig herunter und notieren Sie Größe und Hash. Der Export im laufenden Betrieb verwendet einen temporären Snapshot `[XO Export]`; prüfen Sie nach Abschluss oder Abbruch dessen Bereinigung und den Zustand der Quelle. Es ist kein anwendungskonsistenter Export und kein Export des Arbeitsspeichers.
 2. **Komprimierte XVA:** Wiederholen Sie den Vorgang mit der Komprimierung **GZIP (very slow)** (`native`); testen Sie **Zstd** nur gesondert, wenn der Host es anbietet. Notieren Sie die genaue Auswahl. Behalten Sie die Endung `.xva`. Importieren Sie jede vollständige Datei über **Import → VM** in das entbehrliche SR, wie im XVA-Verfahren. Schließen Sie aus einem erfolgreichen unkomprimierten Import nicht auf die Abnahme komprimierter Importe.

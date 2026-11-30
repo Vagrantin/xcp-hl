@@ -1,14 +1,14 @@
 ---
-title: XOA-HL manual
+title: Guides
 weight: 2
 translationKey: xoa-manual-home
 aliases: ["/docs/xoa-hl/"]
 translationStatus: source
-sourceRevision: sha256:9690e24c060de4d8fcc693f5a8507c57cce56c189f0a4c0c5abd9829f4c4abae
+sourceRevision: sha256:9f0c374234b1f093c651a057c7bcaa0a91aae660df77ee02a711286a3d18cf33
 glossaryTerms: ["appliance", "backup", "host", "pool", "snapshot", "sr", "vm", "xo-lite"]
 ---
 
-XOA-HL is the appliance, a ready-made virtual machine, that runs Xen Orchestra. You use it from your browser to manage your XCP-HL hosts and virtual machines. This manual shows you how to set it up, run VMs, protect them and keep everything up to date.
+XOA-HL is the appliance, a ready-made virtual machine, that runs Xen Orchestra. You use it from your browser to manage your XCP-hl hosts and virtual machines. These guides show you how to set it up, run VMs, protect them and keep everything up to date.
 
 {{< callout type="info" >}}
 **Applies to** XOA-HL `v5.113.2_e281c536-ce40` (Xen Orchestra 5.113.2). These guides follow the released code but have not yet been tested end to end on a lab system. Practise on test VMs first.
@@ -81,4 +81,4 @@ Not deployed yet? [Deploy XOA-HL from XO Lite](/docs/start/#start-deploy-xoa) fi
 
 The XOA-HL interface and this documentation have separate language settings. Use the selector at the top of this page to change the documentation language. [Page review status](/docs/guides/translation-status/) shows which pages have been reviewed.
 
-[Report a documentation problem](https://github.com/Vagrantin/xcp-hl/issues/new?title=Documentation%3A%20XOA-HL%20manual). Include the page address, the step to fix and your appliance version. Never include passwords or private data.
+[Report a documentation problem](https://github.com/Vagrantin/xcp-hl/issues/new?title=Documentation%3A%20Guides). Include the page address, the step to fix and your appliance version. Never include passwords or private data.

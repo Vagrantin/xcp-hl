@@ -6,7 +6,7 @@ weight: 82
 translationKey: xoa-manual-troubleshooting
 aliases: ["/es/docs/xoa-hl/troubleshooting/"]
 translationStatus: reviewed
-sourceRevision: sha256:405040047beeed6d8744dfd1777a03cc8297a35882523191c843fc74ef00cd80
+sourceRevision: sha256:5211f66269aa6acf5e3bc92579beed2c5ca2074618b0522ee503a96db798a9a8
 glossaryTerms: ["appliance", "backup", "host", "vm"]
 ---
 
@@ -16,7 +16,7 @@ Empiece por el síntoma y la última operación anterior, y siga la comprobació
 **Se aplica a** la imagen `xoa-image-20261022-a280852`, paquete `v5.113.2_e281c536-ce40` (Xen Orchestra 5.113.2). Basado en el código publicado; aún no probado en un laboratorio. Para la imagen recompilada el 27 de octubre de 2026 con la corrección de aprovisionamiento (`build-xoa-hl@fa0c987`), consulte el [primer inicio de sesión](/docs/guides/first-login/#identify-the-rebuilt-image). El alcance de las pruebas indicado arriba no cambia.
 {{< /callout >}}
 
-Las dos filas siguientes sobre energía y cambio de tamaño de VM usan los [resultados de la prueba de laboratorio](https://github.com/Vagrantin/xcp-hl/issues/198#issuecomment-6459388202) de un invitado en XOA-HL `v5.113.2_e281c536-ce47` y un host anidado XCP-HL v8.3-ce44 del 28 de octubre de 2026. Los demás procedimientos de esta página no se probaron en ese laboratorio.
+Las dos filas siguientes sobre energía y cambio de tamaño de VM usan los [resultados de la prueba de laboratorio](https://github.com/Vagrantin/xcp-hl/issues/198#issuecomment-6459388202) de un invitado en XOA-HL `v5.113.2_e281c536-ce47` y un host anidado XCP-hl v8.3-ce44 del 28 de octubre de 2026. Los demás procedimientos de esta página no se probaron en ese laboratorio.
 
 ## Empiece por el síntoma {#symptoms}
 
@@ -268,7 +268,7 @@ Si no existe ese nombre, crea un administrador local nuevo.
 
 ## Comunique un problema {#report-a-problem}
 
-[Abra una incidencia XCP-HL](https://github.com/Vagrantin/xcp-hl/issues/new). Proporcione como texto:
+[Abra una incidencia XCP-hl](https://github.com/Vagrantin/xcp-hl/issues/new). Proporcione como texto:
 
 - URL e idioma de la página, o ruta del appliance donde ocurre.
 - Etiqueta de imagen, versiones de **About**, versiones instaladas de RPM/Node y canal stable/testing.

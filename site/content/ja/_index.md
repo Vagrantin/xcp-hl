@@ -40,23 +40,23 @@ translationKey: home
   >}}
   {{< hextra/feature-card
     title="XO を自由に選択"
-    subtitle="XO Lite から hl イメージ（管理 Web UI の XOA-hl）、Vates 公式アプライアンス、Ronivay 版、または独自のイメージを展開できます。"
+    subtitle="XO Lite から、XOA-HL（このプロジェクトの Xen Orchestra）、Vates 公式アプライアンス、Ronivay 版、または独自のイメージを展開できます。"
   >}}
   {{< hextra/feature-card
     title="すっきりしたメニュー"
-    subtitle="XOA-hl はメニューを整理し、XCP-hl の更新管理を統合した Xen Orchestra です。"
+    subtitle="XOA-HL はメニューを整理し、XCP-hl の更新管理を統合した Xen Orchestra です。"
   >}}
   {{< hextra/feature-card
     title="すぐ使える ISO ライブラリー"
     subtitle="100 GB 以上の適切なディスクへの新規インストール時に、20 GB の ISO ライブラリーを確保し、初回起動時に登録します。"
   >}}
   {{< hextra/feature-card
-    title="署名済み、その場でアップデート"
+    title="署名済みで更新も簡単"
     subtitle="すべての ISO と RPM は XCP-hl の GPG 鍵で署名されており、稼働中のホストはプロジェクトの yum リポジトリからアップデートを取得します。"
   >}}
   {{< hextra/feature-card
-    title="最新を追わず、固定"
-    subtitle="XO Lite と XOA-hl は特定のアップストリームのリビジョンに固定されています。変更は明示的に行い、各ビルドに含まれるバージョンはリリース一覧表で確認できます。"
+    title="固定されたバージョン"
+    subtitle="XO Lite と XOA-HL は、固定したアップストリームのバージョンからビルドしています。バージョンの変更は意図して行い、各ビルドの内容はリリース一覧表で確認できます。"
   >}}
 {{< /hextra/feature-grid >}}
 

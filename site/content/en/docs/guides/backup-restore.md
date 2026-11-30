@@ -6,7 +6,7 @@ weight: 30
 translationKey: xoa-manual-backup-restore
 aliases: ["/docs/xoa-hl/backup-restore/"]
 translationStatus: source
-sourceRevision: sha256:1086c300f289c6bf85166266f4e7aac3092d477f4500f32b042493af06b7a089
+sourceRevision: sha256:0acd1e7e391e397d04b996dafa08f53e3be2266751000b6fb9a66328bd125cdf
 glossaryTerms: ["appliance", "backup", "host", "snapshot", "sr", "vm"]
 ---
 
@@ -45,6 +45,8 @@ You manage backups in your **browser**. You create and check the sample file **i
 5. Add a schedule. Set **Backup retention** to `2`, choose an explicit time zone such as `Asia/Tokyo`, and check the preview of the next runs. Retention is the number of backups kept for this schedule, not a number of days.
 6. Disable this schedule in the schedule table before you save the job. You will run this first backup by hand. The schedule stays disabled until [Test backup schedules and retention](#backup-schedules).
 7. Save, then check the overview: one VM, the right remote and a disabled schedule. Keep the advanced backup settings unchanged for this first test.
+
+{{< screenshot src="guides/backup-new.png" alt="Backup, New: the job name, the VMs to back up, the backup modes and the schedules" >}}
 
 {{< callout type="warning" >}}
 Retention can delete older backups on later runs. Use a dedicated lab destination, and never lower a production job's retention to follow this example. A snapshot kept on the VM's own SR is not an independent backup.

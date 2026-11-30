@@ -1,14 +1,14 @@
 ---
-title: XOA-HL マニュアル
+title: ガイド
 weight: 2
 translationKey: xoa-manual-home
 aliases: ["/ja/docs/xoa-hl/"]
 translationStatus: reviewed
-sourceRevision: sha256:9690e24c060de4d8fcc693f5a8507c57cce56c189f0a4c0c5abd9829f4c4abae
+sourceRevision: sha256:9f0c374234b1f093c651a057c7bcaa0a91aae660df77ee02a711286a3d18cf33
 glossaryTerms: ["appliance", "backup", "host", "pool", "snapshot", "sr", "vm", "xo-lite"]
 ---
 
-XOA-HL は Xen Orchestra を動かすアプライアンス（構築済みの仮想マシン）です。ブラウザーから XCP-HL のホストと仮想マシンを管理できます。このマニュアルでは、XOA-HL の準備、VM の運用、保護、そして最新の状態を保つ方法を説明します。
+XOA-HL は Xen Orchestra を動かすアプライアンス（構築済みの仮想マシン）です。ブラウザーから XCP-hl のホストと仮想マシンを管理できます。これらのガイドでは、XOA-HL の準備、VM の運用、保護、そして最新の状態を保つ方法を説明します。
 
 {{< callout type="info" >}}
 **対象バージョン:** XOA-HL `v5.113.2_e281c536-ce40`（Xen Orchestra 5.113.2）。各ガイドは公開済みのコードに基づいていますが、検証環境での通しのテストはまだ済んでいません。まずテスト用の VM で試してください。
@@ -81,4 +81,4 @@ XOA-HL を初めて使う場合は、次の 3 つのガイドを順番に進め�
 
 XOA-HL の画面とこのドキュメントの表示言語は、それぞれ別に設定します。ドキュメントの言語は、このページ上部のセレクターで切り替えます。[ページのレビュー状況](/docs/guides/translation-status/)で、レビュー済みのページを確認できます。
 
-[ドキュメントの問題を報告する](https://github.com/Vagrantin/xcp-hl/issues/new?title=Documentation%3A%20XOA-HL%20manual)。ページのアドレス、修正が必要な手順、アプライアンスのバージョンを書いてください。パスワードや個人情報は絶対に含めないでください。
+[ドキュメントの問題を報告する](https://github.com/Vagrantin/xcp-hl/issues/new?title=Documentation%3A%20Guides)。ページのアドレス、修正が必要な手順、アプライアンスのバージョンを書いてください。パスワードや個人情報は絶対に含めないでください。

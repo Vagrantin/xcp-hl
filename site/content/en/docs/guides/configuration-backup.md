@@ -6,7 +6,7 @@ weight: 81
 translationKey: xoa-manual-configuration-backup
 aliases: ["/docs/xoa-hl/configuration-backup/"]
 translationStatus: source
-sourceRevision: sha256:05633ef4f66758e8e6f2c91bc4724045aa4c54b899ca74810a99c0248758a312
+sourceRevision: sha256:7253bee39cdfbc3cae5005b54865004870c23646a89087e7f3f6ad399775ad9e
 glossaryTerms: ["appliance", "backup", "host", "vm"]
 ---
 
@@ -39,6 +39,8 @@ A finished export does not prove that the file can restore your installation. Ke
 5. If the browser blocks the new window, allow the download. Check that a non-empty file was saved: `config.json.gz`, with `.enc` added when it is encrypted. Do not rename it to look like a VM backup.
 6. Move the file to protected storage outside the appliance. Record the date, the file size, the versions and whether it is encrypted.
 7. Keep your previous export until the new one passes an import test on an isolated appliance.
+
+{{< screenshot src="guides/settings-config.png" alt="Settings, XO config: Import and the Download current config button" >}}
 
 **Check:** you can reach the file and its passphrase without the original appliance. Never attach the file to a public issue, and never paste its decrypted content into a report.
 
@@ -127,7 +129,7 @@ An older RPM package is not a complete rollback. A downgrade does not undo OS up
 {{< /details >}}
 ### Supported recovery boundary (OP04/OP05) {#supported-recovery-boundary}
 
-Applies to: Xen Orchestra 5.113.2 (`e281c536`) in XOA-HL ce40 and ce47. **A complete appliance rollback/downgrade or fresh-image disaster-recovery procedure is not supported by this manual for these releases.** This is a documented support limit, not a claim that installing an older RPM or importing configuration is technically impossible.
+Applies to: Xen Orchestra 5.113.2 (`e281c536`) in XOA-HL ce40 and ce47. **A complete appliance rollback/downgrade or fresh-image disaster-recovery procedure is not covered by these guides for these releases.** This is a documented support limit, not a claim that installing an older RPM or importing configuration is technically impossible.
 
 The configuration exporter serializes registered XO settings, not the appliance OS, RPM transaction, guest disks, TLS keys or operator files. The XOA-HL updater runs a forward `dnf update`; it supplies no coordinated data/OS rollback. The ce43/ce47 settings-import observations above do not validate whole-appliance recovery.
 

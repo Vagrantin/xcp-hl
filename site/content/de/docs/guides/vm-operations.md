@@ -6,7 +6,7 @@ weight: 40
 translationKey: xoa-manual-vm-operations
 aliases: ["/de/docs/xoa-hl/vm-operations/"]
 translationStatus: reviewed
-sourceRevision: sha256:adb773febb4999ba94956e1fbeeda805e4fd3f747d70f301a63ae32f349b158f
+sourceRevision: sha256:68a7283fd93120dead4d1035cf1ab1b0dd353383109afd00f5711d5d938aa21f
 glossaryTerms: ["vm", "snapshot", "backup", "sr"]
 ---
 
@@ -16,7 +16,7 @@ Alltägliche VM-Aufgaben: Konsole verwenden, eine VM starten und stoppen, Snapsh
 **Gilt für** Image `xoa-image-20261022-a280852`, Paket `v5.113.2_e281c536-ce40` (Xen Orchestra 5.113.2). Grundlage ist der veröffentlichte Code; noch nicht auf einem Laborsystem getestet. Spätere Versionen können abweichen.
 {{< /callout >}}
 
-**Labortest, 28.10.2026:** XOA-HL `v5.113.2_e281c536-ce47` (`ca44911`) auf einem verschachtelten XCP-HL-v8.3-ce44-Host. Die Tests verwendeten entbehrliche Klone eines Gasts mit PV-Treibern, aber ohne Verwaltungsagenten. Das [Laborprotokoll](https://github.com/Vagrantin/xcp-hl/issues/198#issuecomment-6459388202) deckt die unten genannten Beobachtungen zu Betriebszustand, Snapshot und Zurücksetzen im angehaltenen Zustand, Fast clone, Datenträgern, Größenänderung und Löschen ab. Die übrigen Verfahren beruhen nur auf dem veröffentlichten Code. Spätere Laborergebnisse zu Snapshots und Schutz sind unten verlinkt. Speicher-Snapshots, gemeinsam genutzte Datenträger und Fehler bei der Bereinigung wurden nicht getestet.
+**Labortest, 28.10.2026:** XOA-HL `v5.113.2_e281c536-ce47` (`ca44911`) auf einem verschachtelten XCP-hl-v8.3-ce44-Host. Die Tests verwendeten entbehrliche Klone eines Gasts mit PV-Treibern, aber ohne Verwaltungsagenten. Das [Laborprotokoll](https://github.com/Vagrantin/xcp-hl/issues/198#issuecomment-6459388202) deckt die unten genannten Beobachtungen zu Betriebszustand, Snapshot und Zurücksetzen im angehaltenen Zustand, Fast clone, Datenträgern, Größenänderung und Löschen ab. Die übrigen Verfahren beruhen nur auf dem veröffentlichten Code. Spätere Laborergebnisse zu Snapshots und Schutz sind unten verlinkt. Speicher-Snapshots, gemeinsam genutzte Datenträger und Fehler bei der Bereinigung wurden nicht getestet.
 
 ## VM-Konsole verwenden {#vm-console}
 
@@ -46,6 +46,8 @@ Die Konsole zeigt den VM-Bildschirm in Ihrem Browser. Sie benötigen die Berecht
 ## VM starten, stoppen und neu starten {#vm-power}
 
 Öffnen Sie zuerst den Reiter **General** der VM (`/#/vms/<id>/general`) und prüfen Sie, ob ein Verwaltungsagent erkannt wird. Ohne ihn kann XO den Gast weder sauber herunterfahren noch neu starten. Siehe [Status und Installation der Gastwerkzeuge](/docs/guides/guest-tools/#guest-tools-status).
+
+{{< screenshot src="guides/vm-general.png" alt="Der Reiter General einer VM mit den Schaltflächen für Start, Stopp, Neustart und Snapshot oben" >}}
 
 Beim einzigen Gast ohne Verwaltungsagenten in diesem Labortest wartete ein sauberes Stoppen 1200 Sekunden und schlug dann mit `VM_SHUTDOWN_TIMEOUT` fehl. Die VM blieb **Running**. Ein Neustart wurde sofort mit "VM lacks feature" abgelehnt. Ein erzwungenes Stoppen setzte die VM innerhalb von Sekunden auf **Halted**.
 

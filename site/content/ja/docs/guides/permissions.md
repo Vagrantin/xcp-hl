@@ -6,7 +6,7 @@ weight: 70
 translationKey: xoa-manual-permissions
 aliases: ["/ja/docs/xoa-hl/permissions/"]
 translationStatus: reviewed
-sourceRevision: sha256:9467c21156c251b0b8a86c2027824bd1e42d34a0c362cca2775f2feb997a8dea
+sourceRevision: sha256:36a1fd474e0908017ea2cac0bbb6a2753ef1e9932baf1c2e9e5916dae165df51
 glossaryTerms: ["appliance", "vm", "host", "pool"]
 ---
 
@@ -16,7 +16,7 @@ glossaryTerms: ["appliance", "vm", "host", "pool"]
 **対象:** イメージ `xoa-image-20261022-a280852`、パッケージ `v5.113.2_e281c536-ce40`（Xen Orchestra 5.113.2）。公開済みのコードに基づく手順で、検証環境でのテストはまだです。権限は、ユーザーができる操作を制御しますが、読める内容は制御しません。このリリースでは、ログインしたアカウントであれば API からインベントリ全体を読めます。このビルドの既定のオープンソースプランでは、コード上で ACL 画面とセルフサービス画面が有効です。Vates のサブスクリプションは不要です。
 {{< /callout >}}
 
-**ラボテスト（2026-10-28）:** ネストした XCP-HL v8.3-ce44 ホスト 1 台上の XOA-HL `v5.113.2_e281c536-ce47`（`ca44911`）で、一般テストアカウント 1 個と使い捨てゲスト 1 台を使いました。権限付与のないアカウントでは、Web 画面に「There are no VMs!」と表示されました。設定のユーザーと ACL のページは「Page not found」でした。Viewer の起動と編集要求は「not enough permissions」で拒否され、VM は変わりませんでした。Operator では起動できましたが、名前変更と削除は拒否されました。Viewer の付与を取り消した後も、起動は拒否されました。これらは [ラボテストの記録](https://github.com/Vagrantin/xcp-hl/issues/198#issuecomment-6459388202)で Web 画面とその操作要求が適用した制限です。後のグループ権限の結果は、以下のグループの節にリンクしています。ブラウザーの詳しい手順は公開済みのコードだけに基づきます。
+**ラボテスト（2026-10-28）:** ネストした XCP-hl v8.3-ce44 ホスト 1 台上の XOA-HL `v5.113.2_e281c536-ce47`（`ca44911`）で、一般テストアカウント 1 個と使い捨てゲスト 1 台を使いました。権限付与のないアカウントでは、Web 画面に「There are no VMs!」と表示されました。設定のユーザーと ACL のページは「Page not found」でした。Viewer の起動と編集要求は「not enough permissions」で拒否され、VM は変わりませんでした。Operator では起動できましたが、名前変更と削除は拒否されました。Viewer の付与を取り消した後も、起動は拒否されました。これらは [ラボテストの記録](https://github.com/Vagrantin/xcp-hl/issues/198#issuecomment-6459388202)で Web 画面とその操作要求が適用した制限です。後のグループ権限の結果は、以下のグループの節にリンクしています。ブラウザーの詳しい手順は公開済みのコードだけに基づきます。
 
 API のオブジェクト一覧は権限を付与された対象だけに限定されません（[#309](https://github.com/Vagrantin/xcp-hl/issues/309)）。インベントリを見せてはいけないアカウントには API アクセスを与えないでください。
 
@@ -54,6 +54,8 @@ API のオブジェクト一覧は権限を付与された対象だけに限定�
 1. 管理者として **設定 → ACL一覧**（`/#/settings/acls`）を開きます。
 2. 対象者にはテストユーザーだけ、オブジェクトには使い捨て VM だけ、役割には **Viewer** を選びます。**Create** を選びます。
 3. 新しい行の対象者、オブジェクト、役割を確認します。
+
+{{< screenshot src="guides/settings-acls.png" alt="Settings の ACLs：ユーザーまたはグループ、オブジェクト、ロールを選んで Create" >}}
 
 全オブジェクトやプール全体は選ばないでください。このフォームでは複数の対象者とオブジェクトを選べ、組み合わせごとにルールが 1 つ作成されます。似た表示名で判断せず、識別情報を確認します。オブジェクトとタグのフィルターは今あるオブジェクトを選ぶもので、将来のオブジェクトへのルールは作りません。
 

@@ -6,7 +6,7 @@ weight: 80
 translationKey: xoa-manual-maintenance
 aliases: ["/docs/xoa-hl/maintenance/"]
 translationStatus: source
-sourceRevision: sha256:6dbeb2daa12ade4de1757eb7f046514c424d391007c4d3608d937592e4be24aa
+sourceRevision: sha256:2dcc6af1cfef044e565c40fe1502a42c9b54e0bcca37aac09710e4b31142e73f
 glossaryTerms: ["appliance", "backup", "host", "vm"]
 ---
 
@@ -60,6 +60,8 @@ For a scheduled mode:
 2. Set the **Frequency**, the **Day** for a weekly schedule, and the **Local start time**. The run starts at that time, with no random delay.
 3. Select **Save automatic update settings**.
 4. Check the saved settings, and the timer list from `systemctl list-timers 'xoa-hl-*'`.
+
+{{< screenshot src="guides/xoa-hl-updates.png" alt="Settings, XOA-HL Updates: update channel, Check for update, and the automatic update mode" >}}
 
 In **Update channel**, keep **Stable** for routine maintenance. **Testing** adds candidate packages: use it only on a disposable test appliance. Changing the channel does not install anything, and does not downgrade a candidate package that is already installed.
 

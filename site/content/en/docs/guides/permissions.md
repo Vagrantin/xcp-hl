@@ -6,7 +6,7 @@ weight: 70
 translationKey: xoa-manual-permissions
 aliases: ["/docs/xoa-hl/permissions/"]
 translationStatus: source
-sourceRevision: sha256:9467c21156c251b0b8a86c2027824bd1e42d34a0c362cca2775f2feb997a8dea
+sourceRevision: sha256:36a1fd474e0908017ea2cac0bbb6a2753ef1e9932baf1c2e9e5916dae165df51
 glossaryTerms: ["appliance", "vm", "host", "pool"]
 ---
 
@@ -16,7 +16,7 @@ Create a test user, give it access to one VM, then try a group, a delegated reso
 **Applies to** image `xoa-image-20261022-a280852`, package `v5.113.2_e281c536-ce40` (Xen Orchestra 5.113.2). Based on the released code; not yet tested on a lab system. Permissions control what a user can do, not what the user can read: in this release, any signed-in account can read the whole inventory through the API. In this build's default open-source plan, the code enables the ACL and Self service screens: no Vates subscription is needed.
 {{< /callout >}}
 
-**Lab test, 2026-10-28:** one normal test account and one disposable guest on XOA-HL `v5.113.2_e281c536-ce47` (`ca44911`), on one nested XCP-HL v8.3-ce44 host. In the web interface, the account with no grants saw "There are no VMs!". Settings users and ACL pages returned "Page not found". Viewer start and edit requests were refused with "not enough permissions" and left the VM unchanged. With Operator, start worked, but rename and delete were refused. Start was still refused after the Viewer grant was revoked. These are the access restrictions enforced by the web interface and its action requests in the [lab test record](https://github.com/Vagrantin/xcp-hl/issues/198#issuecomment-6459388202). The later group-access results are linked in the group section below; the detailed browser procedures are based on the released code only.
+**Lab test, 2026-10-28:** one normal test account and one disposable guest on XOA-HL `v5.113.2_e281c536-ce47` (`ca44911`), on one nested XCP-hl v8.3-ce44 host. In the web interface, the account with no grants saw "There are no VMs!". Settings users and ACL pages returned "Page not found". Viewer start and edit requests were refused with "not enough permissions" and left the VM unchanged. With Operator, start worked, but rename and delete were refused. Start was still refused after the Viewer grant was revoked. These are the access restrictions enforced by the web interface and its action requests in the [lab test record](https://github.com/Vagrantin/xcp-hl/issues/198#issuecomment-6459388202). The later group-access results are linked in the group section below; the detailed browser procedures are based on the released code only.
 
 The API object list is not limited to granted objects ([#309](https://github.com/Vagrantin/xcp-hl/issues/309)), so do not give API access to an account that must not see the inventory.
 
@@ -54,6 +54,8 @@ Check that this session really is the test user, not a reused administrator logi
 1. As the administrator, open **Settings → ACLs** (`/#/settings/acls`).
 2. Select only the test user as the subject, only the disposable VM as the object, and **Viewer** as the role. Select **Create**.
 3. Check the subject, object and role of the new row.
+
+{{< screenshot src="guides/settings-acls.png" alt="Settings, ACLs: choose a user or group, an object and a role, then Create" >}}
 
 Do not select all objects or the whole pool. The form accepts several subjects and objects, and creates one rule for each pair. Check identities rather than similar display names. Object and tag filters select the objects that exist now; they set no rule for future objects.
 

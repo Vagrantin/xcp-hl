@@ -6,7 +6,7 @@ weight: 30
 translationKey: xoa-manual-backup-restore
 aliases: ["/ja/docs/xoa-hl/backup-restore/"]
 translationStatus: reviewed
-sourceRevision: sha256:1086c300f289c6bf85166266f4e7aac3092d477f4500f32b042493af06b7a089
+sourceRevision: sha256:0acd1e7e391e397d04b996dafa08f53e3be2266751000b6fb9a66328bd125cdf
 glossaryTerms: ["appliance", "backup", "host", "snapshot", "sr", "vm"]
 ---
 
@@ -45,6 +45,8 @@ glossaryTerms: ["appliance", "backup", "host", "snapshot", "sr", "vm"]
 5. スケジュールを追加します。**Backup retention** を `2` にし、`Asia/Tokyo` などのタイムゾーンを明示して、次回以降の実行のプレビューを確認します。保持数はこのスケジュールで残すバックアップの個数で、日数ではありません。
 6. ジョブを保存する前に、スケジュール一覧でこのスケジュールを無効にします。最初のバックアップは手動で実行します。[バックアップのスケジュールと保持数を試す](#backup-schedules)までは、スケジュールを無効のままにします。
 7. 保存し、概要を確認します。VM が 1 台、保存先が正しく、スケジュールが無効になっていることを確かめます。最初のテストでは、詳細設定は変更しません。
+
+{{< screenshot src="guides/backup-new.png" alt="Backup の New：ジョブ名、バックアップする VM、バックアップ方式、スケジュール" >}}
 
 {{< callout type="warning" >}}
 保持数の設定により、次回以降の実行で古いバックアップが削除されることがあります。テスト専用の保存先を使い、この例に合わせて本番ジョブの保持数を減らさないでください。VM と同じ SR に残るスナップショットは、独立したバックアップではありません。

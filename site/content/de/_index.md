@@ -40,23 +40,23 @@ Stabilisierungszyklus durchlaufen. **Rechnen Sie bei jeder Veröffentlichung mit
   >}}
   {{< hextra/feature-card
     title="XO nach Ihrer Wahl"
-    subtitle="Stellen Sie über XO Lite das hl-Image (XOA-hl, die Verwaltungsoberfläche), die offizielle Vates-Appliance, Ronivays Build oder Ihr eigenes Image bereit."
+    subtitle="Stellen Sie über XO Lite XOA-HL (das Xen Orchestra dieses Projekts), die offizielle Vates-Appliance, Ronivays Build oder Ihr eigenes Image bereit."
   >}}
   {{< hextra/feature-card
     title="Aufgeräumte Menüs"
-    subtitle="XOA-hl vereinfacht Xen Orchestra mit übersichtlichen Menüs und integrierten Einstellungen für XCP-hl-Updates."
+    subtitle="XOA-HL vereinfacht Xen Orchestra mit übersichtlichen Menüs und integrierten Einstellungen für XCP-hl-Updates."
   >}}
   {{< hextra/feature-card
     title="Sofort nutzbare ISO-Bibliothek"
     subtitle="Bei einer Neuinstallation wird auf einem geeigneten Datenträger mit mindestens 100 GB eine ISO-Bibliothek mit 20 GB reserviert und beim ersten Start registriert."
   >}}
   {{< hextra/feature-card
-    title="Signiert und direkt aktualisierbar"
+    title="Signiert und einfach zu aktualisieren"
     subtitle="Jedes ISO und RPM wird mit dem GPG-Schlüssel von XCP-hl signiert. Ein laufender Host bezieht Updates aus dem yum-Repository des Projekts."
   >}}
   {{< hextra/feature-card
-    title="Festgelegte statt experimenteller Versionen"
-    subtitle="XO Lite und XOA-hl verwenden feste Upstream-Revisionen. Änderungen erfolgen bewusst; die Versionsmatrix dokumentiert den Inhalt jedes Builds."
+    title="Feste Versionen"
+    subtitle="XO Lite und XOA-HL werden aus festen Upstream-Versionen gebaut. Jede Versionsänderung ist bewusst, und die Versionsmatrix zeigt den Inhalt jedes Builds."
   >}}
 {{< /hextra/feature-grid >}}
 

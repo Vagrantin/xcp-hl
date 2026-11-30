@@ -6,7 +6,7 @@ weight: 10
 translationKey: xoa-manual-first-login
 aliases: ["/de/docs/xoa-hl/first-login/"]
 translationStatus: reviewed
-sourceRevision: sha256:fada0c60468337a6ff9bac62459262ad822b14b101201fd2ccba51590aa4909a
+sourceRevision: sha256:88a5e7e2bb6afe5e6c6268f8b59cf1ebe3af45bcb60f3a4a52004ff7c3ce09d0
 glossaryTerms: ["appliance", "host", "pool", "vm", "xo-lite"]
 ---
 
@@ -15,8 +15,6 @@ Nach dieser Anleitung können Sie sich bei XOA-HL anmelden, Ihr Host ist verbund
 {{< callout type="info" >}}
 **Gilt für** Image `xoa-image-20261027-ca44911`, Paket `v5.113.2_e281c536-ce47` (Xen Orchestra 5.113.2). Am 27.10.2026 auf einer Labor-Appliance getestet. Ältere Images und spätere Updates können abweichen. Am 27.10.2026 mit der Bereitstellungskorrektur in `build-xoa-hl@fa0c987` neu erstellt. Siehe [So erkennen Sie die korrigierte Datei](/docs/guides/first-login/#identify-the-rebuilt-image).
 {{< /callout >}}
-
-Dieser Anmeldeweg setzt das Bereitstellungsformular von XO Lite voraus. Eine direkte RPM-Installation auf AlmaLinux ist ein anderes Artefakt: Die ce51-Labor-Appliance stellte vor der Bereitstellung durch den Betreiber ein Standard-Administratorkonto bereit ([#368](https://github.com/Vagrantin/xcp-hl/issues/368)). Halten Sie diesen Endpunkt isoliert und richten Sie eindeutige Administrator-Zugangsdaten ein, bevor Sie Verwaltungszugriff erlauben. Die Zugangsdatenschritte des Bereitstellungsformulars unten gelten nicht für diese RPM-Installation.
 
 ## Vor dem Beginn {#before-you-begin}
 
@@ -42,9 +40,7 @@ Die meisten Schritte laufen in Ihrem **Browser**. Die Image-Prüfung verwendet e
 
 **Prüfung:** Die Xen-Orchestra-Oberfläche öffnet sich. Ein leeres Inventar ist normal, solange noch kein Host verbunden ist.
 
-{{< callout type="warning" >}}
-Bei Images, die vor der Bereitstellungskorrektur vom 27.10.2026 erstellt wurden, kann ein fehlgeschlagener erster Start das Webkonto bei `admin@admin.net` mit dem Passwort `admin` belassen. Versuchen Sie es nur in einem vertrauenswürdigen Netzwerk und ändern Sie dann sofort sein Passwort. Verwenden Sie beim neu erstellten Image Ihr Bereitstellungskonto. Schlägt es fehl, prüfen Sie die unten beschriebenen Bereitstellungsdienste. Gehen Sie nicht davon aus, dass das Standardkonto funktionieren sollte.
-{{< /callout >}}
+Ist Ihr Image älter als 2026-10-27 oder haben Sie das RPM direkt installiert? Lesen Sie zuerst [Ältere Images und andere Installationen](#older-images).
 
 ## 2. Dauerhaftes Passwort festlegen {#2-set-a-password-you-will-keep}
 
@@ -52,7 +48,43 @@ Bei Images, die vor der Bereitstellungskorrektur vom 27.10.2026 erstellt wurden,
 2. Geben Sie im Passwortbereich das aktuelle und anschließend zweimal das neue Passwort ein. Verwenden Sie ein einzigartiges Passwort. Wählen Sie **OK**.
 3. Bewahren Sie das neue Passwort sicher auf. Melden Sie sich ab und mit dem neuen Passwort wieder an.
 
+{{< screenshot src="guides/user-settings.png" alt="Die Seite User in XOA-HL mit den Passwortfeldern und der Liste Language" >}}
+
 **Prüfung:** Sie können sich mit dem neuen Passwort anmelden. Nur das Webkonto wird geändert. Das `root`-Passwort des Hosts und das SSH-Passwort der Appliance bleiben unverändert.
+
+## 3. Oberflächensprache wählen {#3-choose-the-interface-language}
+
+1. Öffnen Sie **Benutzersymbol → User → Language**.
+2. Wählen Sie Ihre Sprache. Die Beschriftungen ändern sich sofort.
+
+Diese Einstellung ändert nur die XOA-HL-Oberfläche. Die Dokumentation hat oben auf dieser Seite eine eigene Sprachauswahl. Manche Appliance-Beschriftungen sind möglicherweise noch nicht übersetzt. Die Adresse `/#/user` öffnet diese Ansicht immer.
+
+## 4. Host verbinden {#4-connect-the-host}
+
+1. Öffnen Sie **Settings → Servers** (`/#/settings/servers`). Ist Ihr Host bereits aufgeführt und verbunden, prüfen Sie sein Inventar, statt ihn erneut hinzuzufügen.
+2. Geben Sie im Formular eine verständliche Bezeichnung, die **Verwaltungs-IP-Adresse oder den Hostnamen des Hosts**, Benutzer `root` und das bei der Installation gesetzte Host-Passwort ein. Geben Sie nicht die Appliance-Adresse ein.
+3. Wählen Sie **Connect**. Erscheint eine Warnung zum selbstsignierten Zertifikat, prüfen Sie zunächst, dass dies tatsächlich Ihr Host ist. Akzeptieren Sie anschließend das Zertifikat für diesen Server.
+4. Prüfen Sie die Serverzeile auf eine Fehleranzeige. Öffnen Sie danach das Inventar und prüfen Sie, dass Pool, Host und Storage Repositories (SRs) erscheinen. **Enabled** bedeutet nur, dass die Verbindung eingeschaltet ist. Es bedeutet nicht, dass sie funktioniert.
+
+{{< screenshot src="guides/settings-servers.png" alt="Settings, Servers: das Formular zum Hinzufügen eines Hosts und die Zeile des verbundenen Hosts" >}}
+
+**Prüfung:** Host und Speicher erscheinen ohne Verbindungsfehler. Jetzt können Sie [Ihre erste VM erstellen](/docs/guides/create-vm/).
+
+## 5. Installierte Versionen notieren {#5-note-the-installed-versions}
+
+Öffnen Sie als Administrator **About** (`/#/about`). Notieren Sie **XOA-HL version** und **XOA-HL VM version** zusammen mit dem ursprünglichen Dateinamen, der Prüfsumme und dem Image-Tag. Die beiden Dateien vom 27.10.2026 haben dieselben Versionsangaben unter About. Unterscheiden Sie ihre Redis-Standardeinstellungen mit der Image-Prüfung oben. Paketupdates können später die Anwendungsversion ändern.
+
+{{< screenshot src="guides/about.png" alt="Die Seite About mit der XOA-HL-Version und der Version der XOA-HL-VM" >}}
+
+Die [Versionsmatrix](/docs/reference/release-matrix/) nennt den Lieferumfang jeder Veröffentlichung. Sie zeichnet keine Testergebnisse auf.
+
+## Ältere Images und andere Installationen {#older-images}
+
+Dieser Anmeldeweg setzt das Bereitstellungsformular von XO Lite voraus. Eine direkte RPM-Installation auf AlmaLinux ist ein anderes Artefakt: Die ce51-Labor-Appliance stellte vor der Bereitstellung durch den Betreiber ein Standard-Administratorkonto bereit ([#368](https://github.com/Vagrantin/xcp-hl/issues/368)). Halten Sie diesen Endpunkt isoliert und richten Sie eindeutige Administrator-Zugangsdaten ein, bevor Sie Verwaltungszugriff erlauben. Die Zugangsdatenschritte des Bereitstellungsformulars unten gelten nicht für diese RPM-Installation.
+
+{{< callout type="warning" >}}
+Bei Images, die vor der Bereitstellungskorrektur vom 27.10.2026 erstellt wurden, kann ein fehlgeschlagener erster Start das Webkonto bei `admin@admin.net` mit dem Passwort `admin` belassen. Versuchen Sie es nur in einem vertrauenswürdigen Netzwerk und ändern Sie dann sofort sein Passwort. Verwenden Sie beim neu erstellten Image Ihr Bereitstellungskonto. Schlägt es fehl, prüfen Sie die unten beschriebenen Bereitstellungsdienste. Gehen Sie nicht davon aus, dass das Standardkonto funktionieren sollte.
+{{< /callout >}}
 
 {{< callout type="warning" >}}
 Diese Probleme betreffen Images, die vor der Bereitstellungskorrektur vom 27.10.2026 erstellt wurden, darunter `qa-xoa-build-58.xva` (SHA-256 beginnt mit `5f8427fd`). Sie beschreiben keine erfolgreiche Bereitstellung des unten identifizierten neu erstellten Images:
@@ -77,7 +109,7 @@ Das neu erstellte Image speichert das Bereitstellungskonto, bevor es die Einrich
 
 ### Ältere oder unvollständige Bereitstellungen bereinigen {#clean-up-older-or-incomplete-deployments}
 
-Warten Sie vor dem Entfernen von Schlüsseln, bis die Appliance die Konten übernommen hat und Sie sich sowohl mit den vorgesehenen Web-Zugangsdaten als auch, falls aktiviert, mit den SSH-Zugangsdaten anmelden können. Verwenden Sie die genaue UUID der Appliance-VM. Prüfen Sie in einer **Root-Shell auf dem XCP-HL-Host** jeden Schlüssel einzeln, ohne seinen Wert anzuzeigen:
+Warten Sie vor dem Entfernen von Schlüsseln, bis die Appliance die Konten übernommen hat und Sie sich sowohl mit den vorgesehenen Web-Zugangsdaten als auch, falls aktiviert, mit den SSH-Zugangsdaten anmelden können. Verwenden Sie die genaue UUID der Appliance-VM. Prüfen Sie in einer **Root-Shell auf dem XCP-hl-Host** jeden Schlüssel einzeln, ohne seinen Wert anzuzeigen:
 
 ```bash
 for key in admin-account system-account-xoa-password xoa-updater-credentials; do
@@ -89,31 +121,9 @@ done
 
 Ein fehlender Schlüssel ist zu erwarten; untersuchen Sie jeden Fehler beim Entfernen. Geben Sie nicht die gesamte Map `xenstore-data` in ein Protokoll oder einen Bericht aus. Alte Protokolle des ersten Starts, VM-Exporte und Sicherungen der Pool-Metadaten können die Bereitstellungspasswörter weiterhin enthalten. Ändern Sie die bei der Bereitstellung angegebenen Web- und SSH-Passwörter und schützen Sie diese älteren Kopien oder sondern Sie sie aus. Das Entfernen der aktuellen Schlüssel löscht keine historischen Kopien.
 
-Lassen Sie den Bereitstellungs-Tab von XO Lite geöffnet, bis er fertig ist. Beim neu erstellten Image entfernte die Bereinigung im Gast nach dem ersten Start auch `vm-data/admin-account` und `vm-data/system-account-xoa-password` aus dem persistenten `xenstore-data` von XAPI. Das wurde auf einem XCP-HL-v8.3-Host in [#311](https://github.com/Vagrantin/xcp-hl/issues/311#issuecomment-6439980771) beobachtet. Gehen Sie nicht vom selben Ergebnis bei älteren Images, Images von Vates oder Ronivay, eigenen Images oder fehlgeschlagenen bzw. abgebrochenen Bereitstellungen aus. Prüfen und entfernen Sie verbleibende Schlüssel auf dem Host wie oben, nachdem die Konten übernommen wurden. Die Bereinigungskorrektur von XO Lite in [#310](https://github.com/Vagrantin/xcp-hl/issues/310) deckt auch andere Image-Quellen ab. Ein reines RPM-Update der Anwendung ersetzt die Bereitstellungsskripte in einem älteren Image nicht.
+Lassen Sie den Bereitstellungs-Tab von XO Lite geöffnet, bis er fertig ist. Beim neu erstellten Image entfernte die Bereinigung im Gast nach dem ersten Start auch `vm-data/admin-account` und `vm-data/system-account-xoa-password` aus dem persistenten `xenstore-data` von XAPI. Das wurde auf einem XCP-hl-v8.3-Host in [#311](https://github.com/Vagrantin/xcp-hl/issues/311#issuecomment-6439980771) beobachtet. Gehen Sie nicht vom selben Ergebnis bei älteren Images, Images von Vates oder Ronivay, eigenen Images oder fehlgeschlagenen bzw. abgebrochenen Bereitstellungen aus. Prüfen und entfernen Sie verbleibende Schlüssel auf dem Host wie oben, nachdem die Konten übernommen wurden. Die Bereinigungskorrektur von XO Lite in [#310](https://github.com/Vagrantin/xcp-hl/issues/310) deckt auch andere Image-Quellen ab. Ein reines RPM-Update der Anwendung ersetzt die Bereitstellungsskripte in einem älteren Image nicht.
 
 Bei Images, die mit den Korrekturen aus #310/#311 neu erstellt wurden, verhindert eine fehlgeschlagene Erfassung beim ersten Start absichtlich die Netzwerkverbindung; XO Lite meldet dann möglicherweise "XOA not responding" ohne IP-Adresse. Prüfen Sie an der VM-Konsole `systemctl status xoa-first-boot.service` und `/var/log/xoa-first-boot.log`. Diese Images benötigen von XO Lite eine vollständige Administrator-E-Mail-Adresse und ein Passwort; ein Import der XVA ohne diese Daten wird nicht stillschweigend akzeptiert. Korrigieren Sie die Bereitstellungsdaten vor dem Neustart, und behalten Sie die Zugangsdatenschlüssel, bis die Erfassung erfolgreich ist. War die Erfassung erfolgreich, wurden die Zugangsdaten aber nicht angewendet, prüfen Sie `systemctl status xoa-credentials.service` und starten Sie diesen Dienst nach Behebung der Ursache erneut. Kopieren Sie die nur für root lesbare Datei `/etc/xoa-first-boot.env` nicht in Berichte.
-
-## 3. Oberflächensprache wählen {#3-choose-the-interface-language}
-
-1. Öffnen Sie **Benutzersymbol → User → Language**.
-2. Wählen Sie Ihre Sprache. Die Beschriftungen ändern sich sofort.
-
-Diese Einstellung ändert nur die XOA-HL-Oberfläche. Die Dokumentation hat oben auf dieser Seite eine eigene Sprachauswahl. Manche Appliance-Beschriftungen sind möglicherweise noch nicht übersetzt. Die Adresse `/#/user` öffnet diese Ansicht immer.
-
-## 4. Host verbinden {#4-connect-the-host}
-
-1. Öffnen Sie **Settings → Servers** (`/#/settings/servers`). Ist Ihr Host bereits aufgeführt und verbunden, prüfen Sie sein Inventar, statt ihn erneut hinzuzufügen.
-2. Geben Sie im Formular eine verständliche Bezeichnung, die **Verwaltungs-IP-Adresse oder den Hostnamen des Hosts**, Benutzer `root` und das bei der Installation gesetzte Host-Passwort ein. Geben Sie nicht die Appliance-Adresse ein.
-3. Wählen Sie **Connect**. Erscheint eine Warnung zum selbstsignierten Zertifikat, prüfen Sie zunächst, dass dies tatsächlich Ihr Host ist. Akzeptieren Sie anschließend das Zertifikat für diesen Server.
-4. Prüfen Sie die Serverzeile auf eine Fehleranzeige. Öffnen Sie danach das Inventar und prüfen Sie, dass Pool, Host und Storage Repositories (SRs) erscheinen. **Enabled** bedeutet nur, dass die Verbindung eingeschaltet ist. Es bedeutet nicht, dass sie funktioniert.
-
-**Prüfung:** Host und Speicher erscheinen ohne Verbindungsfehler. Jetzt können Sie [Ihre erste VM erstellen](/docs/guides/create-vm/).
-
-## 5. Installierte Versionen notieren {#5-note-the-installed-versions}
-
-Öffnen Sie als Administrator **About** (`/#/about`). Notieren Sie **XOA-HL version** und **XOA-HL VM version** zusammen mit dem ursprünglichen Dateinamen, der Prüfsumme und dem Image-Tag. Die beiden Dateien vom 27.10.2026 haben dieselben Versionsangaben unter About. Unterscheiden Sie ihre Redis-Standardeinstellungen mit der Image-Prüfung oben. Paketupdates können später die Anwendungsversion ändern.
-
-Die [Versionsmatrix](/docs/reference/release-matrix/) nennt den Lieferumfang jeder Veröffentlichung. Sie zeichnet keine Testergebnisse auf.
 
 ## Bei Problemen {#if-something-goes-wrong}
 

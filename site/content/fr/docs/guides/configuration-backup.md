@@ -6,7 +6,7 @@ weight: 81
 translationKey: xoa-manual-configuration-backup
 aliases: ["/fr/docs/xoa-hl/configuration-backup/"]
 translationStatus: reviewed
-sourceRevision: sha256:05633ef4f66758e8e6f2c91bc4724045aa4c54b899ca74810a99c0248758a312
+sourceRevision: sha256:7253bee39cdfbc3cae5005b54865004870c23646a89087e7f3f6ad399775ad9e
 glossaryTerms: ["appliance", "backup", "host", "vm"]
 ---
 
@@ -39,6 +39,8 @@ Un export terminé ne prouve pas que le fichier peut restaurer votre installatio
 5. Si le navigateur bloque la nouvelle fenêtre, autorisez le téléchargement. Vérifiez qu’un fichier non vide a été enregistré : `config.json.gz`, avec `.enc` en plus s’il est chiffré. Ne le renommez pas pour le faire passer pour une sauvegarde de VM.
 6. Déplacez le fichier vers un stockage protégé hors de l’appliance. Notez la date, la taille du fichier, les versions et s’il est chiffré.
 7. Gardez votre export précédent jusqu’à ce que le nouveau réussisse un test d’import sur une appliance isolée.
+
+{{< screenshot src="guides/settings-config.png" alt="Settings, XO config : Import et le bouton Download current config" >}}
 
 **Vérification :** vous pouvez accéder au fichier et à sa phrase secrète sans l’appliance d’origine. Ne joignez jamais le fichier à un ticket public et ne collez jamais son contenu déchiffré dans un rapport.
 
@@ -127,7 +129,7 @@ Un ancien paquet RPM n’est pas un retour arrière complet. Une rétrogradation
 {{< /details >}}
 ### Limite de récupération prise en charge (OP04/OP05) {#supported-recovery-boundary}
 
-S'applique à : Xen Orchestra 5.113.2 (`e281c536`) dans XOA-HL ce40 et ce47. **Ce manuel ne prend pas en charge de procédure complète de retour arrière/rétrogradation ou de reprise sur image neuve pour ces versions.** C'est une limite de prise en charge documentée, pas une impossibilité technique d'installer un ancien RPM ou d'importer les réglages.
+S'applique à : Xen Orchestra 5.113.2 (`e281c536`) dans XOA-HL ce40 et ce47. **Ces guides ne couvrent pas de procédure complète de retour arrière/rétrogradation ou de reprise sur image neuve pour ces versions.** C'est une limite de prise en charge documentée, pas une impossibilité technique d'installer un ancien RPM ou d'importer les réglages.
 
 L'export sérialise les réglages XO enregistrés, pas OS, transaction RPM, disques invités, clés TLS ou fichiers opérateur. L'outil XOA-HL exécute `dnf update` sans retour coordonné données/OS. L'import de réglages ce43/ce47 décrit plus haut ne valide pas la reprise complète.
 

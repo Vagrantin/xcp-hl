@@ -16,9 +16,9 @@ Projektweite Änderungen über alle XCP-hl-Repositorys hinweg, mit den dadurch g
 
 ## September 2026 {#september-2026}
 
-### Die bereitgestellte XOA-VM heißt XOA-hl, behebt [#97](https://github.com/Vagrantin/xcp-hl/issues/97) {#the-deployed-xoa-vm-is-named-xoa-hl-fixes-97}
+### Die bereitgestellte XOA-VM heißt XOA-HL, behebt [#97](https://github.com/Vagrantin/xcp-hl/issues/97) {#the-deployed-xoa-vm-is-named-xoa-hl-fixes-97}
 
-Die Bereitstellung der XOA-hl-Appliance aus XO Lite erzeugte eine VM namens `xoa-almalinux`, dem internen Packer-Buildnamen statt eines Produktnamens. XO Lite benennt importierte VMs nicht um: `VM.import` behält das im XVA enthaltene name-label bei, das genau dem `vm_name` des Builders entspricht. Der Build setzt `vm_name` jetzt auf **`XOA-hl`**, sowohl in `setup-xoa-builder.sh` von [`build-xoa-hl`](https://github.com/Vagrantin/build-xoa-hl) (manuelle Builds) als auch im `xoa-vm-agent` des Orchestrators (die tägliche Pipeline, die Images veröffentlicht).
+Die Bereitstellung der XOA-HL-Appliance aus XO Lite erzeugte eine VM namens `xoa-almalinux`, dem internen Packer-Buildnamen statt eines Produktnamens. XO Lite benennt importierte VMs nicht um: `VM.import` behält das im XVA enthaltene name-label bei, das genau dem `vm_name` des Builders entspricht. Der Build setzt `vm_name` jetzt auf **`XOA-hl`**, sowohl in `setup-xoa-builder.sh` von [`build-xoa-hl`](https://github.com/Vagrantin/build-xoa-hl) (manuelle Builds) als auch im `xoa-vm-agent` des Orchestrators (die tägliche Pipeline, die Images veröffentlicht).
 
 Da Packer den XVA-Dateinamen aus `vm_name` ableitet, ändert sich auch der Name des Release-Artefakts: Aus `xoa-almalinux.xva` wird `XOA-hl.xva`. Kein Verbraucher sucht das Artefakt anhand seines Namens: Die Bereitstellungsschaltfläche von XO Lite und die Releaseprüfung des Agenten wählen beide das erste `.xva`- / `.xva.gz`-Artefakt der neuesten `xoa-image-*`-Veröffentlichung. Bereits veröffentlichte Images funktionieren daher weiter; kein ISO muss neu herausgegeben werden.
 
@@ -26,7 +26,7 @@ Der Name gilt für Images, die nach dieser Änderung gebaut werden. Bereits bere
 
 ### Standard-ISO-Speicher, schließt [#2](https://github.com/Vagrantin/xcp-hl/issues/2) und [#46](https://github.com/Vagrantin/xcp-hl/issues/46) {#default-iso-storage-closing-2-and-46}
 
-Ein frisch installierter XCP-ng-Host hat keinen Ablageort für Installations-ISOs: Es gibt kein ISO-SR, und seine Erstellung erfordert manuell `xe sr-create` für ein zuvor selbst angelegtes Verzeichnis. XCP-hl reserviert jetzt bei der Installation eine Partition mit 20 GB, formatiert sie als ext4 mit Label `xcphl-iso`, hängt sie unter `/var/opt/xen/xcp-hl-iso` ein und registriert sie beim ersten Start als ISO-SR namens **XCP-HL ISO library**. Es kann sofort aus Xen Orchestra mit Dateien befüllt werden.
+Ein frisch installierter XCP-ng-Host hat keinen Ablageort für Installations-ISOs: Es gibt kein ISO-SR, und seine Erstellung erfordert manuell `xe sr-create` für ein zuvor selbst angelegtes Verzeichnis. XCP-hl reserviert jetzt bei der Installation eine Partition mit 20 GB, formatiert sie als ext4 mit Label `xcphl-iso`, hängt sie unter `/var/opt/xen/xcp-hl-iso` ein und registriert sie beim ersten Start als ISO-SR namens **XCP-hl ISO library**. Es kann sofort aus Xen Orchestra mit Dateien befüllt werden.
 
 Damit liegt die Mindestgröße des Datenträgers für XCP-hl bei **100 GB**: etwa 41,5 GB Systempartitionen, 20 GB ISO-Bibliothek und etwa 38,5 GB VM-Speicher. Unterhalb dieser Grenze entfällt die Reservierung, statt den VM-Speicher auf wenige GB zu verkleinern. Die Datenträgeraufteilung entspricht dann genau dem ursprünglichen XCP-ng.
 
@@ -50,7 +50,7 @@ Jede ISO-Zeile zeigt jetzt unter einer mit der Release-Seite verlinkten Version 
 
 ### XOA-VM-Image-Veröffentlichungen nach build-xoa-hl verschoben, behebt [#22](https://github.com/Vagrantin/xcp-hl/issues/22) {#xoa-vm-image-releases-moved-to-build-xoa-hl-fixes-22}
 
-Die XOA-hl-VM (`xoa-image-<date>-<sha7>`, Artefakt `xoa-almalinux.xva`) wurde zuvor in [`xoa-hl`](https://github.com/Vagrantin/xoa-hl), dem Repository der *Software*, zwischen dessen RPM-Veröffentlichungen publiziert. Sie erscheint jetzt in [`build-xoa-hl`](https://github.com/Vagrantin/build-xoa-hl), das tatsächlich das Image erstellt. Der `xoa-vm-agent` des Orchestrators legt dort die Veröffentlichung an, und die Bereitstellungsschaltfläche von XO Lite ermittelt das neueste Image aus diesem Repository.
+Die XOA-HL-VM (`xoa-image-<date>-<sha7>`, Artefakt `xoa-almalinux.xva`) wurde zuvor in [`xoa-hl`](https://github.com/Vagrantin/xoa-hl), dem Repository der *Software*, zwischen dessen RPM-Veröffentlichungen publiziert. Sie erscheint jetzt in [`build-xoa-hl`](https://github.com/Vagrantin/build-xoa-hl), das tatsächlich das Image erstellt. Der `xoa-vm-agent` des Orchestrators legt dort die Veröffentlichung an, und die Bereitstellungsschaltfläche von XO Lite ermittelt das neueste Image aus diesem Repository.
 
 Die Vermischung hatte eine konkrete Auswirkung: `releases/latest` auf `xoa-hl` verwies auf eine Image-Veröffentlichung ohne RPM-Artefakt. Das unterbrach die RPM-Suche in `build-xoa-hl/scripts/setup-xoa-builder.sh`; diese durchsucht jetzt die Veröffentlichungen nach der neuesten mit tatsächlichem RPM.
 
@@ -60,7 +60,7 @@ Image-Veröffentlichungen von vor dem Umzug bleiben auf `xoa-hl`, damit bereits 
 
 Die [Versionsmatrix](/docs/reference/release-matrix) hat jetzt eine eigene Tabelle **XOA-Appliance-Veröffentlichungen**. Sie erfasst jedes veröffentlichte VM-Image (`xoa-image-*`-Veröffentlichung auf `Vagrantin/xoa-hl`), dessen `xoa-hl`-Softwareversion und die Upstream-Version von Xen Orchestra, von der es abgeleitet wurde. Aus der ISO-Tabelle wurde außerdem die nie befüllte Spalte `xoa-hl` entfernt: Die Appliance wird zum Bereitstellungszeitpunkt ermittelt und unabhängig vom ISO versioniert.
 
-### XOA-hl-Edition fertiggestellt, behebt [#1](https://github.com/Vagrantin/xcp-hl/issues/1), [#6](https://github.com/Vagrantin/xcp-hl/issues/6) {#xoa-hl-edition-complete-fixes-1-6}
+### XOA-HL-Edition fertiggestellt, behebt [#1](https://github.com/Vagrantin/xcp-hl/issues/1), [#6](https://github.com/Vagrantin/xcp-hl/issues/6) {#xoa-hl-edition-complete-fixes-1-6}
 
 Xen Orchestra HomeLab Edition wird jetzt aus dem Quellcode erstellt, verpackt und kann durchgängig bereitgestellt werden:
 

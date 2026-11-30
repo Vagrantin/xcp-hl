@@ -6,7 +6,7 @@ weight: 82
 translationKey: xoa-manual-troubleshooting
 aliases: ["/ja/docs/xoa-hl/troubleshooting/"]
 translationStatus: reviewed
-sourceRevision: sha256:405040047beeed6d8744dfd1777a03cc8297a35882523191c843fc74ef00cd80
+sourceRevision: sha256:5211f66269aa6acf5e3bc92579beed2c5ca2074618b0522ee503a96db798a9a8
 glossaryTerms: ["appliance", "backup", "host", "vm"]
 ---
 
@@ -16,7 +16,7 @@ glossaryTerms: ["appliance", "backup", "host", "vm"]
 **対象:** イメージ `xoa-image-20261022-a280852`、パッケージ `v5.113.2_e281c536-ce40`（Xen Orchestra 5.113.2）。公開済みのコードに基づく手順で、検証環境でのテストはまだです。 初期設定の修正（`build-xoa-hl@fa0c987`）を含めて 2026-10-27 に再ビルドしたイメージについては、[初回ログイン](/docs/guides/first-login/#identify-the-rebuilt-image)を参照してください。上記のテスト範囲は変わりません。
 {{< /callout >}}
 
-以下の VM の電源とリソース変更の 2 行は、2026-10-28 に XOA-HL `v5.113.2_e281c536-ce47` とネストした XCP-HL v8.3-ce44 ホスト 1 台上のゲスト 1 台で得た [ラボテストの結果](https://github.com/Vagrantin/xcp-hl/issues/198#issuecomment-6459388202)に基づきます。このページのほかの手順は、このラボではテストしていません。
+以下の VM の電源とリソース変更の 2 行は、2026-10-28 に XOA-HL `v5.113.2_e281c536-ce47` とネストした XCP-hl v8.3-ce44 ホスト 1 台上のゲスト 1 台で得た [ラボテストの結果](https://github.com/Vagrantin/xcp-hl/issues/198#issuecomment-6459388202)に基づきます。このページのほかの手順は、このラボではテストしていません。
 
 ## 症状から調べる {#symptoms}
 
@@ -268,7 +268,7 @@ cat /var/lib/xoa-hl/auto-update.status
 
 ## 問題を報告する {#report-a-problem}
 
-[XCP-HL の Issue を作成](https://github.com/Vagrantin/xcp-hl/issues/new)し、次の情報をテキストで記載します。
+[XCP-hl の Issue を作成](https://github.com/Vagrantin/xcp-hl/issues/new)し、次の情報をテキストで記載します。
 
 - ページの URL と表示言語、または問題が起きたアプライアンス画面のパス。
 - イメージのタグ、**XOについて** に表示されるバージョン、インストール済みの RPM と Node のバージョン、stable または testing のチャネル。

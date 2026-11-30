@@ -6,7 +6,7 @@ weight: 70
 translationKey: xoa-manual-permissions
 aliases: ["/es/docs/xoa-hl/permissions/"]
 translationStatus: reviewed
-sourceRevision: sha256:9467c21156c251b0b8a86c2027824bd1e42d34a0c362cca2775f2feb997a8dea
+sourceRevision: sha256:36a1fd474e0908017ea2cac0bbb6a2753ef1e9932baf1c2e9e5916dae165df51
 glossaryTerms: ["appliance", "vm", "host", "pool"]
 ---
 
@@ -16,7 +16,7 @@ Cree un usuario de prueba, dele acceso a una VM y pruebe después un grupo, un c
 **Se aplica a** la imagen `xoa-image-20261022-a280852`, paquete `v5.113.2_e281c536-ce40` (Xen Orchestra 5.113.2). Basado en el código publicado; aún no probado en un laboratorio. Los permisos controlan lo que un usuario puede hacer, no lo que puede leer: en esta versión, cualquier cuenta con sesión iniciada puede leer todo el inventario a través de la API. En el plan de código abierto predeterminado de esta compilación, el código habilita las pantallas ACL y Self service: no hace falta una suscripción Vates.
 {{< /callout >}}
 
-**Prueba de laboratorio, 28 de octubre de 2026:** una cuenta de prueba normal y un invitado desechable en XOA-HL `v5.113.2_e281c536-ce47` (`ca44911`), sobre un host anidado XCP-HL v8.3-ce44. En la interfaz web, la cuenta sin permisos vio "There are no VMs!". Las páginas de usuarios y ACL de Settings devolvieron "Page not found". Las solicitudes de inicio y edición con Viewer se rechazaron con "not enough permissions" y dejaron la VM sin cambios. Con Operator, el inicio funcionó, pero se rechazaron el cambio de nombre y la eliminación. Tras revocar el permiso Viewer, el inicio siguió rechazándose. Estas son las restricciones de acceso que aplican la interfaz web y sus solicitudes de acción según el [registro de la prueba](https://github.com/Vagrantin/xcp-hl/issues/198#issuecomment-6459388202). Los resultados posteriores sobre el acceso por grupos se enlazan en la sección de grupos más abajo; los procedimientos detallados en el navegador se basan solo en el código publicado.
+**Prueba de laboratorio, 28 de octubre de 2026:** una cuenta de prueba normal y un invitado desechable en XOA-HL `v5.113.2_e281c536-ce47` (`ca44911`), sobre un host anidado XCP-hl v8.3-ce44. En la interfaz web, la cuenta sin permisos vio "There are no VMs!". Las páginas de usuarios y ACL de Settings devolvieron "Page not found". Las solicitudes de inicio y edición con Viewer se rechazaron con "not enough permissions" y dejaron la VM sin cambios. Con Operator, el inicio funcionó, pero se rechazaron el cambio de nombre y la eliminación. Tras revocar el permiso Viewer, el inicio siguió rechazándose. Estas son las restricciones de acceso que aplican la interfaz web y sus solicitudes de acción según el [registro de la prueba](https://github.com/Vagrantin/xcp-hl/issues/198#issuecomment-6459388202). Los resultados posteriores sobre el acceso por grupos se enlazan en la sección de grupos más abajo; los procedimientos detallados en el navegador se basan solo en el código publicado.
 
 La lista de objetos de la API no se limita a los objetos autorizados ([#309](https://github.com/Vagrantin/xcp-hl/issues/309)), así que no conceda acceso a la API a una cuenta que no deba ver el inventario.
 
@@ -54,6 +54,8 @@ Compruebe que esta sesión es realmente la del usuario de prueba, no un acceso d
 1. Como administrador, abra **Settings → ACLs** (`/#/settings/acls`).
 2. Seleccione solo al usuario de prueba como sujeto, solo la VM desechable como objeto y **Viewer** como rol. Seleccione **Create**.
 3. Compruebe sujeto, objeto y rol en la fila nueva.
+
+{{< screenshot src="guides/settings-acls.png" alt="Settings, ACLs: elija un usuario o grupo, un objeto y un rol, y luego Create" >}}
 
 No seleccione todos los objetos ni todo el pool. El formulario acepta varios sujetos y objetos y crea una regla por cada pareja. Compruebe las identidades, no nombres similares. Los filtros de objetos y etiquetas seleccionan objetos existentes ahora; no establecen reglas para objetos futuros.
 

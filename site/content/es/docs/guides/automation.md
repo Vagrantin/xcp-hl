@@ -6,26 +6,26 @@ weight: 92
 translationKey: xoa-manual-automation
 aliases: ["/es/docs/xoa-hl/automation/"]
 translationStatus: reviewed
-sourceRevision: sha256:a0936d2e24e06e29a005a24820f0ecf3c24510e6d0f4084ee5afdff49b8ab0c4
+sourceRevision: sha256:6829a058f8e1e02929babca65a7807fc751539799a159aad05d76ed748fb0833
 glossaryTerms: ["appliance", "host", "vm"]
 ---
 
-Utilice el cliente de línea de comandos xo-cli incluido en el dispositivo virtual para consultar un pequeño inventario con un token de corta duración y revocarlo después. Realice esta prueba antes de escribir automatizaciones que modifiquen una VM. Ejecute los comandos en una consola dentro del **dispositivo virtual XOA-HL** y revoque el token desde un navegador con la sesión del mismo usuario de prueba.
+Utilice el cliente de línea de comandos xo-cli incluido en el appliance para consultar un pequeño inventario con un token de corta duración y revocarlo después. Realice esta prueba antes de escribir automatizaciones que modifiquen una VM. Ejecute los comandos en una consola dentro del **appliance XOA-HL** y revoque el token desde un navegador con la sesión del mismo usuario de prueba.
 
 {{< callout type="info" >}}
-**Aplicable a** la imagen `xoa-image-20261022-a280852`, el paquete `v5.113.2_e281c536-ce47` (Xen Orchestra 5.113.2), con `xo-cli` **0.32.2** y `xo-lib` **0.11.1**. Probado en un dispositivo virtual de laboratorio el 27 de octubre de 2026.
+**Aplicable a** la imagen `xoa-image-20261022-a280852`, el paquete `v5.113.2_e281c536-ce47` (Xen Orchestra 5.113.2), con `xo-cli` **0.32.2** y `xo-lib` **0.11.1**. Probado en un appliance de laboratorio el 27 de octubre de 2026.
 {{< /callout >}}
 
 ## 1. Preparar la consola y la confianza TLS {#prepare}
 
 **Antes de empezar**
 
-- Compruebe la versión instalada como se explica en [mantenimiento del dispositivo virtual](/docs/guides/maintenance/).
+- Compruebe la versión instalada como se explica en [mantenimiento del appliance](/docs/guides/maintenance/).
 - Prepare una cuenta de usuario normal para pruebas y una VM de prueba que pueda perder. Compruebe por separado lo que este usuario puede hacer con [Usuarios y permisos](/docs/guides/permissions/).
-- Utilice un nombre DNS del dispositivo virtual que coincida con su certificado. El certificado autofirmado `xoa.local` creado durante la instalación puede requerir primero ajustes del DNS del laboratorio o del certificado.
-- Obtenga la CA pública o el certificado del dispositivo virtual como archivo PEM por un canal de confianza. Compruebe su huella digital por otra vía.
+- Utilice un nombre DNS del appliance que coincida con su certificado. El certificado autofirmado `xoa.local` creado durante la instalación puede requerir primero ajustes del DNS del laboratorio o del certificado.
+- Obtenga la CA pública o el certificado del appliance como archivo PEM por un canal de confianza. Compruebe su huella digital por otra vía.
 
-1. Abra una nueva sesión Bash dedicada **dentro del dispositivo virtual**. Allí utilizará el `/usr/local/bin/xo-cli` incluido.
+1. Abra una nueva sesión Bash dedicada **dentro del appliance**. Allí utilizará el `/usr/local/bin/xo-cli` incluido.
 2. En el ejemplo de la siguiente sección, sustituya la ruta del archivo PEM, la URL y la dirección de correo electrónico por las suyas.
 
 `NODE_EXTRA_CA_CERTS` añade su certificado a la lista de confianza; el nombre del servidor se sigue comprobando. Si falla la comprobación TLS, corrija el nombre o el certificado. Nunca la omita con `--allowUnauthorized` ni `NODE_TLS_REJECT_UNAUTHORIZED=0`.
@@ -134,4 +134,4 @@ La modificación corresponde a este mensaje JSON-RPC en el WebSocket autenticado
 
 Implementación fijada: [packages/xo-server/src/api/vm.mjs](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/api/vm.mjs), [packages/xo-cli/index.mjs](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-cli/index.mjs), [packages/xo-server/src/xo-mixins/acls.mjs](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/xo-mixins/acls.mjs).
 
-**Resultado de laboratorio, 3 de noviembre de 2026 (CLI superada, revocación no probada):** En el dispositivo virtual de laboratorio, xo-cli 0.32.2 cambió la descripción de una VM detenida desechable, la relectura coincidió y se restauró el texto original. Tras retirar el permiso Admin del usuario, la misma solicitud falló (`not enough permissions`, código de salida 1) y una relectura independiente en el host no mostró cambios. Requisitos observados: el certificado del laboratorio (`CN=xoa.local`, sin SAN) necesitó una asignación de nombre para `xoa.local` más la CA fijada, sin omitir TLS. `register` pide la contraseña en un terminal y falla sin él (`tty.setRawMode is not a function`), por lo que la prueba usó `--token`. `token.delete` llamado por una cuenta sin permiso fue rechazado, así que la revocación en el navegador aún no está probada.
+**Resultado de laboratorio, 3 de noviembre de 2026 (CLI superada, revocación no probada):** En el appliance de laboratorio, xo-cli 0.32.2 cambió la descripción de una VM detenida desechable, la relectura coincidió y se restauró el texto original. Tras retirar el permiso Admin del usuario, la misma solicitud falló (`not enough permissions`, código de salida 1) y una relectura independiente en el host no mostró cambios. Requisitos observados: el certificado del laboratorio (`CN=xoa.local`, sin SAN) necesitó una asignación de nombre para `xoa.local` más la CA fijada, sin omitir TLS. `register` pide la contraseña en un terminal y falla sin él (`tty.setRawMode is not a function`), por lo que la prueba usó `--token`. `token.delete` llamado por una cuenta sin permiso fue rechazado, así que la revocación en el navegador aún no está probada.

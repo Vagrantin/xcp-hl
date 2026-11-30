@@ -6,7 +6,7 @@ weight: 70
 translationKey: xoa-manual-permissions
 aliases: ["/de/docs/xoa-hl/permissions/"]
 translationStatus: reviewed
-sourceRevision: sha256:9467c21156c251b0b8a86c2027824bd1e42d34a0c362cca2775f2feb997a8dea
+sourceRevision: sha256:36a1fd474e0908017ea2cac0bbb6a2753ef1e9932baf1c2e9e5916dae165df51
 glossaryTerms: ["appliance", "vm", "host", "pool"]
 ---
 
@@ -16,7 +16,7 @@ Erstellen Sie einen Testbenutzer, geben Sie ihm Zugriff auf eine VM und testen S
 **Gilt für** Image `xoa-image-20261022-a280852`, Paket `v5.113.2_e281c536-ce40` (Xen Orchestra 5.113.2). Grundlage ist der veröffentlichte Code; noch nicht auf einem Laborsystem getestet. Berechtigungen steuern, was ein Benutzer tun kann, nicht, was er lesen kann: In dieser Version kann jedes angemeldete Konto über die API das gesamte Inventar lesen. Im standardmäßigen Open-Source-Plan dieses Builds aktiviert der Code die Seiten ACL und Self service: Ein Vates-Abonnement ist nicht erforderlich.
 {{< /callout >}}
 
-**Labortest, 28.10.2026:** ein normales Testkonto und ein entbehrlicher Gast auf XOA-HL `v5.113.2_e281c536-ce47` (`ca44911`), auf einem verschachtelten XCP-HL-v8.3-ce44-Host. In der Weboberfläche sah das Konto ohne Berechtigungen "There are no VMs!". Die Seiten für Benutzer und ACL unter Settings meldeten "Page not found". Start- und Bearbeitungsanfragen mit Viewer wurden mit "not enough permissions" abgelehnt und ließen die VM unverändert. Mit Operator funktionierte der Start, Umbenennen und Löschen wurden jedoch abgelehnt. Nach dem Entzug der Viewer-Berechtigung wurde der Start weiterhin abgelehnt. Das sind die Zugriffsbeschränkungen, die die Weboberfläche und ihre Aktionsanfragen laut [Protokoll des Labortests](https://github.com/Vagrantin/xcp-hl/issues/198#issuecomment-6459388202) durchsetzen. Die späteren Ergebnisse zum Gruppenzugriff sind unten im Gruppenabschnitt verlinkt; die ausführlichen Browserabläufe beruhen nur auf dem veröffentlichten Code.
+**Labortest, 28.10.2026:** ein normales Testkonto und ein entbehrlicher Gast auf XOA-HL `v5.113.2_e281c536-ce47` (`ca44911`), auf einem verschachtelten XCP-hl-v8.3-ce44-Host. In der Weboberfläche sah das Konto ohne Berechtigungen "There are no VMs!". Die Seiten für Benutzer und ACL unter Settings meldeten "Page not found". Start- und Bearbeitungsanfragen mit Viewer wurden mit "not enough permissions" abgelehnt und ließen die VM unverändert. Mit Operator funktionierte der Start, Umbenennen und Löschen wurden jedoch abgelehnt. Nach dem Entzug der Viewer-Berechtigung wurde der Start weiterhin abgelehnt. Das sind die Zugriffsbeschränkungen, die die Weboberfläche und ihre Aktionsanfragen laut [Protokoll des Labortests](https://github.com/Vagrantin/xcp-hl/issues/198#issuecomment-6459388202) durchsetzen. Die späteren Ergebnisse zum Gruppenzugriff sind unten im Gruppenabschnitt verlinkt; die ausführlichen Browserabläufe beruhen nur auf dem veröffentlichten Code.
 
 Die Objektliste der API ist nicht auf berechtigte Objekte beschränkt ([#309](https://github.com/Vagrantin/xcp-hl/issues/309)). Geben Sie einem Konto, das das Inventar nicht sehen darf, daher keinen API-Zugriff.
 
@@ -54,6 +54,8 @@ Prüfen Sie, dass dies wirklich der Testbenutzer und keine wiederverwendete Admi
 1. Öffnen Sie als Administrator **Settings → ACLs** (`/#/settings/acls`).
 2. Wählen Sie ausschließlich den Testbenutzer als Subjekt, ausschließlich die entbehrliche VM als Objekt und **Viewer** als Rolle. Wählen Sie **Create**.
 3. Prüfen Sie Subjekt, Objekt und Rolle der neuen Zeile.
+
+{{< screenshot src="guides/settings-acls.png" alt="Settings, ACLs: Benutzer oder Gruppe, Objekt und Rolle wählen, dann Create" >}}
 
 Wählen Sie weder alle Objekte noch den gesamten Pool. Das Formular akzeptiert mehrere Subjekte und Objekte und erstellt für jedes Paar eine Regel. Prüfen Sie Identitäten statt ähnlicher Anzeigenamen. Objekt- und Tagfilter wählen jetzt vorhandene Objekte aus; sie erstellen keine Regel für zukünftige Objekte.
 
@@ -297,7 +299,7 @@ Notieren Sie bei Fehlern vor einem erneuten Versuch bereinigten Callback und Feh
 {{< /details >}}
 ## Gruppen umbenennen und die Verschachtelungsgrenze {#group-modes}
 
-Gilt fÃ¼r: Xen Orchestra 5.113.2 (`e281c536`) in XOA-HL ce40 und ce47. Lokale Gruppen enthalten Benutzer, keine untergeordneten Gruppen. Verschachtelte lokale Gruppen werden **in dieser Version nicht unterstützt**; tragen Sie keine Gruppen-ID in ein Benutzerfeld ein. Gruppenhierarchien eines externen Anbieters müssen mit diesem Anbieter getestet werden.
+Gilt für: Xen Orchestra 5.113.2 (`e281c536`) in XOA-HL ce40 und ce47. Lokale Gruppen enthalten Benutzer, keine untergeordneten Gruppen. Verschachtelte lokale Gruppen werden **in dieser Version nicht unterstützt**; tragen Sie keine Gruppen-ID in ein Benutzerfeld ein. Gruppenhierarchien eines externen Anbieters müssen mit diesem Anbieter getestet werden.
 
 1. Halten Sie einen unabhängigen Administrator sowie ein normales Testpaar aus Mitglied und Nichtmitglied bereit. Erstellen Sie wie oben eine lokale Gruppe und eine Viewer-Regel auf einer entbehrlichen VM. Notieren Sie Gruppen-ID, Mitglieder und die Subjekt-ID der ACL.
 2. Ändern Sie unter **Settings → Groups** den Namen der lokalen Gruppe in einen eindeutigen Testnamen. Laden Sie Groups, Users und ACLs neu. Prüfen Sie, dass Gruppen-ID und Mitgliedschaften gleich bleiben, der neue Anzeigename erscheint und Subjekt, Rolle und Objekt der ACL unverändert sind.

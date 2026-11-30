@@ -6,7 +6,7 @@ weight: 60
 translationKey: xoa-manual-hosts-pools
 aliases: ["/ja/docs/xoa-hl/hosts-pools/"]
 translationStatus: reviewed
-sourceRevision: sha256:6ade76bbc4328f8c9c50e11f0871e5809dda89e8f6f6c2d1fda8e5c6c988f73e
+sourceRevision: sha256:b336998da73830fca5ffa3eb13397102230c28d3bec10fc451949955bf4d11d8
 glossaryTerms: ["appliance", "host", "pool", "xo-lite", "backup"]
 ---
 
@@ -21,6 +21,8 @@ glossaryTerms: ["appliance", "host", "pool", "xo-lite", "backup"]
 1. **設定 → サーバ一覧**（`/#/settings/servers`）を開きます。
 2. 対象の接続が有効で、接続済みであることを確認します。
 3. 一覧に、予定したホスト、プール、VM、ストレージが表示されることを確認します。
+
+{{< screenshot src="guides/pool-general.png" alt="プールの General タブ。ホスト、ストレージ、VM、メモリ使用量" >}}
 
 保存されたサーバーの項目があっても、接続が動作しているとは限りません。接続に失敗した場合は、エラーを読み、[接続ガイド](/docs/guides/first-login/)でアドレス、資格情報、証明書の扱いを確認します。
 
@@ -190,7 +192,7 @@ glossaryTerms: ["appliance", "host", "pool", "xo-lite", "backup"]
 - リリースが分かっていて、再構築でき、別途確認済みの**検証用の 3 ホストプール**を使います。通常のワークロードは置かないでください。
 - プールは、プールの**外**で動く XOA-HL 1 台から管理します。アプライアンスとそのアクセス経路は、障害の影響範囲の外に置きます。
 - 各ホストへの独立したコンソールアクセスと電源へのアクセス、承認された復旧計画を用意します。
-- [XCP-ng の HA 計画ガイド](https://docs.xcp-ng.org/management/ha/)を読みます。このガイドは 3 ホストを推奨し、ネットワークとストレージのハートビート、容量、フェンシングの前提条件を説明しています。実際の XCP-HL ホストのリリースで、これらを確認します。
+- [XCP-ng の HA 計画ガイド](https://docs.xcp-ng.org/management/ha/)を読みます。このガイドは 3 ホストを推奨し、ネットワークとストレージのハートビート、容量、フェンシングの前提条件を説明しています。実際の XCP-hl ホストのリリースで、これらを確認します。
 - 2 ホストの参加、移行の成功、同じ名前の SR だけでは、プールが HA に対応できるとは限りません。
 
 1. **XOA-HL** で、プール、マスター、3 台のホストの正確な ID、ホストのリリース、管理アドレスと固定の管理 IP、現在の HA の状態、VM、実行中のタスク、プールを管理する唯一の XOA-HL を控えます。

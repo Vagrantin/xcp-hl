@@ -6,7 +6,7 @@ weight: 40
 translationKey: xoa-manual-vm-operations
 aliases: ["/docs/xoa-hl/vm-operations/"]
 translationStatus: source
-sourceRevision: sha256:adb773febb4999ba94956e1fbeeda805e4fd3f747d70f301a63ae32f349b158f
+sourceRevision: sha256:68a7283fd93120dead4d1035cf1ab1b0dd353383109afd00f5711d5d938aa21f
 glossaryTerms: ["vm", "snapshot", "backup", "sr"]
 ---
 
@@ -16,7 +16,7 @@ Everyday VM tasks: use the console, start and stop a VM, take and revert snapsho
 **Applies to** image `xoa-image-20261022-a280852`, package `v5.113.2_e281c536-ce40` (Xen Orchestra 5.113.2). Based on the released code; not yet tested on a lab system. Later versions can differ.
 {{< /callout >}}
 
-**Lab test, 2026-10-28:** XOA-HL `v5.113.2_e281c536-ce47` (`ca44911`) on one nested XCP-HL v8.3-ce44 host. Tests used disposable clones of one guest with PV drivers but no management agent. The [lab record](https://github.com/Vagrantin/xcp-hl/issues/198#issuecomment-6459388202) covers the power, stopped snapshot/revert, fast clone, disk, resize and deletion observations below. Other procedures are based on the released code only. Later lab results on snapshots and protection are linked below. Memory snapshots, shared disks and cleanup failures were not tested.
+**Lab test, 2026-10-28:** XOA-HL `v5.113.2_e281c536-ce47` (`ca44911`) on one nested XCP-hl v8.3-ce44 host. Tests used disposable clones of one guest with PV drivers but no management agent. The [lab record](https://github.com/Vagrantin/xcp-hl/issues/198#issuecomment-6459388202) covers the power, stopped snapshot/revert, fast clone, disk, resize and deletion observations below. Other procedures are based on the released code only. Later lab results on snapshots and protection are linked below. Memory snapshots, shared disks and cleanup failures were not tested.
 
 ## Use the VM console {#vm-console}
 
@@ -46,6 +46,8 @@ The console shows the VM's screen in your browser. You need permission to **oper
 ## Start, stop and restart a VM {#vm-power}
 
 First open the VM's **General** tab (`/#/vms/<id>/general`) and check whether a management agent is detected. Without it, XO cannot shut the guest down cleanly or restart it. See [the guest tools status and installation guide](/docs/guides/guest-tools/#guest-tools-status).
+
+{{< screenshot src="guides/vm-general.png" alt="The General tab of a VM, with the start, stop, restart and snapshot buttons at the top" >}}
 
 On the one guest without a management agent in this lab test, a clean stop waited 1200 seconds, then failed with `VM_SHUTDOWN_TIMEOUT`. The VM stayed **Running**. Restart was refused immediately with "VM lacks feature". A forced stop changed the VM to **Halted** within seconds.
 

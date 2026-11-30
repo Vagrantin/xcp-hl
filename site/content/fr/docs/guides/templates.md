@@ -6,7 +6,7 @@ weight: 42
 translationKey: xoa-manual-templates
 aliases: ["/fr/docs/xoa-hl/templates/"]
 translationStatus: reviewed
-sourceRevision: sha256:43a862e156a38d77b9a57e94a4e043b4d55b6c9ee7eaf7f4c1154ebded504774
+sourceRevision: sha256:5ab365626ba6fdcf5c59074690eb9f4161198fcfe695b4cbbb23426e74853d47
 glossaryTerms: ["backup", "pool", "sr", "vm"]
 ---
 

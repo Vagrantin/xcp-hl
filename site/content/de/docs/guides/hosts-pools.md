@@ -6,7 +6,7 @@ weight: 60
 translationKey: xoa-manual-hosts-pools
 aliases: ["/de/docs/xoa-hl/hosts-pools/"]
 translationStatus: reviewed
-sourceRevision: sha256:6ade76bbc4328f8c9c50e11f0871e5809dda89e8f6f6c2d1fda8e5c6c988f73e
+sourceRevision: sha256:b336998da73830fca5ffa3eb13397102230c28d3bec10fc451949955bf4d11d8
 glossaryTerms: ["appliance", "host", "pool", "xo-lite", "backup"]
 ---
 
@@ -21,6 +21,8 @@ Prüfen Sie die verwaltende Appliance jedes Pools, übertragen Sie die Verwaltun
 1. Öffnen Sie **Settings → Servers** (`/#/settings/servers`).
 2. Prüfen Sie, dass die erwartete Verbindung aktiviert und verbunden ist.
 3. Prüfen Sie, dass das Inventar den vorgesehenen Host, Pool, die VMs und den Speicher zeigt.
+
+{{< screenshot src="guides/pool-general.png" alt="Der Reiter General eines Pools mit Hosts, Speicher, VMs und Speicherauslastung" >}}
 
 Ein gespeicherter Servereintrag belegt keine funktionierende Verbindung. Lesen Sie bei Verbindungsfehlern die Meldung und prüfen Sie Adresse, Zugangsdaten und Zertifikatsbehandlung mit der [Verbindungsanleitung](/docs/guides/first-login/).
 
@@ -190,7 +192,7 @@ Bei aktivierter Hochverfügbarkeit (HA) kann ein Host bei fehlender Heartbeat-Ko
 - Verwenden Sie einen **Laborpool mit drei Hosts**, bekannter Version, Wiederaufbaumöglichkeit und bestandenen eigenen Prüfungen. Halten Sie gewöhnliche Arbeitslasten fern.
 - Verwalten Sie ihn mit einer einzigen XOA-HL-Appliance **außerhalb** des Pools. Appliance und Zugriffsweg müssen außerhalb der Ausfalldomäne bleiben.
 - Halten Sie getrennten Konsolen- und Stromzugriff für jeden Host und einen genehmigten Wiederherstellungsplan bereit.
-- Lesen Sie die [XCP-ng-HA-Planungsanleitung](https://docs.xcp-ng.org/management/ha/). Sie empfiehlt drei Hosts und beschreibt Netzwerk- und Speicher-Heartbeat, Kapazitäts- und Fencing-Anforderungen. Gleichen Sie diese mit der tatsächlichen XCP-HL-Hostversion ab.
+- Lesen Sie die [XCP-ng-HA-Planungsanleitung](https://docs.xcp-ng.org/management/ha/). Sie empfiehlt drei Hosts und beschreibt Netzwerk- und Speicher-Heartbeat, Kapazitäts- und Fencing-Anforderungen. Gleichen Sie diese mit der tatsächlichen XCP-hl-Hostversion ab.
 - Ein Beitritt zweier Hosts, eine erfolgreiche Migration oder ein gleichnamiges SR belegt keine HA-Bereitschaft des Pools.
 
 1. Notieren Sie in **XOA-HL** genauen Pool, Master und drei Host-IDs, Hostversionen, Verwaltungsadressen und statische Verwaltungs-IPs, aktuellen HA-Status, VMs, laufende Aufgaben und die eine zuständige XOA-HL-Appliance.

@@ -6,7 +6,7 @@ weight: 91
 translationKey: xoa-manual-configuration
 aliases: ["/fr/docs/xoa-hl/configuration/"]
 translationStatus: reviewed
-sourceRevision: sha256:5419892ac92728d479fa68109b697d1544c89416fdc8b3178b392327295da3dc
+sourceRevision: sha256:1d281532cd40f4d3f9a7d783717d577c09bc7069b56b74a1d6b0ec19156b6e3c
 glossaryTerms: ["appliance", "host", "pool"]
 ---
 

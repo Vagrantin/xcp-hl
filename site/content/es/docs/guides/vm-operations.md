@@ -6,7 +6,7 @@ weight: 40
 translationKey: xoa-manual-vm-operations
 aliases: ["/es/docs/xoa-hl/vm-operations/"]
 translationStatus: reviewed
-sourceRevision: sha256:adb773febb4999ba94956e1fbeeda805e4fd3f747d70f301a63ae32f349b158f
+sourceRevision: sha256:68a7283fd93120dead4d1035cf1ab1b0dd353383109afd00f5711d5d938aa21f
 glossaryTerms: ["vm", "snapshot", "backup", "sr"]
 ---
 
@@ -16,7 +16,7 @@ Tareas habituales de VM: usar la consola, arrancar y detener, crear y revertir i
 **Se aplica a** la imagen `xoa-image-20261022-a280852`, paquete `v5.113.2_e281c536-ce40` (Xen Orchestra 5.113.2). Basado en el código publicado; aún no probado en un laboratorio. Las versiones posteriores pueden diferir.
 {{< /callout >}}
 
-**Prueba de laboratorio, 28 de octubre de 2026:** XOA-HL `v5.113.2_e281c536-ce47` (`ca44911`) en un host anidado XCP-HL v8.3-ce44. Las pruebas usaron clones desechables de un invitado con controladores PV pero sin agente de administración. El [registro de laboratorio](https://github.com/Vagrantin/xcp-hl/issues/198#issuecomment-6459388202) cubre las observaciones siguientes sobre energía, instantánea y reversión en estado detenido, clon rápido, discos, cambio de tamaño y eliminación. Los demás procedimientos se basan solo en el código publicado. Los resultados de laboratorio posteriores sobre instantáneas y protección se enlazan más abajo. No se probaron las instantáneas de memoria, los discos compartidos ni los fallos de limpieza.
+**Prueba de laboratorio, 28 de octubre de 2026:** XOA-HL `v5.113.2_e281c536-ce47` (`ca44911`) en un host anidado XCP-hl v8.3-ce44. Las pruebas usaron clones desechables de un invitado con controladores PV pero sin agente de administración. El [registro de laboratorio](https://github.com/Vagrantin/xcp-hl/issues/198#issuecomment-6459388202) cubre las observaciones siguientes sobre energía, instantánea y reversión en estado detenido, clon rápido, discos, cambio de tamaño y eliminación. Los demás procedimientos se basan solo en el código publicado. Los resultados de laboratorio posteriores sobre instantáneas y protección se enlazan más abajo. No se probaron las instantáneas de memoria, los discos compartidos ni los fallos de limpieza.
 
 ## Use la consola de la VM {#vm-console}
 
@@ -46,6 +46,8 @@ La consola muestra la pantalla de la VM en el navegador. Necesita permiso para *
 ## Arranque, detenga y reinicie una VM {#vm-power}
 
 Abra primero la pestaña **General** de la VM (`/#/vms/<id>/general`) y compruebe si se detecta un agente de administración. Sin él, XO no puede apagar limpiamente el invitado ni reiniciarlo. Consulte [el estado y la instalación de las herramientas de invitado](/docs/guides/guest-tools/#guest-tools-status).
+
+{{< screenshot src="guides/vm-general.png" alt="La pestaña General de una VM, con los botones de inicio, parada, reinicio y snapshot en la parte superior" >}}
 
 Con el único invitado sin agente de administración de esta prueba de laboratorio, una detención limpia esperó 1200 segundos y luego falló con `VM_SHUTDOWN_TIMEOUT`. La VM siguió en **Running**. El reinicio se rechazó de inmediato con "VM lacks feature". Una detención forzada pasó la VM a **Halted** en segundos.
 

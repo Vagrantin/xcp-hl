@@ -6,7 +6,7 @@ weight: 50
 translationKey: xoa-manual-storage-networks
 aliases: ["/de/docs/xoa-hl/storage-networks/"]
 translationStatus: reviewed
-sourceRevision: sha256:6b218f7883e9adad82150b7d367e0cedfb56ef5a0568b3daa76a54a3af3ce5dd
+sourceRevision: sha256:718a72829b15f9e922c4a69a21375f1f693c244e32c2f190799d1d630f3c362f
 glossaryTerms: ["vm", "sr", "host", "pool"]
 ---
 
@@ -33,6 +33,8 @@ Eine VM-Netzwerkschnittstelle ist nicht die Verwaltungsschnittstelle des Hosts. 
 1. Prüfen Sie die angehaltene Test-VM. Öffnen Sie **Disks** (`/#/vms/<id>/disks`) und wählen Sie **New disk**.
 2. Wählen Sie ein beschreibbares SR desselben Pools, einen eindeutigen Testnamen und eine kleine Größe mit Einheit. Lassen Sie die Schreibschutzoption aus. Erstellen Sie den Datenträger einmal und warten Sie auf das Ende.
 3. Prüfen Sie die neue Zeile: Name, Größe, SR und zugeordnete VM. Notieren Sie Datenträger-ID und verbleibenden freien SR-Platz vor dem Gaststart.
+
+{{< screenshot src="guides/vm-disks.png" alt="Der Reiter Disks einer VM mit den Schaltflächen New disk und Attach disk" >}}
 
 Identifizieren Sie den neuen Datenträger in der Gastkonsole anhand von Größe und Gerätedetails. XO erstellt ihn und hängt ihn an, partitioniert, formatiert oder mountet ihn aber nicht im Gast. Das ist eine eigene betriebssystemspezifische Aufgabe. Formatieren Sie niemals ein Gerät nur anhand eines vermuteten Gerätenamens.
 
@@ -137,7 +139,7 @@ Die SR-Erstellung **löscht den gesamten eingegebenen Datenträger oder die Part
 
 ### Datenträger auf dem Host identifizieren {#identify-the-disk-on-the-host}
 
-Arbeiten Sie als root **auf dem XCP-HL-Host** mit dem Datenträger über dessen Konsole oder SSH.
+Arbeiten Sie als root **auf dem XCP-hl-Host** mit dem Datenträger über dessen Konsole oder SSH.
 
 1. Listen Sie Datenträger und Identitäten auf. Ersetzen Sie `/dev/sdX` durch den infrage kommenden Datenträger und `<host-uuid>` durch die UUID dieses Hosts.
 

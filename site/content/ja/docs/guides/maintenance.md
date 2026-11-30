@@ -6,7 +6,7 @@ weight: 80
 translationKey: xoa-manual-maintenance
 aliases: ["/ja/docs/xoa-hl/maintenance/"]
 translationStatus: reviewed
-sourceRevision: sha256:6dbeb2daa12ade4de1757eb7f046514c424d391007c4d3608d937592e4be24aa
+sourceRevision: sha256:2dcc6af1cfef044e565c40fe1502a42c9b54e0bcca37aac09710e4b31142e73f
 glossaryTerms: ["appliance", "backup", "host", "vm"]
 ---
 
@@ -60,6 +60,8 @@ systemctl list-timers 'xoa-hl-*'
 2. **頻度**、毎週の場合は **曜日**、**現地時刻での開始時刻** を設定します。実行はその時刻に始まり、ランダムな遅延はありません。
 3. **自動アップデートの設定を保存** を選びます。
 4. 保存された設定と、`systemctl list-timers 'xoa-hl-*'` のタイマー一覧を確認します。
+
+{{< screenshot src="guides/xoa-hl-updates.png" alt="Settings の XOA-HL Updates：更新チャネル、Check for update、自動更新のモード" >}}
 
 **更新チャネル** は、通常の保守では **安定版** のままにします。**テスト** は候補パッケージを追加するため、使い捨てのテスト用アプライアンスでだけ使います。チャネルを変えても何もインストールされず、インストール済みの候補パッケージがダウングレードされることもありません。
 

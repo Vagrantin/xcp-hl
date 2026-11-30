@@ -6,7 +6,7 @@ weight: 41
 translationKey: xoa-manual-guest-tools
 aliases: ["/docs/xoa-hl/guest-tools/"]
 translationStatus: source
-sourceRevision: sha256:b33c81ebb5d81c67bc786f64145b80c80a063e3836134f53b46590995ecf327e
+sourceRevision: sha256:f79ddfd9b70ff7cd25ecfdc236168088b6d042cd5a6095c656010ffa315932bb
 glossaryTerms: ["appliance", "backup", "host", "vm"]
 ---
 
@@ -24,7 +24,7 @@ Install the management agent inside a Linux guest VM, check what XOA-HL reports 
 - Plan a maintenance window for the shutdown test. Save your work in the guest, and take the VM out of scheduled jobs. Before you change a guest that matters, make an independent [backup and test an isolated restore](/docs/guides/backup-restore/).
 - The guest needs working DNS, the correct time, and access to its approved Ubuntu Noble repositories, including `universe`. Use an approved lab network. Do not change the host management network to reach a package mirror. This guide does not add repositories or use a tools ISO.
 
-Run the shell commands on this page **in the guest's console** only, never on the XCP-HL host or the XOA-HL appliance. Read the VM's status and use its power buttons in your **browser**, at the appliance address.
+Run the shell commands on this page **in the guest's console** only, never on the XCP-hl host or the XOA-HL appliance. Read the VM's status and use its power buttons in your **browser**, at the appliance address.
 
 ## Check the guest tools status {#guest-tools-status}
 
@@ -133,6 +133,6 @@ For later updates, plan a separate maintenance window for the guest OS and packa
 - **Tools status and power actions**: [order of the tools messages](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-web/src/xo-app/vm/tab-general.js), [guest OS fields](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-web/src/xo-app/vm/tab-advanced.js), [guest metrics mapping](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/xapi-object-to-xo.mjs), [stop and force confirmations](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-web/src/common/xo/index.js), [VM operate permission](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/api/vm.mjs).
 - **HomeLab build**: [patch selection in xoa-hl](https://github.com/Vagrantin/xoa-hl/blob/a28085219cdfe9d20700e6060377f5059e42e6b5/scripts/build-xo.sh).
 - **Ubuntu package (checked on 2026-10-15)**: [package `7.20.2-0ubuntu1`](https://packages.ubuntu.com/noble/xe-guest-utilities), [amd64 file list](https://packages.ubuntu.com/noble/amd64/xe-guest-utilities/filelist), [Debian packaging](https://archive.ubuntu.com/ubuntu/pool/universe/x/xe-guest-utilities/xe-guest-utilities_7.20.2-0ubuntu1.debian.tar.xz) (`debian/xe-guest-utilities.xe-daemon.service`, `debian/proc-xen.mount`).
-- **Background**: [XCP-ng Linux guest tools](https://docs.xcp-ng.org/vms/#linux-guest-tools) (general information, not a compatibility statement for XCP-HL).
+- **Background**: [XCP-ng Linux guest tools](https://docs.xcp-ng.org/vms/#linux-guest-tools) (general information, not a compatibility statement for XCP-hl).
 - **UI labels**: [XO label catalogs](https://github.com/vatesfr/xen-orchestra/tree/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-web/src/common/intl), [HomeLab translation fallback](https://github.com/Vagrantin/xoa-hl/blob/a28085219cdfe9d20700e6060377f5059e42e6b5/scripts/compact-xo-locales.py).
 {{< /details >}}

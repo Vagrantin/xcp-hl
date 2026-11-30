@@ -6,7 +6,7 @@ weight: 40
 translationKey: xoa-manual-vm-operations
 aliases: ["/fr/docs/xoa-hl/vm-operations/"]
 translationStatus: reviewed
-sourceRevision: sha256:adb773febb4999ba94956e1fbeeda805e4fd3f747d70f301a63ae32f349b158f
+sourceRevision: sha256:68a7283fd93120dead4d1035cf1ab1b0dd353383109afd00f5711d5d938aa21f
 glossaryTerms: ["vm", "snapshot", "backup", "sr"]
 ---
 
@@ -16,7 +16,7 @@ Les tâches courantes sur une VM : utiliser la console, démarrer et arrêter un
 **S’applique à** l’image `xoa-image-20261022-a280852`, paquet `v5.113.2_e281c536-ce40` (Xen Orchestra 5.113.2). Rédigé d’après le code publié ; pas encore testé en laboratoire. Les versions ultérieures peuvent différer.
 {{< /callout >}}
 
-**Test en laboratoire, 2026-10-28 :** XOA-HL `v5.113.2_e281c536-ce47` (`ca44911`) sur un seul hôte XCP-HL v8.3-ce44 imbriqué. Les tests utilisaient des clones jetables d’un invité avec pilotes PV mais sans agent de gestion. Le [compte rendu](https://github.com/Vagrantin/xcp-hl/issues/198#issuecomment-6459388202) couvre les observations ci-dessous : alimentation, snapshot et retour à l’arrêt, clone rapide, disque, ressources et suppression. Les autres procédures reposent uniquement sur le code publié. Les résultats de laboratoire ultérieurs sur les snapshots et la protection sont liés ci-dessous. Les snapshots avec mémoire, les disques partagés et les échecs de nettoyage n’ont pas été testés.
+**Test en laboratoire, 2026-10-28 :** XOA-HL `v5.113.2_e281c536-ce47` (`ca44911`) sur un seul hôte XCP-hl v8.3-ce44 imbriqué. Les tests utilisaient des clones jetables d’un invité avec pilotes PV mais sans agent de gestion. Le [compte rendu](https://github.com/Vagrantin/xcp-hl/issues/198#issuecomment-6459388202) couvre les observations ci-dessous : alimentation, snapshot et retour à l’arrêt, clone rapide, disque, ressources et suppression. Les autres procédures reposent uniquement sur le code publié. Les résultats de laboratoire ultérieurs sur les snapshots et la protection sont liés ci-dessous. Les snapshots avec mémoire, les disques partagés et les échecs de nettoyage n’ont pas été testés.
 
 ## Utiliser la console d’une VM {#vm-console}
 
@@ -46,6 +46,8 @@ La console affiche l’écran de la VM dans votre navigateur. Il faut le droit d
 ## Démarrer, arrêter et redémarrer une VM {#vm-power}
 
 Ouvrez d’abord l’onglet **Général** de la VM (`/#/vms/<id>/general`) et vérifiez si un agent de gestion est détecté. Sans cet agent, XO ne peut pas arrêter proprement le système invité ni le redémarrer. Voir [l’état et l’installation des outils invités](/docs/guides/guest-tools/#guest-tools-status).
+
+{{< screenshot src="guides/vm-general.png" alt="L’onglet General d’une VM, avec en haut les boutons de démarrage, d’arrêt, de redémarrage et de snapshot" >}}
 
 Sur l’unique invité sans agent de gestion de ce test en laboratoire, un arrêt propre a attendu 1200 secondes, puis a échoué avec `VM_SHUTDOWN_TIMEOUT`. La VM est restée **Running**. Le redémarrage a été refusé immédiatement avec « VM lacks feature ». Un arrêt forcé a fait passer la VM à **Halted** en quelques secondes.
 

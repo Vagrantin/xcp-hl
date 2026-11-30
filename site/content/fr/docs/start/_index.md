@@ -4,16 +4,16 @@ weight: 1
 translationKey: getting-started
 ---
 
-Installez l’hyperviseur, ouvrez XO Lite et déployez XOA-hl pour gérer vos machines virtuelles.
+Installez l’hyperviseur, ouvrez XO Lite et déployez XOA-HL pour gérer vos machines virtuelles.
 {class="lead"}
 
 <span id="start-overview"></span>
 
 ## Qu’est-ce que XCP-hl ?
 
-XCP-hl est une distribution pour homelab basée sur XCP-ng 8.3. Elle s’installe directement sur votre matériel et héberge vos machines virtuelles. **XO Lite** est l’interface légère servie par l’hôte. **XOA-hl** est une VM distincte qui exécute Xen Orchestra, l’interface Web d’administration des hôtes et des VM.
+XCP-hl est une distribution pour homelab basée sur XCP-ng 8.3. Elle s’installe directement sur votre matériel et héberge vos machines virtuelles. **XO Lite** est l’interface légère servie par l’hôte. **XOA-HL** est une VM distincte qui exécute Xen Orchestra, l’interface Web d’administration des hôtes et des VM.
 
-XO Lite propose quatre choix d’appliance : **XOA-hl** (par défaut), l’appliance officielle de Vates, l’image de Ronivay ou une image XVA personnalisée. Ce guide suit le parcours XOA-hl. Consultez les [Fonctionnalités](/docs/features) pour les différences.
+XO Lite propose quatre choix d’appliance : **XOA HomeLab Edition** (XOA-HL, par défaut), l’appliance officielle de Vates, l’image de Ronivay ou une image XVA personnalisée. Ce guide suit le parcours XOA-HL. Consultez les [Fonctionnalités](/docs/features) pour les différences.
 
 <span id="start-requirements"></span>
 
@@ -102,15 +102,19 @@ XO Lite est déjà servi par l’hôte ; il n’y a pas de VM XO Lite à install
 
 ### 3 · Déployer XOA
 
-Cliquez sur **Deploy XOA** dans XO Lite et choisissez **XOA-hl**. Renseignez les champs de réseau et de déploiement du formulaire, vérifiez l’image et les identifiants, puis lancez le déploiement. Attendez le démarrage de la VM et l’attribution de son adresse. Changez les mots de passe par défaut lors de la première connexion.
+Cliquez sur **Deploy XOA** dans XO Lite et choisissez **XOA HomeLab Edition (latest build)**. Renseignez les champs de réseau et de déploiement du formulaire, vérifiez l’image et les identifiants, puis lancez le déploiement. Attendez le démarrage de la VM et l’attribution de son adresse. Changez les mots de passe par défaut lors de la première connexion.
 
-Le service xoa-proxy de l’hôte transmet l’image XVA choisie à XAPI, qui crée la VM. L’image XOA-hl est déterminée au moment du déploiement, indépendamment de la version de l’ISO.
+{{< screenshot src="guides/xolite-deploy-xoa.png" alt="Le formulaire Deploy XOA dans XO Lite, avec l’image XOA HomeLab Edition sélectionnée" >}}
+
+L’hôte télécharge l’image choisie et crée la VM de l’appliance à partir de celle-ci. L’image est récupérée au moment du déploiement : sa version ne dépend donc pas de celle de l’ISO.
 
 <span id="start-connect-host"></span>
 
 ### 4 · Connecter XO à votre hôte
 
-Ouvrez l’adresse de l’appliance XOA-hl dans votre navigateur. Dans Xen Orchestra, utilisez `Settings → Servers → Add server`, saisissez l’adresse de l’hôte et ses identifiants root, puis confirmez la connexion. L’appliance possède sa propre adresse, distincte de celle de XO Lite sur l’hôte.
+Ouvrez l’adresse de l’appliance XOA-HL dans votre navigateur. Dans Xen Orchestra, utilisez `Settings → Servers → Add server`, saisissez l’adresse de l’hôte et ses identifiants root, puis confirmez la connexion. L’appliance possède sa propre adresse, distincte de celle de XO Lite sur l’hôte.
+
+{{< screenshot src="guides/settings-servers.png" alt="Settings, Servers : le formulaire d’ajout d’un hôte et la ligne de l’hôte connecté" >}}
 
 Vérifiez ensuite l’hôte et le stockage dans Xen Orchestra, importez une ISO d’installation dans la bibliothèque ISO et créez votre première VM.
 
@@ -118,7 +122,7 @@ Vérifiez ensuite l’hôte et le stockage dans Xen Orchestra, importez une ISO 
 
 ### 5 · Maintenir le système à jour
 
-La mise à jour de l’hôte et celle de l’appliance sont deux opérations distinctes. Utilisez l’onglet **Patches** de l’hôte pour XCP-hl et **Settings → XOA-HL Updates** pour XOA-hl. Lisez le [guide des mises à jour](/docs/guides/updates) avant de commencer.
+La mise à jour de l’hôte et celle de l’appliance sont deux opérations distinctes. Utilisez l’onglet **Patches** de l’hôte pour XCP-hl et **Settings → XOA-HL Updates** pour XOA-HL. Lisez le [guide des mises à jour](/docs/guides/updates) avant de commencer.
 
 <span id="start-architecture"></span>
 
@@ -126,7 +130,7 @@ La mise à jour de l’hôte et celle de l’appliance sont deux opérations dis
 
 {{< architecture >}}
 
-Votre navigateur accède soit à **XO Lite sur l’hôte**, soit à **Xen Orchestra dans la VM XOA-hl**. XOA-hl administre ensuite l’hôte via XAPI. Les autres VM sont hébergées à côté de XOA-hl, et non à l’intérieur.
+Votre navigateur accède soit à **XO Lite sur l’hôte**, soit à **Xen Orchestra dans la VM XOA-HL**. XOA-HL administre ensuite l’hôte via XAPI. Les autres VM sont hébergées à côté de XOA-HL, et non à l’intérieur.
 
 <span id="start-components"></span><span id="start-license"></span>
 

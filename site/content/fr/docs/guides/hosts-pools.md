@@ -6,7 +6,7 @@ weight: 60
 translationKey: xoa-manual-hosts-pools
 aliases: ["/fr/docs/xoa-hl/hosts-pools/"]
 translationStatus: reviewed
-sourceRevision: sha256:6ade76bbc4328f8c9c50e11f0871e5809dda89e8f6f6c2d1fda8e5c6c988f73e
+sourceRevision: sha256:b336998da73830fca5ffa3eb13397102230c28d3bec10fc451949955bf4d11d8
 glossaryTerms: ["appliance", "host", "pool", "xo-lite", "backup"]
 ---
 
@@ -21,6 +21,8 @@ Vérifiez quelle appliance gère chaque pool, transférez la gestion à une autr
 1. Ouvrez **Paramètres → Serveurs** (`/#/settings/servers`).
 2. Vérifiez que la connexion attendue est activée et connectée.
 3. Vérifiez que l’inventaire affiche l’hôte, le pool, les VM et le stockage prévus.
+
+{{< screenshot src="guides/pool-general.png" alt="L’onglet General d’un pool, avec ses hôtes, son stockage, ses VM et l’utilisation de la mémoire" >}}
 
 Une entrée de serveur enregistrée ne prouve pas que la connexion fonctionne. Si la connexion échoue, lisez son erreur, puis vérifiez l’adresse, les identifiants et la gestion du certificat avec le [guide de connexion](/docs/guides/first-login/).
 
@@ -190,7 +192,7 @@ Quand la haute disponibilité (HA) est active, elle peut isoler (fencing) et red
 - Utilisez un **pool de laboratoire à trois hôtes** de version connue, que vous pouvez réinstaller et qui a réussi ses propres vérifications. N’y placez pas de charges ordinaires.
 - Gérez le pool depuis une seule appliance XOA-HL qui tourne **en dehors** du pool. Gardez l’appliance et son chemin d’accès en dehors du domaine de panne.
 - Gardez un accès console et un accès à l’alimentation séparés pour chaque hôte, et un plan de récupération approuvé.
-- Lisez le [guide de planification HA de XCP-ng](https://docs.xcp-ng.org/management/ha/). Il recommande trois hôtes et décrit les prérequis de signal de présence réseau et stockage, de capacité et d’isolation. Vérifiez-les pour la version réelle des hôtes XCP-HL.
+- Lisez le [guide de planification HA de XCP-ng](https://docs.xcp-ng.org/management/ha/). Il recommande trois hôtes et décrit les prérequis de signal de présence réseau et stockage, de capacité et d’isolation. Vérifiez-les pour la version réelle des hôtes XCP-hl.
 - Une jonction de deux hôtes, une migration réussie ou un SR portant le même nom ne prouvent pas que le pool est prêt pour la HA.
 
 1. Dans **XOA-HL**, notez les ID exacts du pool, du maître et des trois hôtes, les versions des hôtes, les adresses de gestion et les IP de gestion statiques, l’état HA actuel, les VM, les tâches en cours et la seule appliance XOA-HL qui gère le pool.

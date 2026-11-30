@@ -6,7 +6,7 @@ weight: 20
 translationKey: xoa-manual-create-vm
 aliases: ["/docs/xoa-hl/create-vm/"]
 translationStatus: source
-sourceRevision: sha256:7ad93b382e01b5bcf49985b7bfa1aca1a167efcea5adc982557deeaf736346b8
+sourceRevision: sha256:351e2a10de00b66638803a6bddf96a041e2f7a4c74e7afb803962716d283c5fc
 glossaryTerms: ["backup", "host", "pool", "snapshot", "sr", "vm"]
 ---
 
@@ -20,11 +20,11 @@ Create a small test VM, install its operating system and check that it starts fr
 
 - [Sign in and connect your host](/docs/guides/first-login/). This guide uses an XOA-HL administrator account.
 - Download an installer ISO from the operating system vendor. Check it with the checksum that the vendor publishes.
-- Find two kinds of storage: an **ISO SR** for installer media, and a **writable SR** with free space for VM disks. Not every host has the [XCP-HL ISO library](/docs/features/#iso-storage).
+- Find two kinds of storage: an **ISO SR** for installer media, and a **writable SR** with free space for VM disks. Not every host has the [XCP-hl ISO library](/docs/features/#iso-storage).
 - Need a new SR for VM disks? First [create NFS storage on an empty, dedicated export](/docs/guides/storage-networks/#nfs-vm-storage). Come back to its disk checks once this VM is installed.
 - Pick a guest network that gives the installer the access it needs. Leave enough host memory and storage for XOA-HL and your other VMs.
 
-You manage the VM in your **browser**. The operating system installs in the **new VM's console**, never on the XCP-HL host or the XOA-HL appliance.
+You manage the VM in your **browser**. The operating system installs in the **new VM's console**, never on the XCP-hl host or the XOA-HL appliance.
 
 ## 1. Get the installer ISO
 
@@ -37,11 +37,15 @@ Uploading from your browser only works if the ISO SR accepts new files and has e
 3. Check the file name and the destination. Select **Import** and wait until it finishes.
 4. Open the destination SR's disk list and check that the ISO is there. Do not continue with an incomplete upload.
 
+{{< screenshot src="guides/iso-library.png" alt="The Disks tab of the ISO library, with an uploaded installer ISO" >}}
+
 If no suitable ISO SR appears, set one up first. Importing an ISO into ordinary VM-disk storage does not turn that storage into an ISO library.
 
 ## 2. Create the VM
 
 Open **New → VM** (`/#/vms/new`) and select your **pool**. Choose a template that installs your operating system, not a template that already contains an installed system.
+
+{{< screenshot src="guides/new-vm.png" alt="The New VM form: template, CPU and memory, install media, network and disk" >}}
 
 Give the VM a clear name, such as `lab-first-vm`. The sizes below suit a small Linux test system, if they meet the vendor's requirements:
 
@@ -67,6 +71,8 @@ For console controls, or a blank or frozen screen, see [Use the VM console](/doc
 2. Check that the installer starts. Follow the vendor's installation steps inside this guest.
 3. When the installer asks for a target disk, check that it is the **new VM's virtual disk** (20 GiB in this example). If the disk already contains data, stop and check that you selected the right VM.
 4. When the installation is done, open the VM's **Disks** tab and eject the installer ISO from the virtual CD drive. Restart the guest normally and check that it starts from its virtual disk.
+
+{{< screenshot src="guides/vm-console.png" alt="The Console tab of a VM, showing the guest login prompt" >}}
 
 {{< callout type="warning" >}}
 Only work on the new test VM. Formatting a disk or forcing a shutdown can lose data. If the guest responds, use its normal shutdown or restart. Never stop the XOA-HL appliance or the host to restart one guest.

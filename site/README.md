@@ -9,7 +9,8 @@ The migration preview is <https://xcp-hl.net/>, deployed by `Vagrantin/xcp-ce`
 from a selected `xcp-hl` ref. `xcp-hl.org` was an earlier proposal and is not the
 preview domain. See [CUTOVER.md](CUTOVER.md) before changing production or DNS.
 
-The XOA-HL manual source and editorial policy are described in
+The XOA-HL manual pages live in the Guides section (`content/*/docs/guides/`), next to
+the Updates guide; the old `/docs/xoa-hl/` URLs are aliases. Their source and editorial policy are described in
 [XOA-MANUAL.md](XOA-MANUAL.md) (#189). Its new deployment through `xcp-ce` is
 documentation-only and does not require the old combined docs/RPM cutover.
 The manual's glossary is tracked at `data/xoa_glossary.json`; release and status

@@ -24,14 +24,14 @@ Vagrantin/xcp-hl          ← docs (this site)
       ├── Vagrantin/xcp-ng-ce-iso   ← ISO assembly + ISO GitHub Releases
       │         │ downloads RPM from xolite-ce and xoa-proxy, assembles ISO
       │
-      ├── Vagrantin/xoa-hl          ← XOA-hl: patched Xen Orchestra (RPM + container)
+      ├── Vagrantin/xoa-hl          ← XOA-HL: patched Xen Orchestra (RPM + container)
       │         ▼
       ├── Vagrantin/build-xoa-hl    ← Packer pipeline → XOA XVA image on XCP-ng
       │         │ publishes the XVA as a GitHub Release (xoa-image-* tags)
       │
 ```
 
-Jedes Repository hat eine eigene GitHub-Actions-Pipeline. Sie sind **lose gekoppelt**: `xolite-ce` und `xoa-proxy` veröffentlichen versionierte RPM-Artefakte, die `xcp-ng-ce-iso` anhand des Release-Tags abruft. Für reguläre Builds müssen diese Repositorys nicht gemeinsam ausgecheckt werden. `xoa-hl` erstellt das für die Community angepasste Xen Orchestra (XOA-hl), und `build-xoa-hl` verpackt es als XVA-Image.
+Jedes Repository hat eine eigene GitHub-Actions-Pipeline. Sie sind **lose gekoppelt**: `xolite-ce` und `xoa-proxy` veröffentlichen versionierte RPM-Artefakte, die `xcp-ng-ce-iso` anhand des Release-Tags abruft. Für reguläre Builds müssen diese Repositorys nicht gemeinsam ausgecheckt werden. `xoa-hl` erstellt das für die Community angepasste Xen Orchestra (XOA-HL), und `build-xoa-hl` verpackt es als XVA-Image.
 
 ---
 
@@ -45,7 +45,7 @@ Jedes Repository hat eine eigene GitHub-Actions-Pipeline. Sie sind **lose gekopp
 | RPM-Paketierung | `rpmbuild`, `rpmsign`, `createrepo_c` |
 | ISO-Zusammenstellung | `create-install-image` (XCP-ng-Toolchain, master-Branch) |
 | ISO-Werkzeuge | `mksquashfs`, `xorriso`, `isohybrid`, `implantisomd5` |
-| XOA-hl-Build | Node.js 24 · Yarn-Workspaces · AlmaLinux-9-Container |
+| XOA-HL-Build | Node.js 24 · Yarn-Workspaces · AlmaLinux-9-Container |
 | XVA-Image-Build | Packer · Plugin `ddelnano/xenserver` · Kickstart |
 | Buildumgebung | Docker (`xcp-ng-build-env:8.3`) |
 | Proxyserver | Rust · `hyper` · `tokio` · `tokio_util::io::ReaderStream` |
@@ -122,7 +122,7 @@ Jedes Repository hat eine eigene GitHub-Actions-Pipeline. Sie sind **lose gekopp
 
 ### Drei Repositorys für die ISO-Seite {#three-repo-split-for-the-iso-side}
 
-Hier geht es speziell um die ISO-Pipeline (`xolite-ce`, `xoa-proxy`, `xcp-ng-ce-iso`); das Diagramm oben zeigt die Einordnung der eigenen XOA-hl-Repositorys in die Komponentenübersicht. Durch die Trennung von RPM-Builds und ISO-Zusammenstellung bleiben die Aufgaben klar: `xolite-ce` (UI-Patch, Paketierung) und `xoa-proxy` (Rust-Proxy, Paketierung) können unabhängig voneinander weiterentwickelt werden, ohne die ISO-Toolchain zu ändern, und umgekehrt. Jedes veröffentlicht ein versioniertes, signiertes RPM als GitHub-Release-Artefakt. Diese Artefakte werden anschließend zum Erstellen des ISOs verwendet.
+Hier geht es speziell um die ISO-Pipeline (`xolite-ce`, `xoa-proxy`, `xcp-ng-ce-iso`); das Diagramm oben zeigt die Einordnung der eigenen XOA-HL-Repositorys in die Komponentenübersicht. Durch die Trennung von RPM-Builds und ISO-Zusammenstellung bleiben die Aufgaben klar: `xolite-ce` (UI-Patch, Paketierung) und `xoa-proxy` (Rust-Proxy, Paketierung) können unabhängig voneinander weiterentwickelt werden, ohne die ISO-Toolchain zu ändern, und umgekehrt. Jedes veröffentlicht ein versioniertes, signiertes RPM als GitHub-Release-Artefakt. Diese Artefakte werden anschließend zum Erstellen des ISOs verwendet.
 
 ### Patchen auf Quellcodeebene {#patch-at-source-level}
 
@@ -160,5 +160,5 @@ XCP-hl verwendet ein einziges Schlüsselpaar mit dem Modell **Offline-Hauptschl�
 | [xoa-proxy](/docs/components/xoa-proxy) | Rust-HTTP-/gzip-Proxy zur XVA-Bereitstellung |
 | [xolite-ce](/docs/components/xolite-ce) | XO-Lite-Patch, RPM-Spezifikation, Buildpipeline |
 | [xcp-ng-ce-iso](/docs/components/xcp-ng-ce-iso) | ISO-Zusammenstellung, Toolchain, CI-Workflow |
-| [xoa-hl](/docs/components/xoa-hl) | Angepasstes Xen Orchestra (XOA-hl), als RPM gebaut und verpackt |
+| [xoa-hl](/docs/components/xoa-hl) | Angepasstes Xen Orchestra (XOA-HL), als RPM gebaut und verpackt |
 | [build-xoa-hl](/docs/components/build-xoa-hl) | Packer-Pipeline zum Erstellen des XOA-XVA-Images auf XCP-ng |

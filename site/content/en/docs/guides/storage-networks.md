@@ -6,7 +6,7 @@ weight: 50
 translationKey: xoa-manual-storage-networks
 aliases: ["/docs/xoa-hl/storage-networks/"]
 translationStatus: source
-sourceRevision: sha256:6b218f7883e9adad82150b7d367e0cedfb56ef5a0568b3daa76a54a3af3ce5dd
+sourceRevision: sha256:718a72829b15f9e922c4a69a21375f1f693c244e32c2f190799d1d630f3c362f
 glossaryTerms: ["vm", "sr", "host", "pool"]
 ---
 
@@ -33,6 +33,8 @@ A VM's network interface is not the host's management interface. Choosing a netw
 1. Check that the test VM is stopped. Open **Disks** (`/#/vms/<id>/disks`) and select **New disk**.
 2. Choose a writable SR in the same pool, a clear test name and a small size with its unit. Leave the read-only option off. Create the disk once and wait until it finishes.
 3. Check the new row: name, size, SR and the VM it is attached to. Note the disk ID and the SR's remaining free space before you start the guest.
+
+{{< screenshot src="guides/vm-disks.png" alt="The Disks tab of a VM, with the New disk and Attach disk buttons" >}}
 
 In the guest console, find the new disk by its size and device details. XO creates the disk and attaches it, but it does not partition, format or mount it inside the guest. That is a separate, operating-system-specific task. Never format a device based only on a guessed device name.
 
@@ -137,7 +139,7 @@ Creating the SR **erases the whole disk or partition** you type. XO accepts any 
 
 ### Identify the disk on the host
 
-Work **on the XCP-HL host** that holds the disk, as root, from its console or SSH.
+Work **on the XCP-hl host** that holds the disk, as root, from its console or SSH.
 
 1. List the disks and their identities. Replace `/dev/sdX` with the candidate disk, and `<host-uuid>` with this host's UUID.
 

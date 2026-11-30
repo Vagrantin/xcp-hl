@@ -6,7 +6,7 @@ weight: 60
 translationKey: xoa-manual-hosts-pools
 aliases: ["/docs/xoa-hl/hosts-pools/"]
 translationStatus: source
-sourceRevision: sha256:6ade76bbc4328f8c9c50e11f0871e5809dda89e8f6f6c2d1fda8e5c6c988f73e
+sourceRevision: sha256:b336998da73830fca5ffa3eb13397102230c28d3bec10fc451949955bf4d11d8
 glossaryTerms: ["appliance", "host", "pool", "xo-lite", "backup"]
 ---
 
@@ -21,6 +21,8 @@ Check which appliance manages each pool, move management to another appliance, c
 1. Open **Settings → Servers** (`/#/settings/servers`).
 2. Check that the expected connection is enabled and connected.
 3. Check that the inventory shows the intended host, pool, VMs and storage.
+
+{{< screenshot src="guides/pool-general.png" alt="The General tab of a pool, with its hosts, storage, VMs and memory use" >}}
 
 A saved server entry does not prove that the connection works. If the connection fails, read its error, then check the address, credentials and certificate handling with the [connection guide](/docs/guides/first-login/).
 
@@ -190,7 +192,7 @@ When high availability (HA) is on, it can fence and restart a host if heartbeat 
 - Use a **three-host lab pool** with a known release, which you can rebuild and which has passed its own checks. Keep ordinary workloads off it.
 - Manage the pool from one XOA-HL appliance that runs **outside** the pool. Keep the appliance and its access path outside the failure domain.
 - Keep separate console and power access to each host, and an approved recovery plan.
-- Read the [XCP-ng HA planning guide](https://docs.xcp-ng.org/management/ha/). It recommends three hosts and describes the network and storage heartbeat, capacity and fencing requirements. Check them against the actual XCP-HL host release.
+- Read the [XCP-ng HA planning guide](https://docs.xcp-ng.org/management/ha/). It recommends three hosts and describes the network and storage heartbeat, capacity and fencing requirements. Check them against the actual XCP-hl host release.
 - A two-host join, a successful migration or an SR with the same name does not prove that the pool is ready for HA.
 
 1. In **XOA-HL**, note the exact pool, master and three host IDs, the host releases, management addresses and static management IPs, the current HA status, the VMs, running tasks and the one XOA-HL appliance that manages the pool.

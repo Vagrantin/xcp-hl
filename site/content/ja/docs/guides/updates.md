@@ -5,10 +5,10 @@ translationKey: updates
 aliases: ["/ja/updates.html"]
 ---
 
-XCP-hl も XOA-hl も、署名済みのパッケージを使ってその場でアップデート
+XCP-hl も XOA-HL も、署名済みのパッケージを使ってその場でアップデート
 できます。通常のパッケージ更新では再インストールは不要です。ホスト（XCP-hl）は、標準の XCP-ng と
 同じく Xen Orchestra の **Patches** タブからアップデートします。
-アプライアンス（XOA-hl）は、専用の **XOA-HL Updates** 設定ページから
+アプライアンス（XOA-HL）は、専用の **XOA-HL Updates** 設定ページから
 アップデートします。
 {class="lead"}
 
@@ -97,7 +97,7 @@ yum update                         # すべて（Patches タブと同じ）
 ### 仕組み
 
 XCP-ng には `updater.py` という XAPI プラグインが同梱されており、Xen
-Orchestra はこれに利用できるアップデートの一覧を問い合わせます。XOA-hl は
+Orchestra はこれに利用できるアップデートの一覧を問い合わせます。XOA-HL は
 この問い合わせに XCP-hl のリポジトリを含めるように変更してあるため、
 XCP-hl のパッケージが標準の XCP-ng のものと並んで表示されます。
 
@@ -155,11 +155,11 @@ yum --showduplicates list xo-lite-ce
 yum downgrade xo-lite-ce-<バージョン>
 ```
 
-## XOA-hl（管理 UI）のアップデート {#xoa-hlアプライアンスのアップデート}
+## XOA-HL（管理 UI）のアップデート {#xoa-hlアプライアンスのアップデート}
 
 ### Xen Orchestra で行う
 
-1. **アップデートのページを開きます。** XOA-hl の Web 画面で
+1. **アップデートのページを開きます。** XOA-HL の Web 画面で
    `Settings > XOA-HL Updates` を開きます。インストールされている
    バージョンが表示されます。一度も確認していないうちは、状態は
    *Update status unknown* です。
@@ -327,7 +327,7 @@ dnf --showduplicates list xoa-hl
 
 ## 検証と信頼
 
-XCP-hl と XOA-hl のどちらのパッケージとリポジトリのメタデータも、XCP-hl の
+XCP-hl と XOA-HL のどちらのパッケージとリポジトリのメタデータも、XCP-hl の
 GPG 鍵で署名しています。クライアント側の設定は `repo_gpgcheck=1` と
 `gpgcheck=0` です。
 

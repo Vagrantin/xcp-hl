@@ -44,7 +44,7 @@ délibérément.
 
 - Le bouton **« Deploy XOA »** pointe vers une page de déploiement XOA
   actualisée.
-- L'image XOA-hl.
+- L'image XOA-HL.
 - L'image officielle de Vates.
 - L'image fournie par Ronivay.
 - Un champ personnalisé pour déployer votre propre image XOA.
@@ -166,7 +166,7 @@ répertoire et lancer `xe sr-create` à la main. XCP-hl le fait pour vous.
 **Ce que vous obtenez.** Une installation neuve réserve une partition de
 20 Go, la formate en ext4 avec l'étiquette `xcphl-iso`, la monte sur
 `/var/opt/xen/xcp-hl-iso` et l'enregistre auprès de XAPI comme SR d'ISO nommé
-**XCP-HL ISO library**. Elle apparaît immédiatement dans Xen Orchestra : vous
+**XCP-hl ISO library**. Elle apparaît immédiatement dans Xen Orchestra : vous
 pouvez donc envoyer une ISO (*Import → Disk*, en sélectionnant le SR d'ISO) et
 démarrer une VM dessus sans configuration supplémentaire.
 
@@ -219,9 +219,9 @@ Au 2026-10-27, la gestion Docker depuis XOA-HL est implémentée dans des PR en 
 
 Voir [l’état de livraison dans #7](https://github.com/Vagrantin/xcp-hl/issues/7) et [le guide de configuration et de récupération en brouillon dans #303](https://github.com/Vagrantin/xcp-hl/pull/303). La réussite de la CI du code ne prouve pas qu’une image publiée fournit cette fonction.
 
-### XOA-hl : l’interface Web d’administration {#xen-orchestra-après-le-déploiement-de-xoa}
+### XOA-HL : l’interface Web d’administration {#xen-orchestra-après-le-déploiement-de-xoa}
 
-L’image hl déploie Xen Orchestra dans sa propre VM. XOA-hl fournit :
+L’image hl déploie Xen Orchestra dans sa propre VM. XOA-HL fournit :
 
 - **L’administration des hôtes et des VM** via l’interface Xen Orchestra 5 : consultation des ressources et gestion des machines virtuelles.
 - **Les commandes de sauvegarde et de planification** de Xen Orchestra construit depuis les sources.
@@ -229,7 +229,7 @@ L’image hl déploie Xen Orchestra dans sa propre VM. XOA-hl fournit :
 - **Les commandes de mise à jour de l’appliance** sous Settings → XOA-HL Updates. L’hôte et l’appliance se mettent à jour séparément.
 - **Des menus épurés** : les entrées de mise à jour de l’appliance Vates, Hub, proxies et XOSTOR sont masquées ; le bandeau communautaire pointe vers la documentation XCP-hl.
 
-Cette description correspond à la release `xoa-hl` `v5.113.2_e281c536-ce20`, qui fixe Xen Orchestra à `5.113.2`. Les autres images possèdent leurs propres fonctions et mécanismes de mise à jour. Voir [Mises à jour](/docs/guides/updates) et le [composant XOA-hl](/docs/components/xoa-hl).
+Cette description correspond à la release `xoa-hl` `v5.113.2_e281c536-ce20`, qui fixe Xen Orchestra à `5.113.2`. Les autres images possèdent leurs propres fonctions et mécanismes de mise à jour. Voir [Mises à jour](/docs/guides/updates) et le [composant XOA-HL](/docs/components/xoa-hl).
 
 ---
 

@@ -5,7 +5,7 @@ translationKey: xoa-hl
 aliases: ["/es/developers/xoa-hl.html"]
 ---
 
-Compilación del software XOA-hl: modifica Xen Orchestra para laboratorios domésticos y lo empaqueta como RPM.
+Compilación del software XOA-HL: modifica Xen Orchestra para laboratorios domésticos y lo empaqueta como RPM.
 {class="lead"}
 
 **Repositorio:** [Vagrantin/xoa-hl](https://github.com/Vagrantin/xoa-hl)
@@ -13,7 +13,7 @@ Compilación del software XOA-hl: modifica Xen Orchestra para laboratorios domé
 
 ## Objetivo {#purpose}
 
-Este repositorio construye **Xen Orchestra HomeLab Edition** (XOA-hl): el servidor completo de código abierto [`xen-orchestra`](https://github.com/vatesfr/xen-orchestra) y la interfaz web XO 5, descargados en un commit original fijo, modificados para laboratorios domésticos y empaquetados para XCP-ng. Cada compilación publica un artefacto como publicación de GitHub:
+Este repositorio construye **Xen Orchestra HomeLab Edition** (XOA-HL): el servidor completo de código abierto [`xen-orchestra`](https://github.com/vatesfr/xen-orchestra) y la interfaz web XO 5, descargados en un commit original fijo, modificados para laboratorios domésticos y empaquetados para XCP-ng. Cada compilación publica un artefacto como publicación de GitHub:
 
 | Artefacto | Contenido |
 |---|---|

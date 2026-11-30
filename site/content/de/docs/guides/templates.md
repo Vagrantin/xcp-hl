@@ -6,7 +6,7 @@ weight: 42
 translationKey: xoa-manual-templates
 aliases: ["/de/docs/xoa-hl/templates/"]
 translationStatus: reviewed
-sourceRevision: sha256:43a862e156a38d77b9a57e94a4e043b4d55b6c9ee7eaf7f4c1154ebded504774
+sourceRevision: sha256:5ab365626ba6fdcf5c59074690eb9f4161198fcfe695b4cbbb23426e74853d47
 glossaryTerms: ["backup", "pool", "sr", "vm"]
 ---
 
@@ -81,7 +81,7 @@ Das Ändern eines Gasts innerhalb einer Vorlage, das Ausmustern oder Löschen vo
 {{< /details >}}
 ## Vorlage vorbereiten, pflegen und außer Betrieb nehmen {#template-lifecycle}
 
-Gilt fÃ¼r: Xen Orchestra 5.113.2 (`e281c536`) in XOA-HL ce40 und ce47. Die Umwandlungs- und Kopiervorgänge von XO generalisieren kein Gastbetriebssystem. Dieses Verfahren unterstützt keinen universellen Befehl zur Generalisierung von Gästen.
+Gilt für: Xen Orchestra 5.113.2 (`e281c536`) in XOA-HL ce40 und ce47. Die Umwandlungs- und Kopiervorgänge von XO generalisieren kein Gastbetriebssystem. Dieses Verfahren unterstützt keinen universellen Befehl zur Generalisierung von Gästen.
 
 1. Erstellen Sie vor der Umwandlung eine isolierte Arbeitskopie und notieren Sie Gastbetriebssystem, Version und Anwendungen. Folgen Sie dem Vorbereitungsverfahren des Betriebssystemherstellers für Hostname, Maschinenidentität, SSH-Hostschlüssel, statische Netzwerkkonfiguration, Zugangsdaten, cloud-init-Zustand sowie Anwendungs- und Lizenzidentitäten. Entfernen Sie private Daten. Beschaffen Sie für Windows zuerst einen betriebssystemspezifischen Sysprep-Plan und ein Windows-Labor; Linux-Ergebnisse können ihn nicht validieren.
 2. Notieren Sie die genauen Befehle zur Gastvorbereitung und das beabsichtigte Verhalten beim ersten Start. Löschen Sie Maschinen-IDs oder Schlüssel nicht blind aus einem laufenden Original. Fahren Sie die vorbereitete Kopie herunter und verwenden Sie die vorhandenen Umwandlungsschritte. Gibt es kein gastspezifisches Verfahren, belassen Sie die Vorlage für reinen Konsolenbetrieb und kennzeichnen Sie sie als **nicht generalisiert**.

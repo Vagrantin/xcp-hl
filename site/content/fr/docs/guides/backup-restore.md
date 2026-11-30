@@ -6,7 +6,7 @@ weight: 30
 translationKey: xoa-manual-backup-restore
 aliases: ["/fr/docs/xoa-hl/backup-restore/"]
 translationStatus: reviewed
-sourceRevision: sha256:1086c300f289c6bf85166266f4e7aac3092d477f4500f32b042493af06b7a089
+sourceRevision: sha256:0acd1e7e391e397d04b996dafa08f53e3be2266751000b6fb9a66328bd125cdf
 glossaryTerms: ["appliance", "backup", "host", "snapshot", "sr", "vm"]
 ---
 
@@ -47,6 +47,8 @@ Dans cette version, les titres de réussite et d’échec de ce test sont invers
 5. Ajoutez une planification. Réglez **Backup retention** sur `2`, choisissez un fuseau horaire explicite comme `Asia/Tokyo` et vérifiez l’aperçu des prochaines exécutions. La rétention est le nombre de sauvegardes conservées pour cette planification, pas un nombre de jours.
 6. Désactivez cette planification dans le tableau avant d’enregistrer la tâche. Vous lancerez cette première sauvegarde à la main. La planification reste désactivée jusqu’à [Tester la planification et la rétention](#backup-schedules).
 7. Enregistrez, puis vérifiez la vue d’ensemble : une seule VM, la bonne destination et une planification désactivée. Gardez les paramètres avancés inchangés pour ce premier test.
+
+{{< screenshot src="guides/backup-new.png" alt="Backup, New : le nom de la tâche, les VM à sauvegarder, les modes de sauvegarde et les planifications" >}}
 
 {{< callout type="warning" >}}
 La rétention peut supprimer d’anciennes sauvegardes lors des exécutions suivantes. Utilisez une destination de laboratoire dédiée, et ne réduisez jamais la rétention d’une tâche de production pour suivre cet exemple. Un snapshot conservé sur le SR de la VM n’est pas une sauvegarde indépendante.

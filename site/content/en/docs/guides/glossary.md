@@ -5,7 +5,7 @@ weight: 95
 translationKey: xoa-manual-glossary
 aliases: ["/docs/xoa-hl/glossary/"]
 translationStatus: source
-sourceRevision: sha256:160fff6767e37d89eea7a6342107c92cc54b4b8ffb3965bb0ddc3b9744d32531
+sourceRevision: sha256:edcba85212edf3e47a2484869a6a444cd8f8446f94bb5194c926c360e941de7e
 glossaryTerms: ["appliance", "backup", "host", "pool", "snapshot", "sr", "vm", "xo-lite"]
 ---
 
@@ -17,4 +17,4 @@ These terms describe the host, the management appliance and your virtual machine
 
 ## Next step
 
-[Back to the manual](/docs/guides/). [Page review status](/docs/guides/translation-status/).
+[Back to the guides](/docs/guides/). [Page review status](/docs/guides/translation-status/).

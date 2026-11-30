@@ -6,7 +6,7 @@ weight: 92
 translationKey: xoa-manual-automation
 aliases: ["/de/docs/xoa-hl/automation/"]
 translationStatus: reviewed
-sourceRevision: sha256:a0936d2e24e06e29a005a24820f0ecf3c24510e6d0f4084ee5afdff49b8ab0c4
+sourceRevision: sha256:6829a058f8e1e02929babca65a7807fc751539799a159aad05d76ed748fb0833
 glossaryTerms: ["appliance", "host", "vm"]
 ---
 
