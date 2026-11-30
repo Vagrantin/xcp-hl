@@ -121,7 +121,7 @@ class TranslationDrift(unittest.TestCase):
         _, problems = inspect(self.site)
         affected = {p['page'] for p in problems}
         expected = {p.name for p in (self.site / 'content/fr/docs/guides').glob('*.md')
-                    if 'vm' in json.loads(read_page(p)[0]['glossaryTerms'])}
+                    if 'vm' in json.loads(read_page(p)[0].get('glossaryTerms', '[]'))}
         self.assertEqual(affected, expected)
         self.assertTrue(all(p['locale'] == 'fr' for p in problems))
 

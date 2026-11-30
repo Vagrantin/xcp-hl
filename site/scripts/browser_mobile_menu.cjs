@@ -19,7 +19,13 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core')
           await page.locator('.hextra-hamburger-menu').click();
           const sidebar = page.locator('.hextra-sidebar-container');
           assert.equal(await sidebar.getAttribute('aria-hidden'), 'false');
-          // Each shortcut must own one tree, not also recur under Documentation.
+          // Guides lives under Documentation; open that branch when it starts closed.
+          const docs = sidebar.locator(`a[href="/${lang}docs/"]:visible`).first().locator('xpath=../..');
+          const docsToggle = docs.locator(':scope > .hextra-sidebar-item button');
+          if (await docsToggle.count() && await docsToggle.getAttribute('aria-expanded') === 'false') {
+            await docsToggle.scrollIntoViewIfNeeded();
+            await docsToggle.click();
+          }
           const entry = sidebar.locator(`a[href="${manual}"]:visible`);
           assert.equal(await entry.count(), 1, `${code} ${width}px ${route}: duplicate manual`);
           assert.equal(await sidebar.locator(`a[href="${release}"]:visible`).count(), 1,
@@ -57,12 +63,12 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core')
           assert.equal(await page.locator('main h1').count(), 1);
         }
       }
-      // Desktop keeps both its navbar shortcut and its hierarchical sidebar.
+      // Desktop reaches Guides through the Documentation navbar entry and the sidebar.
       await page.setViewportSize({width: 1440, height: 1000});
       await page.goto(`http://127.0.0.1:8766/${lang}docs/guides/first-login/`, {waitUntil: 'networkidle'});
-      assert.equal(await page.locator(`nav a[href="${manual}"]:visible`).count(), 1);
+      assert(await page.locator(`a[href="/${lang}docs/"]:visible`).count() >= 1, "Documentation link missing");
       assert.equal(await page.locator(`.hextra-sidebar-container a[href="${manual}"]:visible`).count(), 1);
-      console.log(`PASS: ${code} mobile menu: one expandable manual, unique release matrix, chapter navigation and desktop links`);
+      console.log(`PASS: ${code} mobile menu: one expandable Guides section, unique release matrix, chapter navigation and desktop links`);
     }
   } finally {
     await browser.close();

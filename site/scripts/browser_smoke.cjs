@@ -17,11 +17,11 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core')
     assert.equal(await page.locator('html').getAttribute('lang'),code);
     assert.equal(await page.locator('.translation-draft-notice').count(), 0, 'reviewed locale must not show a draft notice');
     assert(await page.locator('a[href$=".iso"]').count()>0);
-    assert(await page.locator(`a[href="/${lang}docs/guides/"]`).count()>0, 'manual entry missing');
+    assert(await page.locator(`a[href="/${lang}docs/guides/"]`).count()>0, 'guides entry missing');
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
     await page.screenshot({path:`browser-evidence/home-${code}.png`,fullPage:true});
     await page.goto(`http://127.0.0.1:8766/${lang}docs/start/`,{waitUntil:'networkidle'});
-    assert.equal(await page.locator('figure.screenshot').count(),11);
+    assert.equal(await page.locator('figure.screenshot').count(),13);
     assert.equal(await page.locator('svg[aria-labelledby="arch-title arch-desc"]').count(),1);
     const pictures=page.locator('figure.screenshot img');
     for(let i=0;i<await pictures.count();i++) {
