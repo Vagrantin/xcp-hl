@@ -36,7 +36,6 @@ isoSignature: "Checksum signature"
 isoPublicKey: "Public signing key"
 
 # XOA-HL manual and generated tables.
-xoaManualMenu: "XOA-HL manual"
 xoaTerm: "Term"
 xoaDefinition: "Definition"
 xoaPage: "Page"

@@ -80,7 +80,7 @@ Run your first host update on a lab pool you can rebuild, not on a pool you depe
 3. When the task ends, compare with your notes, using the separate console and the refreshed XOA-HL inventory: installed versions, remaining patches, host reachability, enabled and power state, management network and SR attachments. If the task failed or the connection did not come back, keep the logs and the actual package state. A partial update needs the host owner's recovery or rebuild plan: do not assume it was rolled back.
 4. If the UI says a reboot is required, plan a **separate**, approved reboot while the pool is empty. Check that no VM or backup task has appeared, then select **Reboot to apply updates** once on the host's Patches tab. Do not accept any prompt to force the reboot or bypass a blocked suspend, a backup or a version check. Wait for the host on the separate console, then check the XOA-HL connection, packages, reboot indication, network and SRs again. If the button or task behaves unexpectedly, stop and record it. Do not force a second reboot.
 
-**Check:** the host is reachable, its packages match the expected versions, no patches remain and no reboot is pending. Keep the package lists from before and after, the task and console output, any exact error, the reboot decision and the final connectivity. Interrupted installs, recovery and availability in a production or multi-host pool are not covered here. [Host maintenance and evacuation](/docs/xoa-hl/hosts-pools/#host-maintenance-mode) is a separate task with a running test VM; the patch button does not do it.
+**Check:** the host is reachable, its packages match the expected versions, no patches remain and no reboot is pending. Keep the package lists from before and after, the task and console output, any exact error, the reboot decision and the final connectivity. Interrupted installs, recovery and availability in a production or multi-host pool are not covered here. [Host maintenance and evacuation](/docs/guides/hosts-pools/#host-maintenance-mode) is a separate task with a running test VM; the patch button does not do it.
 
 ### From the command line
 
@@ -312,7 +312,7 @@ Older packages may be listed by the currently enabled repositories:
 dnf --showduplicates list xoa-hl
 ```
 
-Availability changes over time. For `v5.113.2_e281c536-ce40`, package downgrade and cross-version configuration recovery have not been validated as appliance recovery procedures. A downgrade does not reverse base-OS updates or restore XO data and operator files. Prepare an export and an isolated recovery test using the [configuration guide](/docs/xoa-hl/configuration-backup/) before planning a rollback.
+Availability changes over time. For `v5.113.2_e281c536-ce40`, package downgrade and cross-version configuration recovery have not been validated as appliance recovery procedures. A downgrade does not reverse base-OS updates or restore XO data and operator files. Prepare an export and an isolated recovery test using the [configuration guide](/docs/guides/configuration-backup/) before planning a rollback.
 
 ## Verification and trust
 

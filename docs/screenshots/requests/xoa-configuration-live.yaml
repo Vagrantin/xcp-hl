@@ -1,5 +1,5 @@
 id: xoa-configuration-live
-docPage: site/content/en/docs/xoa-hl/configuration.md
+docPage: site/content/en/docs/guides/configuration.md
 target: xoa
 mode: live
 locales: [en, fr, ja]

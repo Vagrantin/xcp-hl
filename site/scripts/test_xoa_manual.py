@@ -19,7 +19,7 @@ class TranslationDrift(unittest.TestCase):
         shutil.copytree(SITE / 'data', self.site / 'data')
         # Start every case from unreviewed drafts, whatever the real review state is.
         for lang in TRANSLATIONS:
-            for page in (self.site / 'content' / lang / 'docs/xoa-hl').glob('*.md'):
+            for page in (self.site / 'content' / lang / 'docs/guides').glob('*.md'):
                 page.write_text(page.read_text().replace('translationStatus: reviewed', 'translationStatus: draft'))
         (self.site / 'data/xoa_manual_reviews.json').write_text('{"schemaVersion": 1, "reviews": {}}\n')
 
@@ -32,19 +32,19 @@ class TranslationDrift(unittest.TestCase):
             collect(self.site, require_reviewed=True)
 
     def test_english_meaning_change_blocks_old_source_revisions(self):
-        page = self.site / 'content/en/docs/xoa-hl/_index.md'
+        page = self.site / 'content/en/docs/guides/_index.md'
         page.write_text(page.read_text() + '\nA new prerequisite.\n')
         with self.assertRaisesRegex(ValueError, 'stale'):
             collect(self.site)
 
     def test_unknown_term_cannot_silently_drop_from_glossary(self):
-        page = self.site / 'content/en/docs/xoa-hl/_index.md'
+        page = self.site / 'content/en/docs/guides/_index.md'
         page.write_text(page.read_text().replace('"appliance"', '"missing-term"'))
         with self.assertRaisesRegex(ValueError, 'unknown controlled glossary term'):
             collect(self.site)
 
     def test_backup_tutorial_is_required_and_translation_drift_blocks_publication(self):
-        page = self.site / 'content/en/docs/xoa-hl/backup-restore.md'
+        page = self.site / 'content/en/docs/guides/backup-restore.md'
         original = page.read_text()
         page.write_text(original + '\nA new restore prerequisite.\n')
         with self.assertRaisesRegex(ValueError, 'stale'):
@@ -62,10 +62,10 @@ class TranslationDrift(unittest.TestCase):
         self.assertNotEqual(first, source_revision('A task.\n', ['vm'], changed))
 
     def test_missing_locale_and_required_page_fail_closed(self):
-        (self.site / 'content/ja/docs/xoa-hl/glossary.md').unlink()
+        (self.site / 'content/ja/docs/guides/glossary.md').unlink()
         with self.assertRaises(FileNotFoundError):
             collect(self.site)
-        (self.site / 'content/en/docs/xoa-hl/_index.md').unlink()
+        (self.site / 'content/en/docs/guides/_index.md').unlink()
         with self.assertRaisesRegex(ValueError, 'missing required'):
             collect(self.site)
 
@@ -83,22 +83,22 @@ class TranslationDrift(unittest.TestCase):
                     'reviewedAt': '2026-10-11',
                     'reviewUrl': 'https://github.com/example/fixture/pull/1#pullrequestreview-1',
                 }
-            for page in (self.site / 'content' / lang / 'docs/xoa-hl').rglob('*.md'):
+            for page in (self.site / 'content' / lang / 'docs/guides').rglob('*.md'):
                 page.write_text(page.read_text().replace('translationStatus: draft', 'translationStatus: reviewed'))
         (self.site / 'data/xoa_manual_reviews.json').write_text(json.dumps({'schemaVersion': 1, 'reviews': reviews}))
 
     def test_reviewed_status_cannot_be_claimed_without_a_record(self):
-        page = self.site / 'content/fr/docs/xoa-hl/_index.md'
+        page = self.site / 'content/fr/docs/guides/_index.md'
         page.write_text(page.read_text().replace('translationStatus: draft', 'translationStatus: reviewed'))
         rows, problems = inspect(self.site)
-        self.assertEqual(next(r['status'] for r in rows['fr'] if r['path'] == 'docs/xoa-hl/'), 'draft')
+        self.assertEqual(next(r['status'] for r in rows['fr'] if r['path'] == 'docs/guides/'), 'draft')
         self.assertTrue(any('missing human review record' in p['reason'] for p in problems))
         with self.assertRaisesRegex(ValueError, 'missing human review record'):
             collect(self.site)
-        english = self.site / 'content/en/docs/xoa-hl/_index.md'
+        english = self.site / 'content/en/docs/guides/_index.md'
         english.write_text(english.read_text() + '\nChanged source meaning.\n')
         rows, _ = inspect(self.site)
-        self.assertEqual(next(r['status'] for r in rows['fr'] if r['path'] == 'docs/xoa-hl/'), 'stale')
+        self.assertEqual(next(r['status'] for r in rows['fr'] if r['path'] == 'docs/guides/'), 'stale')
 
     def test_current_review_records_allow_reviewed_publication(self):
         self.review_all()
@@ -107,7 +107,7 @@ class TranslationDrift(unittest.TestCase):
 
     def test_translated_meaning_change_invalidates_human_review(self):
         self.review_all()
-        page = self.site / 'content/fr/docs/xoa-hl/automation.md'
+        page = self.site / 'content/fr/docs/guides/automation.md'
         page.write_text(page.read_text() + '\nUne nouvelle instruction.\n')
         with self.assertRaisesRegex(ValueError, 'different translated body/glossary revision'):
             collect(self.site)
@@ -120,14 +120,14 @@ class TranslationDrift(unittest.TestCase):
         path.write_text(json.dumps(glossary))
         _, problems = inspect(self.site)
         affected = {p['page'] for p in problems}
-        expected = {p.name for p in (self.site / 'content/fr/docs/xoa-hl').glob('*.md')
+        expected = {p.name for p in (self.site / 'content/fr/docs/guides').glob('*.md')
                     if 'vm' in json.loads(read_page(p)[0]['glossaryTerms'])}
         self.assertEqual(affected, expected)
         self.assertTrue(all(p['locale'] == 'fr' for p in problems))
 
     def test_english_drift_reports_every_affected_locale_and_page(self):
         for name in ('automation.md', 'configuration.md'):
-            page = self.site / 'content/en/docs/xoa-hl' / name
+            page = self.site / 'content/en/docs/guides' / name
             page.write_text(page.read_text() + '\nA changed instruction.\n')
         rows, problems = inspect(self.site)
         self.assertEqual(len(problems), 2 * len(LANGS))
@@ -141,7 +141,7 @@ class TranslationDrift(unittest.TestCase):
                 self.review_all()
                 path = self.site / 'data/xoa_manual_reviews.json'
                 data = json.loads(path.read_text())
-                key = read_page(self.site / 'content/en/docs/xoa-hl/_index.md')[0]['translationKey']
+                key = read_page(self.site / 'content/en/docs/guides/_index.md')[0]['translationKey']
                 data['reviews'][key]['fr'].pop(field)
                 path.write_text(json.dumps(data))
                 with self.assertRaisesRegex(ValueError, field):

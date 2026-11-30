@@ -1,0 +1,76 @@
+id: docs-guides-ui
+docPage: site/content/en/docs/guides/_index.md
+target: xoa
+mode: live
+locales: [en]
+authenticate: true
+fixture: beginner
+steps:
+  - goto: /#/home?t=VM
+  - waitFor: {text: '{{vmName}}'}
+  - screenshot: {name: guide-home-vms}
+  - goto: /#/settings/servers
+  - waitFor: {selector: '#form-add-server'}
+  - waitFor: {text: '{{serverLabel}}'}
+  - screenshot: {name: guide-settings-servers}
+  - goto: /#/user
+  - waitFor: {selector: 'form#changePassword'}
+  - waitFor: {selector: 'select.form-control', value: en}
+  - screenshot: {name: guide-user-settings}
+  - goto: /#/about
+  - waitFor: {selector: '.page-header'}
+  - waitFor: {selector: h4, textSuffix: ': {{appVersion}}'}
+  - screenshot: {name: guide-about}
+  - goto: /#/srs/{{isoSrUuid}}/disks
+  - waitFor: {text: '{{isoName}}'}
+  - waitFor: {selector: 'table tbody tr'}
+  - mask: {selector: 'pre.text-muted'}
+  - screenshot: {name: guide-iso-library}
+  - goto: /#/vms/new?pool={{poolUuid}}&template={{poolUuid}}-{{templateUuid}}
+  - waitFor: {selector: 'form#vmCreation'}
+  - waitFor: {selector: '.Select-value-label', textSuffix: '{{templateName}} - {{poolName}}'}
+  - screenshot: {name: guide-new-vm, viewport: {width: 1920, height: 2200}, element: {selector: 'form#vmCreation'}}
+  - goto: /#/vms/{{vmUuid}}/general
+  - waitFor: {text: '{{vmName}}'}
+  - waitFor: {selector: '.page-header a[href$="/vms/{{vmUuid}}/console"]'}
+  - mask: {selector: 'pre.text-muted'}
+  - mask: {text: 'Docs lab fixture (jenkins-infra#91): Debian 12 cloud image; installer ISO ejected.'}
+  - screenshot: {name: guide-vm-general}
+  - goto: /#/vms/{{vmUuid}}/console
+  - waitFor: {selector: canvas, renderedCanvas: true}
+  - waitFor: {text: '{{vmName}}'}
+  - mask: {selector: 'pre.text-muted'}
+  - mask: {text: 'Docs lab fixture (jenkins-infra#91): Debian 12 cloud image; installer ISO ejected.'}
+  - screenshot: {name: guide-vm-console, viewport: {width: 1920, height: 1280}, fullPage: true}
+  - goto: /#/vms/{{vmUuid}}/disks
+  - waitFor: {text: '{{vmName}}'}
+  - waitFor: {selector: 'table tbody tr'}
+  - mask: {selector: 'pre.text-muted'}
+  - mask: {text: 'Docs lab fixture (jenkins-infra#91): Debian 12 cloud image; installer ISO ejected.'}
+  - screenshot: {name: guide-vm-disks}
+  - goto: /#/pools/{{poolUuid}}/general
+  - waitFor: {text: '{{poolName}}'}
+  - waitFor: {selector: '.page-header + div a[href$="/hosts/{{hostUuid}}"]'}
+  - mask: {selector: 'pre.text-muted'}
+  - screenshot: {name: guide-pool-general}
+  - goto: /#/backup/new/vms
+  - waitFor: {selector: '[data-mode="backupMode"]'}
+  - waitFor: {selector: '[data-mode="crMode"]'}
+  - screenshot: {name: guide-backup-new}
+  - goto: /#/settings/users
+  - waitFor: {selector: '#newUserForm'}
+  - waitFor: {selector: 'table tbody tr'}
+  - screenshot: {name: guide-settings-users}
+  - goto: /#/settings/acls
+  - waitFor: {selector: '.page-header + div form .Select'}
+  - screenshot: {name: guide-settings-acls}
+  - goto: /#/settings/config
+  - waitFor: {selector: '#import-form'}
+  - screenshot: {name: guide-settings-config}
+  - goto: /#/import/vm
+  - waitFor: {selector: 'form#import-form'}
+  - screenshot: {name: guide-import-vm}
+  - goto: /#/settings/xoa-hl-updates
+  - waitFor: {selector: 'select:has(option[value="manual"])', value: manual}
+  - waitFor: {selector: 'input[type="time"]'}
+  - screenshot: {name: guide-xoa-hl-updates}

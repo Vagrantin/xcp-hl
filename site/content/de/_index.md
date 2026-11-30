@@ -24,7 +24,6 @@ translationKey: home
 <div class="hero-actions hx:mb-6">
 {{< latest-iso-download text="ISO herunterladen" shaText="SHA256-Prüfsumme" >}}
 {{< hextra/hero-button text="Dokumentation lesen" link="docs" style="background: transparent; border: 1px solid rgba(125,125,125,.4); color: inherit;" >}}
-{{< hextra/hero-button text="XOA-HL-Handbuch" link="docs/xoa-hl/" style="background: transparent; border: 1px solid rgba(125,125,125,.4); color: inherit;" >}}
 </div>
 
 {{< callout type="warning" >}}

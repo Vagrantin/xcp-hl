@@ -31,8 +31,8 @@ hardcoded assumption about the domain or project subpath.
 - Initial scope is the latest reviewed released appliance. Every procedural
   chapter states its tested application/image/package identities. Historical
   sources can be preserved by Git tags; parallel versioned URL trees are deferred.
-- Canonical manual routes are `docs/xoa-hl/`, `fr/docs/xoa-hl/` and
-  `ja/docs/xoa-hl/`, relative to the deployment base URL.
+- Canonical manual routes are `docs/guides/`, `fr/docs/guides/` and
+  `ja/docs/guides/`, relative to the deployment base URL.
 - Use English as the editorial source, with French and Japanese written in
   common virtualization terminology. Preserve literal commands and identifiers.
 - Keep FlexSearch. D7 tests ranked results for Japanese and accented French
@@ -111,20 +111,20 @@ language.
 | Host/appliance updates | `content/*/docs/guides/updates.md` | Existing guide; localized anchors preserved |
 | Release identities | `content/*/docs/reference/release-matrix.md` and `docs/_data/` | Records shipped components, not proven compatibility |
 | Component/build architecture | `content/*/docs/components/` | Existing contributor material |
-| Manual entry, glossary, status | `content/*/docs/xoa-hl/` | Foundation delivered; current FR/JA text reviewed in #271 |
-| First login, VM and full NFS backup/isolated restore | `content/*/docs/xoa-hl/{first-login,create-vm,backup-restore}.md` | Source-reviewed preview in EN/FR/JA; lab acceptance pending |
-| Daily administration/protection | `content/*/docs/xoa-hl/{vm-operations,storage-networks,hosts-pools,permissions}.md` | Source-reviewed EN/FR/JA preview; full D0 feature inventory and D3 lab acceptance pending |
-| CPU/memory changes and destructive VM removal | `content/*/docs/xoa-hl/vm-operations.md` | VM03/VM11 source-reviewed stopped-test-VM previews; ordered limits, restart/force handling and partial-cleanup boundaries; lab/language acceptance pending |
-| Same-pool full VM copy | `content/*/docs/xoa-hl/vm-operations.md#full-copy` | VM07 source-reviewed stopped-VM pilot; explicit Full copy/SR/name choice, distinct VM/VDI identities, inherited VIF removal, checksum and incomplete-copy checks; lab/language acceptance pending |
-| Same-pool VM migration and halted XVA transfer | `content/*/docs/xoa-hl/vm-transfer.md` | VM08/VM10 source-reviewed previews from merged #221; guest continuity, import isolation and failed-transfer lab acceptance pending |
-| NFS ISO library connection and rescan | `content/*/docs/xoa-hl/storage-networks.md` | SN02 source-reviewed dedicated-export pilot; host access/media readback, provisioning and upload acceptance pending |
-| Tagged guest VLAN on dedicated spare uplinks | `content/*/docs/xoa-hl/storage-networks.md#host-vlan-network` | SN04 source-reviewed disposable-pool pilot; explicit master PIF/VLAN/MTU, per-host attachment/carrier and guest checks; installed topology/traffic/recovery and human review pending |
-| Maintenance, configuration export and troubleshooting | `content/*/docs/xoa-hl/{maintenance,configuration-backup,troubleshooting}.md` | Source-reviewed preview; recovery/rollback and interruptions require lab acceptance (D4 #199) |
-| Concepts, configuration and automation reference | `content/*/docs/xoa-hl/{concepts,configuration,automation}.md` | Source-reviewed EN/FR/JA preview and pinned CLI fixture; real-appliance acceptance pending (D5 #200) |
-| Local-account OTP sign-in and removal | `content/*/docs/xoa-hl/sign-in-otp.md` | SE04 source-reviewed preview; all valid tokens bypass OTP; enrollment, removal/recovery and installed UI acceptance pending |
-| Local groups and additive ACLs | `content/*/docs/xoa-hl/permissions.md` | SE01 source-reviewed Viewer/membership/revocation pilot; independent member/nonmember and partial-write acceptance pending |
-| Read-only host statistics | `content/*/docs/xoa-hl/hosts-pools.md#host-statistics` | HP04 source-reviewed ranges/CPU/memory/PIF/load pilot; averages, sums, sample freshness and missing-data limits; installed accuracy, alerts/capacity and human language acceptance pending |
-| Scheduled full NFS backup and retention | `content/*/docs/xoa-hl/backup-restore.md#backup-schedules` | BK03 source-reviewed supervised schedule/retention-2/disable/restore pilot; partial-save/pruning and clock boundaries; lab, production policy and human language acceptance pending; French remote-test heading bug tracked in xoa-hl #38 |
+| Manual entry, glossary, status | `content/*/docs/guides/` | Foundation delivered; current FR/JA text reviewed in #271 |
+| First login, VM and full NFS backup/isolated restore | `content/*/docs/guides/{first-login,create-vm,backup-restore}.md` | Source-reviewed preview in EN/FR/JA; lab acceptance pending |
+| Daily administration/protection | `content/*/docs/guides/{vm-operations,storage-networks,hosts-pools,permissions}.md` | Source-reviewed EN/FR/JA preview; full D0 feature inventory and D3 lab acceptance pending |
+| CPU/memory changes and destructive VM removal | `content/*/docs/guides/vm-operations.md` | VM03/VM11 source-reviewed stopped-test-VM previews; ordered limits, restart/force handling and partial-cleanup boundaries; lab/language acceptance pending |
+| Same-pool full VM copy | `content/*/docs/guides/vm-operations.md#full-copy` | VM07 source-reviewed stopped-VM pilot; explicit Full copy/SR/name choice, distinct VM/VDI identities, inherited VIF removal, checksum and incomplete-copy checks; lab/language acceptance pending |
+| Same-pool VM migration and halted XVA transfer | `content/*/docs/guides/vm-transfer.md` | VM08/VM10 source-reviewed previews from merged #221; guest continuity, import isolation and failed-transfer lab acceptance pending |
+| NFS ISO library connection and rescan | `content/*/docs/guides/storage-networks.md` | SN02 source-reviewed dedicated-export pilot; host access/media readback, provisioning and upload acceptance pending |
+| Tagged guest VLAN on dedicated spare uplinks | `content/*/docs/guides/storage-networks.md#host-vlan-network` | SN04 source-reviewed disposable-pool pilot; explicit master PIF/VLAN/MTU, per-host attachment/carrier and guest checks; installed topology/traffic/recovery and human review pending |
+| Maintenance, configuration export and troubleshooting | `content/*/docs/guides/{maintenance,configuration-backup,troubleshooting}.md` | Source-reviewed preview; recovery/rollback and interruptions require lab acceptance (D4 #199) |
+| Concepts, configuration and automation reference | `content/*/docs/guides/{concepts,configuration,automation}.md` | Source-reviewed EN/FR/JA preview and pinned CLI fixture; real-appliance acceptance pending (D5 #200) |
+| Local-account OTP sign-in and removal | `content/*/docs/guides/sign-in-otp.md` | SE04 source-reviewed preview; all valid tokens bypass OTP; enrollment, removal/recovery and installed UI acceptance pending |
+| Local groups and additive ACLs | `content/*/docs/guides/permissions.md` | SE01 source-reviewed Viewer/membership/revocation pilot; independent member/nonmember and partial-write acceptance pending |
+| Read-only host statistics | `content/*/docs/guides/hosts-pools.md#host-statistics` | HP04 source-reviewed ranges/CPU/memory/PIF/load pilot; averages, sums, sample freshness and missing-data limits; installed accuracy, alerts/capacity and human language acceptance pending |
+| Scheduled full NFS backup and retention | `content/*/docs/guides/backup-restore.md#backup-schedules` | BK03 source-reviewed supervised schedule/retention-2/disable/restore pilot; partial-save/pruning and clock boundaries; lab, production policy and human language acceptance pending; French remote-test heading bug tracked in xoa-hl #38 |
 | Full translation review and UI glossary reuse | D6 #201 | Revision-bound review gate/export, UI workflow consumer and current 40-page FR/JA approval delivered; standing ownership and full UI catalog review pending |
 | Ranked task search and deployed usability | D7 #202 | Browser/Lighthouse, keyboard and enlarged-layout checks; human usability and appliance acceptance pending |
 
