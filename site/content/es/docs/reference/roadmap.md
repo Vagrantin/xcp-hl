@@ -25,7 +25,7 @@ Las prioridades siguen las etiquetas P1 / P2 / P3 de cada incidencia y pueden ca
 
 ## Planificado (P2) {#planned-p2}
 
-- Update the XOA-hl UI to show that a reboot is required ([#102](https://github.com/Vagrantin/xcp-hl/issues/102)) · `xoa-hl`
+- Update the XOA-HL UI to show that a reboot is required ([#102](https://github.com/Vagrantin/xcp-hl/issues/102)) · `xoa-hl`
 - goose step 2: choose the integration path into XOA-HL (goosed, ACP, or embedded) ([#83](https://github.com/Vagrantin/xcp-hl/issues/83)) · `xoa-hl`
 - goose step 1: headless goose with llama.cpp and mock MCP extensions ([#82](https://github.com/Vagrantin/xcp-hl/issues/82)) · `xoa-hl`
 - Model bake-off for natural language VM creation: SLMs against up-to-8B models ([#81](https://github.com/Vagrantin/xcp-hl/issues/81)) · `xoa-hl`
@@ -68,7 +68,7 @@ Las prioridades siguen las etiquetas P1 / P2 / P3 de cada incidencia y pueden ca
 - Refactoring doc ([#60](https://github.com/Vagrantin/xcp-hl/issues/60)) · `xcp-hl`
 - investigate forking ([#54](https://github.com/Vagrantin/xcp-hl/issues/54)) · `xoa-hl`, `xolite-ce`, `xcp-hl`
 - identify backend/frontend code ([#53](https://github.com/Vagrantin/xcp-hl/issues/53)) · `xoa-hl`, `xolite-ce`, `build-xoa-hl-vm`, `build-xoa-hl`, `xoa-deploy-patcher`
-- XOA-hl-vm build triggers even if XOA-HL build is in progress ([#48](https://github.com/Vagrantin/xcp-hl/issues/48)) · `build-xoa-hl-vm`, `build-xoa-hl`
+- XOA-HL-vm build triggers even if XOA-HL build is in progress ([#48](https://github.com/Vagrantin/xcp-hl/issues/48)) · `build-xoa-hl-vm`, `build-xoa-hl`
 
 ## Todavía sin incidencia de seguimiento {#not-yet-tracked-in-an-issue}
 
@@ -91,11 +91,11 @@ Proporcionar un ejemplo `answerfile.xml` para despliegues HL totalmente desatend
 | Elemento | Publicado |
 |---|---|
 | Almacenamiento ISO predeterminado: partición de 20 GB reservada al instalar y registrada como SR de ISO en el primer arranque ([#2](https://github.com/Vagrantin/xcp-hl/issues/2), [#46](https://github.com/Vagrantin/xcp-hl/issues/46)) | Sep 2026 |
-| Edición XOA-hl: eliminados los menús sujetos a licencia y el aviso de ausencia de soporte; imagen construida desde el código fuente y seleccionable para despliegue en XO Lite ([#1](https://github.com/Vagrantin/xcp-hl/issues/1), [#6](https://github.com/Vagrantin/xcp-hl/issues/6)) | Jul 2026 |
+| Edición XOA-HL: eliminados los menús sujetos a licencia y el aviso de ausencia de soporte; imagen construida desde el código fuente y seleccionable para despliegue en XO Lite ([#1](https://github.com/Vagrantin/xcp-hl/issues/1), [#6](https://github.com/Vagrantin/xcp-hl/issues/6)) | Jul 2026 |
 | Versionado y notas de publicación automáticos para los RPM y la ISO ([#4](https://github.com/Vagrantin/xcp-hl/issues/4)) | Jul 2026 |
 | Sitio de documentación publicado automáticamente en cada push mediante CI de GitHub Pages ([#5](https://github.com/Vagrantin/xcp-hl/issues/5)) | Jun 2026 |
 | Modelo de firma GPG: clave maestra sin conexión y subclaves RPM/ISO, clave pública en keys.openpgp.org ([#3](https://github.com/Vagrantin/xcp-hl/issues/3)) | May 2026 |
-| Primeras compilaciones del appliance XOA-hl modificado (`xoa-hl` + `build-xoa-hl`) | Jul 2026 |
+| Primeras compilaciones del appliance XOA-HL modificado (`xoa-hl` + `build-xoa-hl`) | Jul 2026 |
 | Demonio de orquestación de compilaciones diarias (`buildorchestration`) | Jul 2026 |
 | Fijación de la versión original de xo-lite (`UPSTREAM_TAG`) | Jul 2026 |
 | Parche inicial de XO Lite (endpoint de despliegue comunitario) | v8.3-ce Abr 2026 |

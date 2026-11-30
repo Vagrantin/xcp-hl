@@ -5,10 +5,10 @@ translationKey: updates
 aliases: ["/fr/updates.html"]
 ---
 
-XCP-hl et XOA-hl se mettent tous deux à jour en place, à partir de paquets
+XCP-hl et XOA-HL se mettent tous deux à jour en place, à partir de paquets
 signés, sans réinstallation pour les mises à jour courantes. L'hôte (XCP-hl) se met à jour
 depuis l'onglet **Patches** de Xen Orchestra, comme XCP-ng standard.
-L'appliance (XOA-hl) se met à jour depuis sa propre page de réglages
+L'appliance (XOA-HL) se met à jour depuis sa propre page de réglages
 **XOA-HL Updates**.
 {class="lead"}
 
@@ -85,7 +85,7 @@ Faites votre première mise à jour d’hôte sur un pool de laboratoire que vou
 3. Quand la tâche se termine, comparez avec vos notes, depuis la console séparée et l’inventaire XOA-HL actualisé : versions installées, correctifs restants, accès à l’hôte, état d’activation et d’alimentation, réseau de gestion et attachements des SR. Si la tâche a échoué ou si la connexion n’est pas revenue, conservez les journaux et l’état réel des paquets. Une mise à jour partielle demande le plan de récupération ou de réinstallation du responsable de l’hôte : ne supposez pas qu’elle a été annulée.
 4. Si l’interface indique qu’un redémarrage est requis, prévoyez un redémarrage **distinct** et approuvé pendant que le pool est vide. Vérifiez qu’aucune VM ni tâche de sauvegarde n’est apparue, puis choisissez une seule fois **Redémarrer pour appliquer les mises à jour** dans l’onglet Patches de l’hôte. N’acceptez aucune proposition de forcer le redémarrage ou de contourner une suspension bloquée, une sauvegarde ou une vérification de version. Attendez le retour de l’hôte sur la console séparée, puis vérifiez de nouveau la connexion XOA-HL, les paquets, l’indication de redémarrage, le réseau et les SR. Si le bouton ou la tâche se comporte de façon inattendue, arrêtez-vous et notez-le. Ne forcez pas un second redémarrage.
 
-**Vérification :** l’hôte est joignable, ses paquets ont les versions attendues, aucun correctif ne reste et aucun redémarrage n’est en attente. Conservez les listes de paquets d’avant et d’après, les sorties de la tâche et de la console, les erreurs exactes, la décision de redémarrage et la connectivité finale. Les installations interrompues, la récupération et la disponibilité d’un pool de production ou à plusieurs hôtes ne sont pas traitées ici. La [maintenance avec évacuation des VM](/docs/xoa-hl/hosts-pools/#host-maintenance-mode) est une tâche distincte, avec une VM de test en marche ; le bouton des correctifs ne l’effectue pas.
+**Vérification :** l’hôte est joignable, ses paquets ont les versions attendues, aucun correctif ne reste et aucun redémarrage n’est en attente. Conservez les listes de paquets d’avant et d’après, les sorties de la tâche et de la console, les erreurs exactes, la décision de redémarrage et la connectivité finale. Les installations interrompues, la récupération et la disponibilité d’un pool de production ou à plusieurs hôtes ne sont pas traitées ici. La [maintenance avec évacuation des VM](/docs/guides/hosts-pools/#host-maintenance-mode) est une tâche distincte, avec une VM de test en marche ; le bouton des correctifs ne l’effectue pas.
 
 ### En ligne de commande
 
@@ -101,7 +101,7 @@ yum update                         # tout, comme l'onglet Patches
 ### Fonctionnement
 
 XCP-ng fournit un greffon XAPI, `updater.py`, auquel Xen Orchestra demande
-la liste des mises à jour disponibles. XOA-hl est modifié pour inclure les
+la liste des mises à jour disponibles. XOA-HL est modifié pour inclure les
 dépôts XCP-hl dans cette demande : c'est pourquoi les paquets XCP-hl
 apparaissent à côté de ceux de XCP-ng standard.
 
@@ -159,11 +159,11 @@ yum --showduplicates list xo-lite-ce
 yum downgrade xo-lite-ce-<version>
 ```
 
-## Mettre à jour XOA-hl (l’interface d’administration) {#mettre-à-jour-xoa-hl-lappliance}
+## Mettre à jour XOA-HL (l’interface d’administration) {#mettre-à-jour-xoa-hl-lappliance}
 
 ### Dans Xen Orchestra
 
-1. **Ouvrir la page de mise à jour.** Dans l'interface web de XOA-hl, allez
+1. **Ouvrir la page de mise à jour.** Dans l'interface web de XOA-HL, allez
    dans `Settings > XOA-HL Updates`. Elle affiche la version installée. Tant
    qu'aucune vérification n'a été lancée, le statut indique *Update status
    unknown*.
@@ -331,11 +331,11 @@ Les dépôts actuellement activés peuvent proposer des paquets plus anciens :
 dnf --showduplicates list xoa-hl
 ```
 
-La disponibilité évolue. Pour `v5.113.2_e281c536-ce40`, la rétrogradation de paquet et la récupération de configuration entre versions ne sont pas validées comme procédures de récupération de l’appliance. Une rétrogradation n’annule pas les mises à jour du système de base et ne restaure ni les données XO ni vos fichiers. Préparez un export et un test isolé avec le [guide de configuration](/docs/xoa-hl/configuration-backup/) avant de prévoir un retour arrière.
+La disponibilité évolue. Pour `v5.113.2_e281c536-ce40`, la rétrogradation de paquet et la récupération de configuration entre versions ne sont pas validées comme procédures de récupération de l’appliance. Une rétrogradation n’annule pas les mises à jour du système de base et ne restaure ni les données XO ni vos fichiers. Préparez un export et un test isolé avec le [guide de configuration](/docs/guides/configuration-backup/) avant de prévoir un retour arrière.
 
 ## Vérification et confiance
 
-Les paquets et les métadonnées des dépôts de XCP-hl comme de XOA-hl sont
+Les paquets et les métadonnées des dépôts de XCP-hl comme de XOA-HL sont
 signés avec la clé GPG XCP-hl. La configuration côté client définit
 `repo_gpgcheck=1` avec `gpgcheck=0`.
 

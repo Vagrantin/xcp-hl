@@ -13,7 +13,7 @@
       "definition": "管理ソフトウェアと OS を含む仮想マシンです。ハイパーバイザーホストとは別のアドレスを使用します。"
     },
     "es": {
-      "label": "Dispositivo virtual (appliance)",
+      "label": "Appliance (dispositivo virtual)",
       "definition": "Una máquina virtual que contiene el software de gestión y su sistema operativo. Su dirección es distinta de la del host del hipervisor."
     },
     "de": {
@@ -168,7 +168,7 @@
     },
     "es": {
       "label": "XO Lite",
-      "definition": "La interfaz de gestión que sirve el host. Es distinta de Xen Orchestra, que se ejecuta en la appliance XOA-HL."
+      "definition": "La interfaz de gestión que sirve el host. Es distinta de Xen Orchestra, que se ejecuta en el appliance XOA-HL."
     },
     "de": {
       "label": "XO Lite",

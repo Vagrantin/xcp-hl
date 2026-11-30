@@ -1,5 +1,5 @@
 id: xoa-sign-in-otp-live
-docPage: site/content/en/docs/xoa-hl/sign-in-otp.md
+docPage: site/content/en/docs/guides/sign-in-otp.md
 target: xoa
 mode: live
 locales: [en, fr, ja]

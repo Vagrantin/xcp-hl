@@ -5,8 +5,8 @@ translationKey: release-matrix
 aliases: ["/fr/release-matrix.html", "/fr/release-matrix/"]
 ---
 
-XCP-hl et XOA-hl sont publiés séparément : l'ISO que vous installez sur
-l'hôte, et l'appliance XOA-hl que XO Lite déploie ensuite. Cette page
+XCP-hl et XOA-HL sont publiés séparément : l'ISO que vous installez sur
+l'hôte, et l'appliance XOA-HL que XO Lite déploie ensuite. Cette page
 consigne chaque version de l'un et de l'autre.
 {class="lead"}
 
@@ -42,9 +42,9 @@ duquel il a été construit (`55.gc525575.static`). Les deux lignes taguées
 `v-proxy-automated-*` sont antérieures à ce schéma : leur tag est un
 identifiant d'exécution de build et seul le RPM indique la version livrée.
 
-## XOA-hl {#xoa-hl-releases}
+## XOA-HL {#xoa-hl-releases}
 
-L'image XOA-hl n'est **pas** intégrée à l'ISO : le bouton de déploiement de
+L'image XOA-HL n'est **pas** intégrée à l'ISO : le bouton de déploiement de
 XO Lite résout la dernière version publiée de l'image de VM au moment du
 déploiement, l'appliance est donc versionnée indépendamment de l'ISO. Ce
 tableau consigne chaque image publiée, la version du logiciel

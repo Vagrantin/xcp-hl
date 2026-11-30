@@ -1,5 +1,5 @@
 id: xoa-guest-tools-live
-docPage: site/content/en/docs/xoa-hl/guest-tools.md
+docPage: site/content/en/docs/guides/guest-tools.md
 target: xoa
 mode: live
 locales: [en, fr, ja]

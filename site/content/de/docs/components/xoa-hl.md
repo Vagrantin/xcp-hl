@@ -5,7 +5,7 @@ translationKey: xoa-hl
 aliases: ["/de/developers/xoa-hl.html"]
 ---
 
-XOA-hl-Softwarebuild: passt Xen Orchestra für Homelabs an und verpackt es als RPM.
+XOA-HL-Softwarebuild: passt Xen Orchestra für Homelabs an und verpackt es als RPM.
 {class="lead"}
 
 **Repository:** [Vagrantin/xoa-hl](https://github.com/Vagrantin/xoa-hl)
@@ -13,7 +13,7 @@ XOA-hl-Softwarebuild: passt Xen Orchestra für Homelabs an und verpackt es als R
 
 ## Zweck {#purpose}
 
-Dieses Repository erstellt **Xen Orchestra HomeLab Edition** (XOA-hl): den vollständigen quelloffenen [`xen-orchestra`](https://github.com/vatesfr/xen-orchestra)-Server mit XO-5-Weboberfläche, abgerufen an einem festgelegten Upstream-Commit, für Homelabs angepasst und für XCP-ng verpackt. Jeder Build veröffentlicht ein Artefakt als GitHub-Release:
+Dieses Repository erstellt **Xen Orchestra HomeLab Edition** (XOA-HL): den vollständigen quelloffenen [`xen-orchestra`](https://github.com/vatesfr/xen-orchestra)-Server mit XO-5-Weboberfläche, abgerufen an einem festgelegten Upstream-Commit, für Homelabs angepasst und für XCP-ng verpackt. Jeder Build veröffentlicht ein Artefakt als GitHub-Release:
 
 | Artefakt | Inhalt |
 |---|---|

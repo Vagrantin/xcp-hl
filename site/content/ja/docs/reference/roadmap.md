@@ -25,7 +25,7 @@ aliases: ["/ja/roadmap.html"]
 
 ## 予定しているもの（P2）
 
-- Update the XOA-hl UI to show that a reboot is required ([#102](https://github.com/Vagrantin/xcp-hl/issues/102)) · `xoa-hl`
+- Update the XOA-HL UI to show that a reboot is required ([#102](https://github.com/Vagrantin/xcp-hl/issues/102)) · `xoa-hl`
 - goose step 2: choose the integration path into XOA-HL (goosed, ACP, or embedded) ([#83](https://github.com/Vagrantin/xcp-hl/issues/83)) · `xoa-hl`
 - goose step 1: headless goose with llama.cpp and mock MCP extensions ([#82](https://github.com/Vagrantin/xcp-hl/issues/82)) · `xoa-hl`
 - Model bake-off for natural language VM creation: SLMs against up-to-8B models ([#81](https://github.com/Vagrantin/xcp-hl/issues/81)) · `xoa-hl`
@@ -68,7 +68,7 @@ aliases: ["/ja/roadmap.html"]
 - Refactoring doc ([#60](https://github.com/Vagrantin/xcp-hl/issues/60)) · `xcp-hl`
 - investigate forking ([#54](https://github.com/Vagrantin/xcp-hl/issues/54)) · `xoa-hl`, `xolite-ce`, `xcp-hl`
 - identify backend/frontend code ([#53](https://github.com/Vagrantin/xcp-hl/issues/53)) · `xoa-hl`, `xolite-ce`, `build-xoa-hl-vm`, `build-xoa-hl`, `xoa-deploy-patcher`
-- XOA-hl-vm build triggers even if XOA-HL build is in progress ([#48](https://github.com/Vagrantin/xcp-hl/issues/48)) · `build-xoa-hl-vm`, `build-xoa-hl`
+- XOA-HL-vm build triggers even if XOA-HL build is in progress ([#48](https://github.com/Vagrantin/xcp-hl/issues/48)) · `build-xoa-hl-vm`, `build-xoa-hl`
 
 ## まだ issue になっていないもの
 
@@ -106,11 +106,11 @@ Rust 製のデーモン
 | 項目 | 公開時期 |
 |---|---|
 | 既定の ISO ストレージ：インストール時に 20 GB のパーティションを確保し、初回起動時に ISO SR として登録（[#2](https://github.com/Vagrantin/xcp-hl/issues/2)、[#46](https://github.com/Vagrantin/xcp-hl/issues/46)） | 2026 年 9 月 |
-| XOA-hl 版：ライセンスが必要なメニューとサポートなしのバナーを削除し、ソースからイメージをビルドして XO Lite の展開先として選べるように（[#1](https://github.com/Vagrantin/xcp-hl/issues/1)、[#6](https://github.com/Vagrantin/xcp-hl/issues/6)） | 2026 年 7 月 |
+| XOA-HL 版：ライセンスが必要なメニューとサポートなしのバナーを削除し、ソースからイメージをビルドして XO Lite の展開先として選べるように（[#1](https://github.com/Vagrantin/xcp-hl/issues/1)、[#6](https://github.com/Vagrantin/xcp-hl/issues/6)） | 2026 年 7 月 |
 | RPM と ISO のリリースのバージョン付けとリリースノートを自動化（[#4](https://github.com/Vagrantin/xcp-hl/issues/4)） | 2026 年 7 月 |
 | GitHub Pages の CI により、push のたびにドキュメントサイトを自動公開（[#5](https://github.com/Vagrantin/xcp-hl/issues/5)） | 2026 年 6 月 |
 | GPG 署名の構成：オフラインのマスターキーと RPM/ISO 用サブキー、公開鍵を keys.openpgp.org に登録（[#3](https://github.com/Vagrantin/xcp-hl/issues/3)） | 2026 年 5 月 |
-| 手を入れた XOA-hl アプライアンスの最初のビルド（`xoa-hl` + `build-xoa-hl`） | 2026 年 7 月 |
+| 手を入れた XOA-HL アプライアンスの最初のビルド（`xoa-hl` + `build-xoa-hl`） | 2026 年 7 月 |
 | 毎日のビルドを統括するデーモン（`buildorchestration`） | 2026 年 7 月 |
 | アップストリームの xo-lite のバージョン固定（`UPSTREAM_TAG`） | 2026 年 7 月 |
 | XO Lite への最初のパッチ（コミュニティ版の展開先） | v8.3-ce 2026 年 4 月 |

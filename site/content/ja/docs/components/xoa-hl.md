@@ -5,7 +5,7 @@ translationKey: xoa-hl
 aliases: ["/ja/developers/xoa-hl.html"]
 ---
 
-XOA-hl のソフトウェアのビルドです。Xen Orchestra にホームラボ向けの変更を
+XOA-HL のソフトウェアのビルドです。Xen Orchestra にホームラボ向けの変更を
 加え、RPM としてパッケージ化します。
 {class="lead"}
 
@@ -14,7 +14,7 @@ XOA-hl のソフトウェアのビルドです。Xen Orchestra にホームラ�
 
 ## 目的
 
-このリポジトリは **Xen Orchestra HomeLab Edition**（XOA-hl）をビルドします。
+このリポジトリは **Xen Orchestra HomeLab Edition**（XOA-HL）をビルドします。
 オープンソースの
 [`xen-orchestra`](https://github.com/vatesfr/xen-orchestra) のサーバーと
 XO 5 の Web 画面を、固定したアップストリームのコミットから取得し、

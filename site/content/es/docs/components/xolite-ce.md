@@ -15,7 +15,7 @@ XO Lite recompilado para XCP-hl: selección de imágenes de despliegue XOA y pro
 
 XO Lite es la aplicación ligera de gestión de una sola página incluida en cada host XCP-ng. Se ejecuta íntegramente en el navegador, servida directamente por el host, y se implementa como una SPA con Vue 3 / TypeScript / Vite.
 
-En un host XCP-ng estándar, la pantalla **"Deploy XOA"** de XO Lite descarga e importa una imagen fija de Xen Orchestra. XCP-hl sustituye esa pantalla por un selector **"XOA Image URL"** que ofrece cuatro orígenes: XOA-hl (predeterminado), la imagen oficial de Vates, la imagen de Ronivay o una URL XVA personalizada; además, añade el interruptor **"Verify if ssl certificate is valid"** para que `xoa-proxy` pueda aceptar certificados autofirmados en el servidor de origen.
+En un host XCP-ng estándar, la pantalla **"Deploy XOA"** de XO Lite descarga e importa una imagen fija de Xen Orchestra. XCP-hl sustituye esa pantalla por un selector **"XOA Image URL"** que ofrece cuatro orígenes: XOA-HL (predeterminado), la imagen oficial de Vates, la imagen de Ronivay o una URL XVA personalizada; además, añade el interruptor **"Verify if ssl certificate is valid"** para que `xoa-proxy` pueda aceptar certificados autofirmados en el servidor de origen.
 
 ---
 

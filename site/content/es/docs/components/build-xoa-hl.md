@@ -5,7 +5,7 @@ translationKey: build-xoa-hl
 aliases: ["/es/developers/build-xoa-hl.html"]
 ---
 
-Proceso Packer que construye el appliance VM XOA-hl en XCP-ng y genera la imagen XVA que despliega XO Lite CE.
+Proceso Packer que construye el appliance VM XOA-HL en XCP-ng y genera la imagen XVA que despliega XO Lite CE.
 {class="lead"}
 
 **Repositorio:** [Vagrantin/build-xoa-hl](https://github.com/Vagrantin/build-xoa-hl)
@@ -72,7 +72,7 @@ Un único constructor `xenserver-iso`: Packer sube la ISO de AlmaLinux al host X
 1. `dnf update -y`.
 2. Instala **xe-guest-utilities** y **xe-guest-utilities-xenstore** (URL de los RPM de `build.config`), necesarios para acceder a XenStore en el primer arranque.
 3. Instala **Node.js 24** (NodeSource).
-4. Instala el **RPM xoa-hl**, que incorpora toda la pila XOA-hl (consulta [`xoa-hl`](/docs/components/xoa-hl): el RPM incluye Xen Orchestra precompilado en `/opt/xo`, y su `%post` activa `redis` y `xo-server`).
+4. Instala el **RPM xoa-hl**, que incorpora toda la pila XOA-HL (consulta [`xoa-hl`](/docs/components/xoa-hl): el RPM incluye Xen Orchestra precompilado en `/opt/xo`, y su `%post` activa `redis` y `xo-server`).
 5. Sube `xoa-first-boot.sh` / `xoa-credentials.sh` a `/root/` y las dos unidades systemd a `/etc/systemd/system/`, y activa ambas unidades.
 6. **Reduce la imagen**: elimina firmware wifi, firewalld, sssd, extras de NetworkManager, rsyslog, documentación/páginas man/info e idiomas distintos del inglés; ejecuta `dnf autoremove` y `clean all`.
 7. **Elimina la identidad**: vacía `/etc/machine-id` para que cada VM desplegada genere la suya.

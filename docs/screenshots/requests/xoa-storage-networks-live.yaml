@@ -1,5 +1,5 @@
 id: xoa-storage-networks-live
-docPage: site/content/en/docs/xoa-hl/storage-networks.md
+docPage: site/content/en/docs/guides/storage-networks.md
 target: xoa
 mode: live
 locales: [en, fr, ja]

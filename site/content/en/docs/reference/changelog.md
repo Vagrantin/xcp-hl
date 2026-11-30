@@ -18,9 +18,9 @@ resolve. Per-release component versions live in the
 
 ## September 2026
 
-### The deployed XOA VM is named XOA-hl, fixes [#97](https://github.com/Vagrantin/xcp-hl/issues/97)
+### The deployed XOA VM is named XOA-HL, fixes [#97](https://github.com/Vagrantin/xcp-hl/issues/97)
 
-Deploying the XOA-hl appliance from XO Lite produced a VM called
+Deploying the XOA-HL appliance from XO Lite produced a VM called
 `xoa-almalinux`, the internal Packer build name, not a product name. XO Lite
 does not rename what it imports: `VM.import` keeps the name-label carried by
 the XVA, which is exactly the builder's `vm_name`. The build now sets
@@ -47,7 +47,7 @@ A fresh XCP-ng host has nowhere to put installer ISOs: no ISO SR exists and
 creating one is a manual `xe sr-create` against a directory you have to make
 yourself. XCP-hl now reserves a 20 GB partition at install time, formats it
 ext4 as `xcphl-iso`, mounts it at `/var/opt/xen/xcp-hl-iso`, and registers it
-on first boot as an ISO SR named **XCP-HL ISO library**, ready to upload to
+on first boot as an ISO SR named **XCP-hl ISO library**, ready to upload to
 from Xen Orchestra.
 
 This sets XCP-hl's minimum disk at **100 GB**: ~41.5 GB of system
@@ -94,7 +94,7 @@ every build (`xcp-orchestrator` `shared/src/github.rs`).
 
 ### XOA VM image releases moved to build-xoa-hl, fixes [#22](https://github.com/Vagrantin/xcp-hl/issues/22)
 
-The XOA-hl VM (`xoa-image-<date>-<sha7>`, asset `xoa-almalinux.xva`) was
+The XOA-HL VM (`xoa-image-<date>-<sha7>`, asset `xoa-almalinux.xva`) was
 published on [`xoa-hl`](https://github.com/Vagrantin/xoa-hl), the repo that
 builds the *software*, mixed in with its RPM releases. It is now published on
 [`build-xoa-hl`](https://github.com/Vagrantin/build-xoa-hl), the repo that
@@ -120,7 +120,7 @@ from. The per-ISO table also dropped a never-populated `xoa-hl` column,
 the appliance is resolved at deploy time and versions independently of the
 ISO.
 
-### XOA-hl edition complete, fixes [#1](https://github.com/Vagrantin/xcp-hl/issues/1), [#6](https://github.com/Vagrantin/xcp-hl/issues/6)
+### XOA-HL edition complete, fixes [#1](https://github.com/Vagrantin/xcp-hl/issues/1), [#6](https://github.com/Vagrantin/xcp-hl/issues/6)
 
 Xen Orchestra HomeLab Edition is now built from source, packaged, and
 deployable end to end:

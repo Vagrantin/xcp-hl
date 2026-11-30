@@ -1,5 +1,5 @@
 id: xoa-backup-restore-live
-docPage: site/content/en/docs/xoa-hl/backup-restore.md
+docPage: site/content/en/docs/guides/backup-restore.md
 target: xoa
 mode: live
 locales: [en, fr, ja]

@@ -5,8 +5,8 @@ translationKey: release-matrix
 aliases: ["/ja/release-matrix.html", "/ja/release-matrix/"]
 ---
 
-XCP-hl と XOA-hl は別々にリリースされます。ホストにインストールする ISO と、
-その上に XO Lite が展開する XOA-hl アプライアンスです。このページでは、
+XCP-hl と XOA-HL は別々にリリースされます。ホストにインストールする ISO と、
+その上に XO Lite が展開する XOA-HL アプライアンスです。このページでは、
 それぞれのすべてのリリースを記録しています。
 {class="lead"}
 
@@ -42,9 +42,9 @@ Cargo のバージョン `0.1.1` に対する 8 回目のビルドです）。RP
 方式より前のものです。タグはビルドの実行を表す識別子で、バージョンは RPM
 にしか書かれていません。
 
-## XOA-hl {#xoa-hl-releases}
+## XOA-HL {#xoa-hl-releases}
 
-XOA-hl のイメージは ISO に**組み込まれていません**。XO Lite の展開ボタンが、
+XOA-HL のイメージは ISO に**組み込まれていません**。XO Lite の展開ボタンが、
 展開の時点で最新の VM イメージのリリースを解決します。つまりアプライアンスは
 ISO とは別にバージョン管理されます。この表は、公開された各イメージ、その中に
 入っている [`xoa-hl`](https://github.com/Vagrantin/xoa-hl) のソフトウェアの

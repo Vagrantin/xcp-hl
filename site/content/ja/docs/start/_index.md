@@ -4,16 +4,16 @@ weight: 1
 translationKey: getting-started
 ---
 
-ハイパーバイザーをインストールし、XO Lite を開いて XOA-hl を展開し、仮想マシンを管理します。
+ハイパーバイザーをインストールし、XO Lite を開いて XOA-HL を展開し、仮想マシンを管理します。
 {class="lead"}
 
 <span id="start-overview"></span>
 
 ## XCP-hl とは
 
-XCP-hl は XCP-ng 8.3 をベースにしたホームラボ向けディストリビューションです。ハードウェアに直接インストールして仮想マシンを動かします。**XO Lite** はホストが配信する軽量な管理画面です。**XOA-hl** は Xen Orchestra を実行する独立した VM で、ホストと VM を管理する Web UI を提供します。
+XCP-hl は XCP-ng 8.3 をベースにしたホームラボ向けディストリビューションです。ハードウェアに直接インストールして仮想マシンを動かします。**XO Lite** はホストが配信する軽量な管理画面です。**XOA-HL** は Xen Orchestra を実行する独立した VM で、ホストと VM を管理する Web UI を提供します。
 
-XO Lite では **XOA-hl**（既定）、Vates 公式アプライアンス、Ronivay 版、独自の XVA イメージの 4 種類から選べます。このガイドでは XOA-hl を使用します。違いについては[機能](/docs/features)をご覧ください。
+XO Lite では **XOA HomeLab Edition**（XOA-HL、既定）、Vates 公式アプライアンス、Ronivay 版、独自の XVA イメージの 4 種類から選べます。このガイドでは XOA-HL を使用します。違いについては[機能](/docs/features)をご覧ください。
 
 <span id="start-requirements"></span>
 
@@ -102,15 +102,19 @@ XO Lite はホストが配信しており、別途 XO Lite 用の VM をイン�
 
 ### 3 · XOA を展開する
 
-XO Lite の **Deploy XOA** をクリックし、**XOA-hl** を選びます。フォームのネットワークと展開の項目を入力し、イメージと認証情報を確認して展開を開始してください。VM が起動してアドレスを取得するまで待ちます。初回ログイン時に既定のパスワードを変更してください。
+XO Lite の **Deploy XOA** をクリックし、**XOA HomeLab Edition (latest build)** を選びます。フォームのネットワークと展開の項目を入力し、イメージと認証情報を確認して展開を開始してください。VM が起動してアドレスを取得するまで待ちます。初回ログイン時に既定のパスワードを変更してください。
 
-ホストの xoa-proxy が選択した XVA イメージを XAPI に転送し、XAPI がアプライアンス VM を作成します。XOA-hl イメージは ISO のバージョンとは独立して、展開時に決まります。
+{{< screenshot src="guides/xolite-deploy-xoa.png" alt="XO Lite の Deploy XOA フォーム。イメージに XOA HomeLab Edition を選択した状態" >}}
+
+ホストは選択したイメージをダウンロードし、そこからアプライアンス VM を作成します。イメージは展開時に取得されるため、そのバージョンは ISO のバージョンに左右されません。
 
 <span id="start-connect-host"></span>
 
 ### 4 · XO をホストに接続する
 
-ブラウザーで XOA-hl アプライアンスのアドレスを開きます。Xen Orchestra の `Settings → Servers → Add server` でホストのアドレスと root の認証情報を入力し、接続を確認してください。アプライアンスのアドレスは、ホストの XO Lite のアドレスとは別です。
+ブラウザーで XOA-HL アプライアンスのアドレスを開きます。Xen Orchestra の `Settings → Servers → Add server` でホストのアドレスと root の認証情報を入力し、接続を確認してください。アプライアンスのアドレスは、ホストの XO Lite のアドレスとは別です。
+
+{{< screenshot src="guides/settings-servers.png" alt="Settings の Servers：ホストを追加するフォームと接続済みホストの行" >}}
 
 接続後に Xen Orchestra でホストとストレージを確認し、ISO ライブラリーにインストール用 ISO をアップロードして、最初の VM を作成します。
 
@@ -118,7 +122,7 @@ XO Lite の **Deploy XOA** をクリックし、**XOA-hl** を選びます。フ
 
 ### 5 · 最新の状態に保つ
 
-ホストの更新とアプライアンスの更新は別の操作です。XCP-hl にはホストの **Patches** タブ、XOA-hl には **Settings → XOA-HL Updates** を使います。開始前に[更新ガイド](/docs/guides/updates)を確認してください。
+ホストの更新とアプライアンスの更新は別の操作です。XCP-hl にはホストの **Patches** タブ、XOA-HL には **Settings → XOA-HL Updates** を使います。開始前に[更新ガイド](/docs/guides/updates)を確認してください。
 
 <span id="start-architecture"></span>
 
@@ -126,7 +130,7 @@ XO Lite の **Deploy XOA** をクリックし、**XOA-hl** を選びます。フ
 
 {{< architecture >}}
 
-ブラウザーからは、**ホスト上の XO Lite** または **XOA-hl VM 内の Xen Orchestra** にアクセスします。XOA-hl は XAPI 経由でホストを管理します。他のゲスト VM は XOA-hl と並んで動作し、その内部で動くわけではありません。
+ブラウザーからは、**ホスト上の XO Lite** または **XOA-HL VM 内の Xen Orchestra** にアクセスします。XOA-HL は XAPI 経由でホストを管理します。他のゲスト VM は XOA-HL と並んで動作し、その内部で動くわけではありません。
 
 <span id="start-components"></span><span id="start-license"></span>
 

@@ -194,7 +194,7 @@
       "publicationScope": "first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/en/docs/xoa-hl/_index.md",
+      "path": "site/content/en/docs/guides/_index.md",
       "approvedCommit": "5311270b22c786cc82bf902c970b8181e7f460e1",
       "approvedBodyRevision": "sha256:1862394f3330ba938952d08b75427ff8c628231bc2eef7e72bac1bf8bb418de9",
       "status": "reviewed",
@@ -205,7 +205,7 @@
       "publicationScope": "first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/en/docs/xoa-hl/automation.md",
+      "path": "site/content/en/docs/guides/automation.md",
       "approvedCommit": "5311270b22c786cc82bf902c970b8181e7f460e1",
       "approvedBodyRevision": "sha256:366b73b38cac88ae638f249f24a88d85fc2205704a2b51a2b048254ad5a78a1c",
       "status": "reviewed",
@@ -216,7 +216,7 @@
       "publicationScope": "first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/en/docs/xoa-hl/backup-restore.md",
+      "path": "site/content/en/docs/guides/backup-restore.md",
       "approvedCommit": "5311270b22c786cc82bf902c970b8181e7f460e1",
       "approvedBodyRevision": "sha256:cf1d32e3fafe8692acca665cb7266ab439db31b97e883cd57921d9a5cf03379f",
       "status": "reviewed",
@@ -227,7 +227,7 @@
       "publicationScope": "first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/en/docs/xoa-hl/concepts.md",
+      "path": "site/content/en/docs/guides/concepts.md",
       "approvedCommit": "5311270b22c786cc82bf902c970b8181e7f460e1",
       "approvedBodyRevision": "sha256:26982928b1e0e7ec3952696a828314f82d2956828d7aafa3f88cf5d8fb95b0e3",
       "status": "reviewed",
@@ -238,7 +238,7 @@
       "publicationScope": "first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/en/docs/xoa-hl/configuration-backup.md",
+      "path": "site/content/en/docs/guides/configuration-backup.md",
       "approvedCommit": "5311270b22c786cc82bf902c970b8181e7f460e1",
       "approvedBodyRevision": "sha256:7a91acf1651135de4e99da00e1d6403f87e04ce02acb81ef603e0c86db89c979",
       "status": "reviewed",
@@ -249,7 +249,7 @@
       "publicationScope": "first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/en/docs/xoa-hl/configuration.md",
+      "path": "site/content/en/docs/guides/configuration.md",
       "approvedCommit": "5311270b22c786cc82bf902c970b8181e7f460e1",
       "approvedBodyRevision": "sha256:3344a4cf8b28717a5b13879a58fbd8f972f83975aed6cc8c3fdda9a7120ede09",
       "status": "reviewed",
@@ -260,7 +260,7 @@
       "publicationScope": "first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/en/docs/xoa-hl/create-vm.md",
+      "path": "site/content/en/docs/guides/create-vm.md",
       "approvedCommit": "5311270b22c786cc82bf902c970b8181e7f460e1",
       "approvedBodyRevision": "sha256:f3bbceb0a98a7912f931e7ca38dc78610feffd9f68822cb20414b560de45804d",
       "status": "reviewed",
@@ -271,7 +271,7 @@
       "publicationScope": "first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/en/docs/xoa-hl/first-login.md",
+      "path": "site/content/en/docs/guides/first-login.md",
       "approvedCommit": "5311270b22c786cc82bf902c970b8181e7f460e1",
       "approvedBodyRevision": "sha256:0b2d6138f0212e021e8eebf1ec1f8b729c70e2441d685a4d6f631ce0e22579a1",
       "status": "reviewed",
@@ -282,7 +282,7 @@
       "publicationScope": "first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/en/docs/xoa-hl/glossary.md",
+      "path": "site/content/en/docs/guides/glossary.md",
       "approvedCommit": "5311270b22c786cc82bf902c970b8181e7f460e1",
       "approvedBodyRevision": "sha256:e00ef246d931d1829a7f79cbf1ecee4d91820c504f1e63ce280d1864c2316d6a",
       "status": "reviewed",
@@ -293,7 +293,7 @@
       "publicationScope": "first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/en/docs/xoa-hl/guest-tools.md",
+      "path": "site/content/en/docs/guides/guest-tools.md",
       "approvedCommit": "5311270b22c786cc82bf902c970b8181e7f460e1",
       "approvedBodyRevision": "sha256:5846d3b83168d1a2ee17e90126e289c753961ff85f2f1ff92e82c1e7e7ce91d3",
       "status": "reviewed",
@@ -304,7 +304,7 @@
       "publicationScope": "first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/en/docs/xoa-hl/hosts-pools.md",
+      "path": "site/content/en/docs/guides/hosts-pools.md",
       "approvedCommit": "5311270b22c786cc82bf902c970b8181e7f460e1",
       "approvedBodyRevision": "sha256:1cdfd3a94ecd375b7ae157478e8aa04f25a1153fb4408c1eb5dfb01e3eb26e77",
       "status": "reviewed",
@@ -315,7 +315,7 @@
       "publicationScope": "first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/en/docs/xoa-hl/maintenance.md",
+      "path": "site/content/en/docs/guides/maintenance.md",
       "approvedCommit": "5311270b22c786cc82bf902c970b8181e7f460e1",
       "approvedBodyRevision": "sha256:e2cae6b2faf22832f1bc406b05a41235cc14fdbb90db61ae5ce740ea6eacef22",
       "status": "reviewed",
@@ -326,7 +326,7 @@
       "publicationScope": "first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/en/docs/xoa-hl/permissions.md",
+      "path": "site/content/en/docs/guides/permissions.md",
       "approvedCommit": "5311270b22c786cc82bf902c970b8181e7f460e1",
       "approvedBodyRevision": "sha256:42c8cef4c1d42451a8dad8fc05cd7e9f8b2528237c51b1b7240e09891254d35f",
       "status": "reviewed",
@@ -337,7 +337,7 @@
       "publicationScope": "first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/en/docs/xoa-hl/sign-in-otp.md",
+      "path": "site/content/en/docs/guides/sign-in-otp.md",
       "approvedCommit": "5311270b22c786cc82bf902c970b8181e7f460e1",
       "approvedBodyRevision": "sha256:2cffc9bf4e971b7f2cd703e4fe568460e8483a39b6c321238d90ba177dca34e0",
       "status": "reviewed",
@@ -348,7 +348,7 @@
       "publicationScope": "first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/en/docs/xoa-hl/storage-networks.md",
+      "path": "site/content/en/docs/guides/storage-networks.md",
       "approvedCommit": "5311270b22c786cc82bf902c970b8181e7f460e1",
       "approvedBodyRevision": "sha256:8e8154d7e8b29b9ecbd650a1fb625a7b8a1831d4f97898ee95005c9f3c8e92dd",
       "status": "reviewed",
@@ -359,7 +359,7 @@
       "publicationScope": "first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/en/docs/xoa-hl/templates.md",
+      "path": "site/content/en/docs/guides/templates.md",
       "approvedCommit": "5311270b22c786cc82bf902c970b8181e7f460e1",
       "approvedBodyRevision": "sha256:22b8af05d61b6a4b13fc7cee590925d489bbbe96b4586c08934b603e53d7a643",
       "status": "reviewed",
@@ -370,7 +370,7 @@
       "publicationScope": "first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/en/docs/xoa-hl/translation-status.md",
+      "path": "site/content/en/docs/guides/translation-status.md",
       "approvedCommit": "5311270b22c786cc82bf902c970b8181e7f460e1",
       "approvedBodyRevision": "sha256:208ffb6a8449952e96adffec80175852bb47f0efe4bf1d65c96a033b28e9242e",
       "status": "reviewed",
@@ -381,7 +381,7 @@
       "publicationScope": "first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/en/docs/xoa-hl/troubleshooting.md",
+      "path": "site/content/en/docs/guides/troubleshooting.md",
       "approvedCommit": "5311270b22c786cc82bf902c970b8181e7f460e1",
       "approvedBodyRevision": "sha256:9487526b14f7b8c0c01a69c77c1bc7107f101e71bb212f783e650dc92ee44d65",
       "status": "reviewed",
@@ -392,7 +392,7 @@
       "publicationScope": "first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/en/docs/xoa-hl/vm-operations.md",
+      "path": "site/content/en/docs/guides/vm-operations.md",
       "approvedCommit": "5311270b22c786cc82bf902c970b8181e7f460e1",
       "approvedBodyRevision": "sha256:56d4839161a1465668c8147a1a0da71181eb72ffb18cee7a1496b2e6a86bbb73",
       "status": "reviewed",
@@ -403,7 +403,7 @@
       "publicationScope": "first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/en/docs/xoa-hl/vm-transfer.md",
+      "path": "site/content/en/docs/guides/vm-transfer.md",
       "approvedCommit": "5311270b22c786cc82bf902c970b8181e7f460e1",
       "approvedBodyRevision": "sha256:53b51bf7e95debabf31409f4deb92837a51b50999c2c1f734e9fcc62630c8b92",
       "status": "reviewed",
@@ -601,7 +601,7 @@
       "publicationScope": "first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/fr/docs/xoa-hl/_index.md",
+      "path": "site/content/fr/docs/guides/_index.md",
       "approvedCommit": "5311270b22c786cc82bf902c970b8181e7f460e1",
       "approvedBodyRevision": "sha256:914ef0803438b2ea0c8590a50069163e64a0c460722672f188cb3156a4a939db",
       "status": "reviewed",
@@ -612,7 +612,7 @@
       "publicationScope": "first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/fr/docs/xoa-hl/automation.md",
+      "path": "site/content/fr/docs/guides/automation.md",
       "approvedCommit": "5311270b22c786cc82bf902c970b8181e7f460e1",
       "approvedBodyRevision": "sha256:e8ef6421855b4596756cc6a36de8a4ce756e792d4578c5e5cb3dd6aa739f750b",
       "status": "reviewed",
@@ -623,7 +623,7 @@
       "publicationScope": "first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/fr/docs/xoa-hl/backup-restore.md",
+      "path": "site/content/fr/docs/guides/backup-restore.md",
       "approvedCommit": "5311270b22c786cc82bf902c970b8181e7f460e1",
       "approvedBodyRevision": "sha256:642ea5b4a88a091c024acf7157045cc8780916636db7a622356723d09621ca3c",
       "status": "reviewed",
@@ -634,7 +634,7 @@
       "publicationScope": "first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/fr/docs/xoa-hl/concepts.md",
+      "path": "site/content/fr/docs/guides/concepts.md",
       "approvedCommit": "5311270b22c786cc82bf902c970b8181e7f460e1",
       "approvedBodyRevision": "sha256:b8829d88b62eeb9fbfe1f8cd1c80a0662439b43fec3e76cac01b14d9e49cfef3",
       "status": "reviewed",
@@ -645,7 +645,7 @@
       "publicationScope": "first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/fr/docs/xoa-hl/configuration-backup.md",
+      "path": "site/content/fr/docs/guides/configuration-backup.md",
       "approvedCommit": "5311270b22c786cc82bf902c970b8181e7f460e1",
       "approvedBodyRevision": "sha256:bdcdbc6fdbc970f55bdc0bb52ff88cae80d7f165f3adbefee7626643893db8b9",
       "status": "reviewed",
@@ -656,7 +656,7 @@
       "publicationScope": "first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/fr/docs/xoa-hl/configuration.md",
+      "path": "site/content/fr/docs/guides/configuration.md",
       "approvedCommit": "5311270b22c786cc82bf902c970b8181e7f460e1",
       "approvedBodyRevision": "sha256:634c98de88fbfc4d919721d35328950ac0c8b002ba9e895c75aaa33a790582d4",
       "status": "reviewed",
@@ -667,7 +667,7 @@
       "publicationScope": "first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/fr/docs/xoa-hl/create-vm.md",
+      "path": "site/content/fr/docs/guides/create-vm.md",
       "approvedCommit": "5311270b22c786cc82bf902c970b8181e7f460e1",
       "approvedBodyRevision": "sha256:2e691432e85761c8c9bd9d705c20f071d8b26cefc149aebc45b0e8e87f2f9a27",
       "status": "reviewed",
@@ -678,7 +678,7 @@
       "publicationScope": "first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/fr/docs/xoa-hl/first-login.md",
+      "path": "site/content/fr/docs/guides/first-login.md",
       "approvedCommit": "5311270b22c786cc82bf902c970b8181e7f460e1",
       "approvedBodyRevision": "sha256:c5dbd68b603aa35e75595251a2fa944496c389c72f6808a5ff289d1e52abd35c",
       "status": "reviewed",
@@ -689,7 +689,7 @@
       "publicationScope": "first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/fr/docs/xoa-hl/glossary.md",
+      "path": "site/content/fr/docs/guides/glossary.md",
       "approvedCommit": "5311270b22c786cc82bf902c970b8181e7f460e1",
       "approvedBodyRevision": "sha256:10bd4ad578b52ee13140228294e88f31a0ceaa6370de0c799b3b3b6dfc9b6c6a",
       "status": "reviewed",
@@ -700,7 +700,7 @@
       "publicationScope": "first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/fr/docs/xoa-hl/guest-tools.md",
+      "path": "site/content/fr/docs/guides/guest-tools.md",
       "approvedCommit": "5311270b22c786cc82bf902c970b8181e7f460e1",
       "approvedBodyRevision": "sha256:87f57a37f0366554956a48d25d5d4da4a28e1c6ed3e6b576e7cb2c7927357bee",
       "status": "reviewed",
@@ -711,7 +711,7 @@
       "publicationScope": "first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/fr/docs/xoa-hl/hosts-pools.md",
+      "path": "site/content/fr/docs/guides/hosts-pools.md",
       "approvedCommit": "5311270b22c786cc82bf902c970b8181e7f460e1",
       "approvedBodyRevision": "sha256:14610fee9e3b4316c670c9c5c25e295763498af41032ef5c8e6b0a0f930c5a5f",
       "status": "reviewed",
@@ -722,7 +722,7 @@
       "publicationScope": "first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/fr/docs/xoa-hl/maintenance.md",
+      "path": "site/content/fr/docs/guides/maintenance.md",
       "approvedCommit": "5311270b22c786cc82bf902c970b8181e7f460e1",
       "approvedBodyRevision": "sha256:671b464497d8bd9f9df813744226a3e0ad0ed514fc6353e530400c6759e4f314",
       "status": "reviewed",
@@ -733,7 +733,7 @@
       "publicationScope": "first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/fr/docs/xoa-hl/permissions.md",
+      "path": "site/content/fr/docs/guides/permissions.md",
       "approvedCommit": "5311270b22c786cc82bf902c970b8181e7f460e1",
       "approvedBodyRevision": "sha256:50937fd2e17311d76495d3527c29763f3ab5b8a51de91d13982c0d17bd565f5b",
       "status": "reviewed",
@@ -744,7 +744,7 @@
       "publicationScope": "first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/fr/docs/xoa-hl/sign-in-otp.md",
+      "path": "site/content/fr/docs/guides/sign-in-otp.md",
       "approvedCommit": "5311270b22c786cc82bf902c970b8181e7f460e1",
       "approvedBodyRevision": "sha256:28989790e60d091bd80981f5927c566bf488acc28e635e2ac7852646b305f63b",
       "status": "reviewed",
@@ -755,7 +755,7 @@
       "publicationScope": "first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/fr/docs/xoa-hl/storage-networks.md",
+      "path": "site/content/fr/docs/guides/storage-networks.md",
       "approvedCommit": "5311270b22c786cc82bf902c970b8181e7f460e1",
       "approvedBodyRevision": "sha256:8a546246f463cad897dd0b0ffeb600c5e1f7660585a27d13dbe741d2894f59a8",
       "status": "reviewed",
@@ -766,7 +766,7 @@
       "publicationScope": "first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/fr/docs/xoa-hl/templates.md",
+      "path": "site/content/fr/docs/guides/templates.md",
       "approvedCommit": "5311270b22c786cc82bf902c970b8181e7f460e1",
       "approvedBodyRevision": "sha256:8d8a18b64b38cebb8a4595f262ca15bce0d43e9059b9a859551b33c4c6d6467e",
       "status": "reviewed",
@@ -777,7 +777,7 @@
       "publicationScope": "first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/fr/docs/xoa-hl/translation-status.md",
+      "path": "site/content/fr/docs/guides/translation-status.md",
       "approvedCommit": "5311270b22c786cc82bf902c970b8181e7f460e1",
       "approvedBodyRevision": "sha256:841bc4ca6f1dec0ddb5332e5361146b51d2e4edcbda51d8582f358a3560bbfa8",
       "status": "reviewed",
@@ -788,7 +788,7 @@
       "publicationScope": "first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/fr/docs/xoa-hl/troubleshooting.md",
+      "path": "site/content/fr/docs/guides/troubleshooting.md",
       "approvedCommit": "5311270b22c786cc82bf902c970b8181e7f460e1",
       "approvedBodyRevision": "sha256:4bfd8d1cce79b2236fa96c179252340ca0f7aebf9db25d7b71a7159bd552d781",
       "status": "reviewed",
@@ -799,7 +799,7 @@
       "publicationScope": "first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/fr/docs/xoa-hl/vm-operations.md",
+      "path": "site/content/fr/docs/guides/vm-operations.md",
       "approvedCommit": "5311270b22c786cc82bf902c970b8181e7f460e1",
       "approvedBodyRevision": "sha256:154a28600336561b5f084cbf4a3448a44d77c0955d530404d02c26da383213b8",
       "status": "reviewed",
@@ -810,7 +810,7 @@
       "publicationScope": "first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/fr/docs/xoa-hl/vm-transfer.md",
+      "path": "site/content/fr/docs/guides/vm-transfer.md",
       "approvedCommit": "5311270b22c786cc82bf902c970b8181e7f460e1",
       "approvedBodyRevision": "sha256:fa9c0f13e4516b1b9ebfdc6497772af042980f6b0efc379a27baf7e7796db51a",
       "status": "reviewed",
@@ -1008,7 +1008,7 @@
       "publicationScope": "first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/ja/docs/xoa-hl/_index.md",
+      "path": "site/content/ja/docs/guides/_index.md",
       "approvedCommit": "5311270b22c786cc82bf902c970b8181e7f460e1",
       "approvedBodyRevision": "sha256:465ec3dc406e5f766da060a9985ddac2f4f1cf70932d12d939513ac0a265324f",
       "status": "reviewed",
@@ -1019,7 +1019,7 @@
       "publicationScope": "first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/ja/docs/xoa-hl/automation.md",
+      "path": "site/content/ja/docs/guides/automation.md",
       "approvedCommit": "5311270b22c786cc82bf902c970b8181e7f460e1",
       "approvedBodyRevision": "sha256:05265d676e0ac8fbda8bc0544469bf7e5e58fc0e350a7a981ee45589dfeb14a9",
       "status": "reviewed",
@@ -1030,7 +1030,7 @@
       "publicationScope": "first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/ja/docs/xoa-hl/backup-restore.md",
+      "path": "site/content/ja/docs/guides/backup-restore.md",
       "approvedCommit": "5311270b22c786cc82bf902c970b8181e7f460e1",
       "approvedBodyRevision": "sha256:5aa3d3afd600dba6ad8addeb2ec82e29e3d1237d283e7fd8859431a35ec5f5dc",
       "status": "reviewed",
@@ -1041,7 +1041,7 @@
       "publicationScope": "first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/ja/docs/xoa-hl/concepts.md",
+      "path": "site/content/ja/docs/guides/concepts.md",
       "approvedCommit": "5311270b22c786cc82bf902c970b8181e7f460e1",
       "approvedBodyRevision": "sha256:f5d964f6be06e84779ad4c736e7540460ef7a3bc04332d5577d7a40c1ecb5110",
       "status": "reviewed",
@@ -1052,7 +1052,7 @@
       "publicationScope": "first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/ja/docs/xoa-hl/configuration-backup.md",
+      "path": "site/content/ja/docs/guides/configuration-backup.md",
       "approvedCommit": "5311270b22c786cc82bf902c970b8181e7f460e1",
       "approvedBodyRevision": "sha256:bc648ffcf518674dc5c5c6b468e38dcd049e5de4561947283504757b4e70e94c",
       "status": "reviewed",
@@ -1063,7 +1063,7 @@
       "publicationScope": "first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/ja/docs/xoa-hl/configuration.md",
+      "path": "site/content/ja/docs/guides/configuration.md",
       "approvedCommit": "5311270b22c786cc82bf902c970b8181e7f460e1",
       "approvedBodyRevision": "sha256:a2e82607516c57b165a33abe080aeab710e57e5b78661573f8290f0f47a6cb1a",
       "status": "reviewed",
@@ -1074,7 +1074,7 @@
       "publicationScope": "first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/ja/docs/xoa-hl/create-vm.md",
+      "path": "site/content/ja/docs/guides/create-vm.md",
       "approvedCommit": "5311270b22c786cc82bf902c970b8181e7f460e1",
       "approvedBodyRevision": "sha256:2a413e496cdaa4aa169d13c2c00fcb987d3ce2a12e9372ed8293c04af8c1953f",
       "status": "reviewed",
@@ -1085,7 +1085,7 @@
       "publicationScope": "first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/ja/docs/xoa-hl/first-login.md",
+      "path": "site/content/ja/docs/guides/first-login.md",
       "approvedCommit": "5311270b22c786cc82bf902c970b8181e7f460e1",
       "approvedBodyRevision": "sha256:fc405408c14d09039a6f1ee350e2eadf75bfb02ff41e7ff9b7251a984d4e5c1c",
       "status": "reviewed",
@@ -1096,7 +1096,7 @@
       "publicationScope": "first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/ja/docs/xoa-hl/glossary.md",
+      "path": "site/content/ja/docs/guides/glossary.md",
       "approvedCommit": "5311270b22c786cc82bf902c970b8181e7f460e1",
       "approvedBodyRevision": "sha256:a74c1338c8b1a35b749a672e440848214cb829505d8957efd3f501815b6bd761",
       "status": "reviewed",
@@ -1107,7 +1107,7 @@
       "publicationScope": "first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/ja/docs/xoa-hl/guest-tools.md",
+      "path": "site/content/ja/docs/guides/guest-tools.md",
       "approvedCommit": "5311270b22c786cc82bf902c970b8181e7f460e1",
       "approvedBodyRevision": "sha256:46f5ee51ac4714724524431a5de91426e8aad8cb18743d7a45cfd75a6f81b7e1",
       "status": "reviewed",
@@ -1118,7 +1118,7 @@
       "publicationScope": "first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/ja/docs/xoa-hl/hosts-pools.md",
+      "path": "site/content/ja/docs/guides/hosts-pools.md",
       "approvedCommit": "5311270b22c786cc82bf902c970b8181e7f460e1",
       "approvedBodyRevision": "sha256:03ce5844cd5652453b38d5174d31a5c50f7f765bda8755e2fa6b8c09124db471",
       "status": "reviewed",
@@ -1129,7 +1129,7 @@
       "publicationScope": "first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/ja/docs/xoa-hl/maintenance.md",
+      "path": "site/content/ja/docs/guides/maintenance.md",
       "approvedCommit": "5311270b22c786cc82bf902c970b8181e7f460e1",
       "approvedBodyRevision": "sha256:033453672f5031ec63d44a77c2a50de691b25bd07dd13d2ba3ec8e08aa6887fd",
       "status": "reviewed",
@@ -1140,7 +1140,7 @@
       "publicationScope": "first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/ja/docs/xoa-hl/permissions.md",
+      "path": "site/content/ja/docs/guides/permissions.md",
       "approvedCommit": "5311270b22c786cc82bf902c970b8181e7f460e1",
       "approvedBodyRevision": "sha256:64c20478ba3e6780a91abbb2b09939f84750075944ab837bcc63d0d4941dd6a2",
       "status": "reviewed",
@@ -1151,7 +1151,7 @@
       "publicationScope": "first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/ja/docs/xoa-hl/sign-in-otp.md",
+      "path": "site/content/ja/docs/guides/sign-in-otp.md",
       "approvedCommit": "5311270b22c786cc82bf902c970b8181e7f460e1",
       "approvedBodyRevision": "sha256:6fa44c97f2de5412b89ff19dc4a0e055c612136d1771ae95c57f1f19aa0e58b9",
       "status": "reviewed",
@@ -1162,7 +1162,7 @@
       "publicationScope": "first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/ja/docs/xoa-hl/storage-networks.md",
+      "path": "site/content/ja/docs/guides/storage-networks.md",
       "approvedCommit": "5311270b22c786cc82bf902c970b8181e7f460e1",
       "approvedBodyRevision": "sha256:3ab1ae95525cb7a80e846f1d7fd1af64f1078bfed1486d076f664bee23979bda",
       "status": "reviewed",
@@ -1173,7 +1173,7 @@
       "publicationScope": "first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/ja/docs/xoa-hl/templates.md",
+      "path": "site/content/ja/docs/guides/templates.md",
       "approvedCommit": "5311270b22c786cc82bf902c970b8181e7f460e1",
       "approvedBodyRevision": "sha256:584eae2e7ab93de2db4d3eb68a812ff18e6b49ec9702894001ea8b2c4523e6fe",
       "status": "reviewed",
@@ -1184,7 +1184,7 @@
       "publicationScope": "first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/ja/docs/xoa-hl/translation-status.md",
+      "path": "site/content/ja/docs/guides/translation-status.md",
       "approvedCommit": "5311270b22c786cc82bf902c970b8181e7f460e1",
       "approvedBodyRevision": "sha256:f160e467cd0fd7ba14a1e11a47ad8d6feb463ebe04d68dc47ad5289a71b782f8",
       "status": "reviewed",
@@ -1195,7 +1195,7 @@
       "publicationScope": "first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/ja/docs/xoa-hl/troubleshooting.md",
+      "path": "site/content/ja/docs/guides/troubleshooting.md",
       "approvedCommit": "5311270b22c786cc82bf902c970b8181e7f460e1",
       "approvedBodyRevision": "sha256:a41f88a8f05c94e81c8bf1189bd64bc648b5529e8ded1d1c83c2042acbe5e564",
       "status": "reviewed",
@@ -1206,7 +1206,7 @@
       "publicationScope": "first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/ja/docs/xoa-hl/vm-operations.md",
+      "path": "site/content/ja/docs/guides/vm-operations.md",
       "approvedCommit": "5311270b22c786cc82bf902c970b8181e7f460e1",
       "approvedBodyRevision": "sha256:2293e37444e0678dce1af7bf745332fb338836e634978bb7144d76a101c49b77",
       "status": "reviewed",
@@ -1217,7 +1217,7 @@
       "publicationScope": "first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/ja/docs/xoa-hl/vm-transfer.md",
+      "path": "site/content/ja/docs/guides/vm-transfer.md",
       "approvedCommit": "5311270b22c786cc82bf902c970b8181e7f460e1",
       "approvedBodyRevision": "sha256:4e51632a4fcea31f95527d128900769d076a32bbce2684739447459a232611e0",
       "status": "reviewed",
@@ -1415,7 +1415,7 @@
       "publicationScope": "deferred after first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/es/docs/xoa-hl/_index.md",
+      "path": "site/content/es/docs/guides/_index.md",
       "approvedCommit": "cf297c7df2e843693eb53ab85fe14810d20c1381",
       "approvedBodyRevision": "sha256:71a8de400eb7faa41434a0157a4787692c294891262c806ae40f170a13196b9b",
       "status": "reviewed",
@@ -1426,7 +1426,7 @@
       "publicationScope": "deferred after first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/es/docs/xoa-hl/automation.md",
+      "path": "site/content/es/docs/guides/automation.md",
       "approvedCommit": "cf297c7df2e843693eb53ab85fe14810d20c1381",
       "approvedBodyRevision": "sha256:d9454daa8ad78d313e4930a5bdc80d188087ea9a6622f6f9894472894b0b15e1",
       "status": "reviewed",
@@ -1437,7 +1437,7 @@
       "publicationScope": "deferred after first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/es/docs/xoa-hl/backup-restore.md",
+      "path": "site/content/es/docs/guides/backup-restore.md",
       "approvedCommit": "cf297c7df2e843693eb53ab85fe14810d20c1381",
       "approvedBodyRevision": "sha256:d9059aa51b176f63c27bbefb3f2274f0efbfec661be31460f1235169c9c85950",
       "status": "reviewed",
@@ -1448,7 +1448,7 @@
       "publicationScope": "deferred after first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/es/docs/xoa-hl/concepts.md",
+      "path": "site/content/es/docs/guides/concepts.md",
       "approvedCommit": "cf297c7df2e843693eb53ab85fe14810d20c1381",
       "approvedBodyRevision": "sha256:c3d6fab9986599d8f6f385ac3a7358c0dbfc599c9cc8cbaf1c4037adbc16610a",
       "status": "reviewed",
@@ -1459,7 +1459,7 @@
       "publicationScope": "deferred after first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/es/docs/xoa-hl/configuration-backup.md",
+      "path": "site/content/es/docs/guides/configuration-backup.md",
       "approvedCommit": "cf297c7df2e843693eb53ab85fe14810d20c1381",
       "approvedBodyRevision": "sha256:2175f6eb137c5b2f640e1554642c4725a584ea647ad071f24102bd841434368f",
       "status": "reviewed",
@@ -1470,7 +1470,7 @@
       "publicationScope": "deferred after first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/es/docs/xoa-hl/configuration.md",
+      "path": "site/content/es/docs/guides/configuration.md",
       "approvedCommit": "cf297c7df2e843693eb53ab85fe14810d20c1381",
       "approvedBodyRevision": "sha256:5455df374f1a5478301679af16408c871cbfa9db15fd38f82258530e66adf9a1",
       "status": "reviewed",
@@ -1481,7 +1481,7 @@
       "publicationScope": "deferred after first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/es/docs/xoa-hl/create-vm.md",
+      "path": "site/content/es/docs/guides/create-vm.md",
       "approvedCommit": "cf297c7df2e843693eb53ab85fe14810d20c1381",
       "approvedBodyRevision": "sha256:48641edc963b57f2cceacbef69d04293714261b57eae37c99579f2464076bf19",
       "status": "reviewed",
@@ -1492,7 +1492,7 @@
       "publicationScope": "deferred after first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/es/docs/xoa-hl/first-login.md",
+      "path": "site/content/es/docs/guides/first-login.md",
       "approvedCommit": "cf297c7df2e843693eb53ab85fe14810d20c1381",
       "approvedBodyRevision": "sha256:9b8628e59174e8c8c65ff7cb85ad635a937853a9bbe66ab28fa23ac2d1973e13",
       "status": "reviewed",
@@ -1503,7 +1503,7 @@
       "publicationScope": "deferred after first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/es/docs/xoa-hl/glossary.md",
+      "path": "site/content/es/docs/guides/glossary.md",
       "approvedCommit": "cf297c7df2e843693eb53ab85fe14810d20c1381",
       "approvedBodyRevision": "sha256:1cbacc0a87ca4968b0fc8b21f919e3c9db529456f3d580991262285bb1bc0796",
       "status": "reviewed",
@@ -1514,7 +1514,7 @@
       "publicationScope": "deferred after first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/es/docs/xoa-hl/guest-tools.md",
+      "path": "site/content/es/docs/guides/guest-tools.md",
       "approvedCommit": "cf297c7df2e843693eb53ab85fe14810d20c1381",
       "approvedBodyRevision": "sha256:cb8538228216a07ed5ba6efd94e20d4df5b60bf259fd5a424d414df7c870ba0d",
       "status": "reviewed",
@@ -1525,7 +1525,7 @@
       "publicationScope": "deferred after first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/es/docs/xoa-hl/hosts-pools.md",
+      "path": "site/content/es/docs/guides/hosts-pools.md",
       "approvedCommit": "cf297c7df2e843693eb53ab85fe14810d20c1381",
       "approvedBodyRevision": "sha256:d110a6d9ddfa77ed5309622a8816df762111cf499d8e4ad15bf1d1ceb63bf150",
       "status": "reviewed",
@@ -1536,7 +1536,7 @@
       "publicationScope": "deferred after first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/es/docs/xoa-hl/maintenance.md",
+      "path": "site/content/es/docs/guides/maintenance.md",
       "approvedCommit": "cf297c7df2e843693eb53ab85fe14810d20c1381",
       "approvedBodyRevision": "sha256:d473633393e100207e96e9b31bd8dd980e275349e2206d19435e8e8ab6320150",
       "status": "reviewed",
@@ -1547,7 +1547,7 @@
       "publicationScope": "deferred after first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/es/docs/xoa-hl/permissions.md",
+      "path": "site/content/es/docs/guides/permissions.md",
       "approvedCommit": "cf297c7df2e843693eb53ab85fe14810d20c1381",
       "approvedBodyRevision": "sha256:8211fe952ef551ee72c93286b0c91f33431857a09d49330886fef1fbfd942b4e",
       "status": "reviewed",
@@ -1558,7 +1558,7 @@
       "publicationScope": "deferred after first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/es/docs/xoa-hl/sign-in-otp.md",
+      "path": "site/content/es/docs/guides/sign-in-otp.md",
       "approvedCommit": "cf297c7df2e843693eb53ab85fe14810d20c1381",
       "approvedBodyRevision": "sha256:577a1a4753def093c95fb7124df87c01ebbce79194daef6ce865b45862eea154",
       "status": "reviewed",
@@ -1569,7 +1569,7 @@
       "publicationScope": "deferred after first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/es/docs/xoa-hl/storage-networks.md",
+      "path": "site/content/es/docs/guides/storage-networks.md",
       "approvedCommit": "cf297c7df2e843693eb53ab85fe14810d20c1381",
       "approvedBodyRevision": "sha256:a350331476d6a748f1ec7add590f99b5e68649e5c1fb3a9d3929518bf9370772",
       "status": "reviewed",
@@ -1580,7 +1580,7 @@
       "publicationScope": "deferred after first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/es/docs/xoa-hl/templates.md",
+      "path": "site/content/es/docs/guides/templates.md",
       "approvedCommit": "cf297c7df2e843693eb53ab85fe14810d20c1381",
       "approvedBodyRevision": "sha256:cc4a0b38758bab1db60f820356a9622ca711a895efa58be12f96c85ebf41595f",
       "status": "reviewed",
@@ -1591,7 +1591,7 @@
       "publicationScope": "deferred after first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/es/docs/xoa-hl/translation-status.md",
+      "path": "site/content/es/docs/guides/translation-status.md",
       "approvedCommit": "cf297c7df2e843693eb53ab85fe14810d20c1381",
       "approvedBodyRevision": "sha256:78701063d068c12b6d13e9c029e924ee5d561f81d5c9d3030161b975630fb92a",
       "status": "reviewed",
@@ -1602,7 +1602,7 @@
       "publicationScope": "deferred after first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/es/docs/xoa-hl/troubleshooting.md",
+      "path": "site/content/es/docs/guides/troubleshooting.md",
       "approvedCommit": "cf297c7df2e843693eb53ab85fe14810d20c1381",
       "approvedBodyRevision": "sha256:23f412b8075b625d8510cfa573352fb155693b632c9c0bb4dc29355a9ac01259",
       "status": "reviewed",
@@ -1613,7 +1613,7 @@
       "publicationScope": "deferred after first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/es/docs/xoa-hl/vm-operations.md",
+      "path": "site/content/es/docs/guides/vm-operations.md",
       "approvedCommit": "cf297c7df2e843693eb53ab85fe14810d20c1381",
       "approvedBodyRevision": "sha256:61c0cd321b5d4c391e2ae6caa809499ae4f5b29ace1846f002fa7833e31bfd30",
       "status": "reviewed",
@@ -1624,7 +1624,7 @@
       "publicationScope": "deferred after first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/es/docs/xoa-hl/vm-transfer.md",
+      "path": "site/content/es/docs/guides/vm-transfer.md",
       "approvedCommit": "cf297c7df2e843693eb53ab85fe14810d20c1381",
       "approvedBodyRevision": "sha256:4172349dee01c313b334c5272307885d89bc378b3b398749de6aa60fc87c7f74",
       "status": "reviewed",
@@ -1822,7 +1822,7 @@
       "publicationScope": "deferred after first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/de/docs/xoa-hl/_index.md",
+      "path": "site/content/de/docs/guides/_index.md",
       "approvedCommit": "cf297c7df2e843693eb53ab85fe14810d20c1381",
       "approvedBodyRevision": "sha256:e410acfb065247617c1c71559c3a2cd207413de5b4758771ebad1dae4c409e31",
       "status": "reviewed",
@@ -1833,7 +1833,7 @@
       "publicationScope": "deferred after first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/de/docs/xoa-hl/automation.md",
+      "path": "site/content/de/docs/guides/automation.md",
       "approvedCommit": "cf297c7df2e843693eb53ab85fe14810d20c1381",
       "approvedBodyRevision": "sha256:9c6919fff7324d88de96c0c0f4fc70c0a2f90b15528aaa151122a3fbf869f32f",
       "status": "reviewed",
@@ -1844,7 +1844,7 @@
       "publicationScope": "deferred after first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/de/docs/xoa-hl/backup-restore.md",
+      "path": "site/content/de/docs/guides/backup-restore.md",
       "approvedCommit": "cf297c7df2e843693eb53ab85fe14810d20c1381",
       "approvedBodyRevision": "sha256:f560565ba5de20b1288ba6bdcf9147696ffe6a12f1a9daccf7420d12f4ead30f",
       "status": "reviewed",
@@ -1855,7 +1855,7 @@
       "publicationScope": "deferred after first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/de/docs/xoa-hl/concepts.md",
+      "path": "site/content/de/docs/guides/concepts.md",
       "approvedCommit": "cf297c7df2e843693eb53ab85fe14810d20c1381",
       "approvedBodyRevision": "sha256:1114a370e67f84a3532a04d9f7d04a369475890b8834c94a778b3a5a9cf1ec30",
       "status": "reviewed",
@@ -1866,7 +1866,7 @@
       "publicationScope": "deferred after first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/de/docs/xoa-hl/configuration-backup.md",
+      "path": "site/content/de/docs/guides/configuration-backup.md",
       "approvedCommit": "cf297c7df2e843693eb53ab85fe14810d20c1381",
       "approvedBodyRevision": "sha256:1a59c211cb88f938caa4d6501959e77fbd8e5737895d1e0b9eef5fa358da0c90",
       "status": "reviewed",
@@ -1877,7 +1877,7 @@
       "publicationScope": "deferred after first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/de/docs/xoa-hl/configuration.md",
+      "path": "site/content/de/docs/guides/configuration.md",
       "approvedCommit": "cf297c7df2e843693eb53ab85fe14810d20c1381",
       "approvedBodyRevision": "sha256:3ab5ea14436910e53666234967806db7e676a8e50d72a19b675cc8b27522a239",
       "status": "reviewed",
@@ -1888,7 +1888,7 @@
       "publicationScope": "deferred after first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/de/docs/xoa-hl/create-vm.md",
+      "path": "site/content/de/docs/guides/create-vm.md",
       "approvedCommit": "cf297c7df2e843693eb53ab85fe14810d20c1381",
       "approvedBodyRevision": "sha256:d0e10819e81596d7b36ce9bf87a74b81c656e653434eba0d8788dd2c420f03c8",
       "status": "reviewed",
@@ -1899,7 +1899,7 @@
       "publicationScope": "deferred after first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/de/docs/xoa-hl/first-login.md",
+      "path": "site/content/de/docs/guides/first-login.md",
       "approvedCommit": "cf297c7df2e843693eb53ab85fe14810d20c1381",
       "approvedBodyRevision": "sha256:d884644b04aeaa94c71473f7fdb9ac9d54e5026a3304c92cf3f8774a932f17f3",
       "status": "reviewed",
@@ -1910,7 +1910,7 @@
       "publicationScope": "deferred after first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/de/docs/xoa-hl/glossary.md",
+      "path": "site/content/de/docs/guides/glossary.md",
       "approvedCommit": "cf297c7df2e843693eb53ab85fe14810d20c1381",
       "approvedBodyRevision": "sha256:bc447bea383f40039a9184c36228663dd3353b32b1b90d293710299025b41b9e",
       "status": "reviewed",
@@ -1921,7 +1921,7 @@
       "publicationScope": "deferred after first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/de/docs/xoa-hl/guest-tools.md",
+      "path": "site/content/de/docs/guides/guest-tools.md",
       "approvedCommit": "cf297c7df2e843693eb53ab85fe14810d20c1381",
       "approvedBodyRevision": "sha256:2329138055b550980eeec35f32d4a500b106253cc4cce792e8331f08e51eccd7",
       "status": "reviewed",
@@ -1932,7 +1932,7 @@
       "publicationScope": "deferred after first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/de/docs/xoa-hl/hosts-pools.md",
+      "path": "site/content/de/docs/guides/hosts-pools.md",
       "approvedCommit": "cf297c7df2e843693eb53ab85fe14810d20c1381",
       "approvedBodyRevision": "sha256:6e80a96f12c4653603efae9198b9e29cca833ccc9494cf1738cecbfce29f3b28",
       "status": "reviewed",
@@ -1943,7 +1943,7 @@
       "publicationScope": "deferred after first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/de/docs/xoa-hl/maintenance.md",
+      "path": "site/content/de/docs/guides/maintenance.md",
       "approvedCommit": "cf297c7df2e843693eb53ab85fe14810d20c1381",
       "approvedBodyRevision": "sha256:3ca53f75e1f11c44767e834f0b76aa8434355d0f1ebb0c884e86c6261097079f",
       "status": "reviewed",
@@ -1954,7 +1954,7 @@
       "publicationScope": "deferred after first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/de/docs/xoa-hl/permissions.md",
+      "path": "site/content/de/docs/guides/permissions.md",
       "approvedCommit": "cf297c7df2e843693eb53ab85fe14810d20c1381",
       "approvedBodyRevision": "sha256:508c6529f3cf7ee6710cfe6b26ca6f2668e60436bf0a7fe98e8b5265801eda1f",
       "status": "reviewed",
@@ -1965,7 +1965,7 @@
       "publicationScope": "deferred after first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/de/docs/xoa-hl/sign-in-otp.md",
+      "path": "site/content/de/docs/guides/sign-in-otp.md",
       "approvedCommit": "cf297c7df2e843693eb53ab85fe14810d20c1381",
       "approvedBodyRevision": "sha256:15bde66183ba5564fd3ea3c3b8d35ca810aed13b195d59ff3d7c3fdaaba26f61",
       "status": "reviewed",
@@ -1976,7 +1976,7 @@
       "publicationScope": "deferred after first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/de/docs/xoa-hl/storage-networks.md",
+      "path": "site/content/de/docs/guides/storage-networks.md",
       "approvedCommit": "cf297c7df2e843693eb53ab85fe14810d20c1381",
       "approvedBodyRevision": "sha256:532b05159ee0b0e78d51ef27a2e92cdd23f7ba820787e20277cfefa32891d3a5",
       "status": "reviewed",
@@ -1987,7 +1987,7 @@
       "publicationScope": "deferred after first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/de/docs/xoa-hl/templates.md",
+      "path": "site/content/de/docs/guides/templates.md",
       "approvedCommit": "cf297c7df2e843693eb53ab85fe14810d20c1381",
       "approvedBodyRevision": "sha256:3281c8aa2e569fe8661a168d9c5bfb4a85f7d7c5a21dd31aeb970a79115b84f4",
       "status": "reviewed",
@@ -1998,7 +1998,7 @@
       "publicationScope": "deferred after first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/de/docs/xoa-hl/translation-status.md",
+      "path": "site/content/de/docs/guides/translation-status.md",
       "approvedCommit": "cf297c7df2e843693eb53ab85fe14810d20c1381",
       "approvedBodyRevision": "sha256:eb9c1702c4ea7b500c59ce29ed9b2c0ea863b8f76eba2a247fc53333db0bf37e",
       "status": "reviewed",
@@ -2009,7 +2009,7 @@
       "publicationScope": "deferred after first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/de/docs/xoa-hl/troubleshooting.md",
+      "path": "site/content/de/docs/guides/troubleshooting.md",
       "approvedCommit": "cf297c7df2e843693eb53ab85fe14810d20c1381",
       "approvedBodyRevision": "sha256:3716840a7b920b48b0b36ed81563ecd32794f9e56312ae7ba5d686e777d3bc9a",
       "status": "reviewed",
@@ -2020,7 +2020,7 @@
       "publicationScope": "deferred after first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/de/docs/xoa-hl/vm-operations.md",
+      "path": "site/content/de/docs/guides/vm-operations.md",
       "approvedCommit": "cf297c7df2e843693eb53ab85fe14810d20c1381",
       "approvedBodyRevision": "sha256:f5735a4a87607f07b839636a540073c90334ee65c3dce1766d0c5e14bd7898a8",
       "status": "reviewed",
@@ -2031,7 +2031,7 @@
       "publicationScope": "deferred after first EN/FR/JA cutover"
     },
     {
-      "path": "site/content/de/docs/xoa-hl/vm-transfer.md",
+      "path": "site/content/de/docs/guides/vm-transfer.md",
       "approvedCommit": "cf297c7df2e843693eb53ab85fe14810d20c1381",
       "approvedBodyRevision": "sha256:eb0c4de5ea7e95d4603d6f1ab1891652cb46a957ee59a8336184ff4837412732",
       "status": "reviewed",

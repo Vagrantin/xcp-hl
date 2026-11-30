@@ -1,4 +1,4 @@
-# Strings added by the XCP-HL site; Hextra supplies the remaining interface strings.
+# Strings added by the XCP-hl site; Hextra supplies the remaining interface strings.
 fontSize: "Schriftgröße"
 fontSizeSmaller: "Kleinere Schrift"
 fontSizeReset: "Standardschriftgröße"
@@ -25,11 +25,10 @@ translationPendingNotice: "Diese Seite wurde noch nicht übersetzt."
 translationPendingReadInEnglish: "Auf Englisch lesen"
 translationDraftNotice: "Übersetzungsentwurf; technische und sprachliche Prüfung stehen noch aus."
 screenshotPending: "Bildschirmfoto folgt"
-architectureTitle: "Architektur von XCP-hl, XO Lite und XOA-hl"
+architectureTitle: "Architektur von XCP-hl, XO Lite und XOA-HL"
 architectureOpen: "SVG in voller Größe öffnen"
 isoSignature: "Signatur der Prüfsumme"
 isoPublicKey: "Öffentlicher Signaturschlüssel"
-xoaManualMenu: "XOA-HL-Handbuch"
 xoaTerm: "Begriff"
 xoaDefinition: "Definition"
 xoaPage: "Seite"

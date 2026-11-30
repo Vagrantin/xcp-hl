@@ -1,5 +1,5 @@
 id: xoa-maintenance-live
-docPage: site/content/en/docs/xoa-hl/maintenance.md
+docPage: site/content/en/docs/guides/maintenance.md
 target: xoa
 mode: live
 locales: [en, fr, ja]

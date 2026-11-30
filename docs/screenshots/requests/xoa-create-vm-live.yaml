@@ -1,5 +1,5 @@
 id: xoa-create-vm-live
-docPage: site/content/en/docs/xoa-hl/create-vm.md
+docPage: site/content/en/docs/guides/create-vm.md
 target: xoa
 mode: live
 locales: [en, fr, ja]
