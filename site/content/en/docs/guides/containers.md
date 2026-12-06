@@ -4,27 +4,27 @@ weight: 5
 translationKey: containers
 ---
 
-Run Docker containers from XOA-hl in a dedicated VM, without touching the host or the appliance.
+Run Docker containers from XOA-HL in a dedicated VM, without touching the host or the appliance.
 {class="lead"}
 
 {{< callout type="warning" >}}
-**Not released.** This guide describes a feature under development. No released XOA-hl image includes it. Follow [issue #7](https://github.com/Vagrantin/xcp-hl/issues/7) for its status.
+**Not released.** This guide describes a feature under development. No released XOA-HL image includes it. Follow [issue #7](https://github.com/Vagrantin/xcp-hl/issues/7) for its status.
 {{< /callout >}}
 
 ## What you get {#what-you-get}
 
-XOA-hl adds a **Containers** page for administrators. Containers run in a **Docker VM**: a normal VM, created from a prepared template, that only runs Docker.
+XOA-HL adds a **Containers** page for administrators. Containers run in a **Docker VM**: a normal VM, created from a prepared template, that only runs Docker.
 
-- XCP-hl hosts and the XOA-hl appliance never run Docker themselves.
+- XCP-hl hosts and the XOA-HL appliance never run Docker themselves.
 - A Docker VM is backed up, snapshotted, started and stopped like any other VM.
 - Each container has a CPU limit and a memory limit, so one application cannot starve the others.
 
 ## Before you begin {#before-you-begin}
 
-- Sign in to XOA-hl as an administrator.
-- Switch the feature on; it is off by default. On the XOA-hl appliance console, run `touch /etc/xoa-hl/containers.enabled`, then reload the page. The **Containers** menu entry appears.
+- Sign in to XOA-HL as an administrator.
+- Switch the feature on; it is off by default. On the XOA-HL appliance console, run `touch /etc/xoa-hl/containers.enabled`, then reload the page. The **Containers** menu entry appears.
 - Import the Docker VM template into your pool and add the tag `xcp-hl-docker-template-v1` to it. The Containers page reminds you when no template is found.
-- Use a network with DHCP that XOA-hl can reach. The Docker VM needs Internet access, or a registry on your network, to download images.
+- Use a network with DHCP that XOA-HL can reach. The Docker VM needs Internet access, or a registry on your network, to download images.
 
 ## Deploy a Docker VM {#deploy-a-docker-vm}
 
@@ -64,10 +64,10 @@ Disk space is shared by all images, containers and volumes of the Docker VM. Rem
 
 ## Back up and recover {#back-up-and-recover}
 
-- Back up the Docker VM with a normal XOA-hl backup job. It contains the images, the containers and the volumes.
-- Back up the XOA-hl appliance too. It holds the access keys of each Docker VM, and they cannot be recreated.
+- Back up the Docker VM with a normal XOA-HL backup job. It contains the images, the containers and the volumes.
+- Back up the XOA-HL appliance too. It holds the access keys of each Docker VM, and they cannot be recreated.
 - After you delete a Docker VM, the page lists its keys under **Unused access keys**. Remove them only when the VM is really gone: a disconnected pool makes its Docker VMs look deleted.
-- Updating XOA-hl does not update the Docker VM. Its system and Docker are maintained separately.
+- Updating XOA-HL does not update the Docker VM. Its system and Docker are maintained separately.
 
 ## Not in this version {#not-in-this-version}
 

@@ -4,27 +4,27 @@ weight: 5
 translationKey: containers
 ---
 
-ホストやアプライアンスに手を加えずに、XOA-hl から専用 VM で Docker コンテナーを実行します。
+ホストやアプライアンスに手を加えずに、XOA-HL から専用 VM で Docker コンテナーを実行します。
 {class="lead"}
 
 {{< callout type="warning" >}}
-**未リリースです。** このガイドは開発中の機能を説明しています。公開済みの XOA-hl イメージには含まれていません。状況は [Issue #7](https://github.com/Vagrantin/xcp-hl/issues/7) を確認してください。
+**未リリースです。** このガイドは開発中の機能を説明しています。公開済みの XOA-HL イメージには含まれていません。状況は [Issue #7](https://github.com/Vagrantin/xcp-hl/issues/7) を確認してください。
 {{< /callout >}}
 
 ## できること {#what-you-get}
 
-XOA-hl に管理者向けの **Containers** ページが追加されます。コンテナーは **Docker VM** で動きます。Docker VM は、用意されたテンプレートから作成する通常の VM で、Docker だけを実行します。
+XOA-HL に管理者向けの **Containers** ページが追加されます。コンテナーは **Docker VM** で動きます。Docker VM は、用意されたテンプレートから作成する通常の VM で、Docker だけを実行します。
 
-- XCP-hl ホストと XOA-hl アプライアンス自体が Docker を実行することはありません。
+- XCP-hl ホストと XOA-HL アプライアンス自体が Docker を実行することはありません。
 - Docker VM は、ほかの VM と同じようにバックアップ、スナップショット、起動、停止ができます。
 - 各コンテナーには CPU とメモリーの上限があるため、1 つのアプリケーションがほかのアプリケーションのリソースを奪うことはありません。
 
 ## 始める前に {#before-you-begin}
 
-- 管理者として XOA-hl にサインインします。
-- 機能を有効にします。既定では無効です。XOA-hl アプライアンスのコンソールで `touch /etc/xoa-hl/containers.enabled` を実行し、ページを再読み込みします。メニューに **Containers** が表示されます。
+- 管理者として XOA-HL にサインインします。
+- 機能を有効にします。既定では無効です。XOA-HL アプライアンスのコンソールで `touch /etc/xoa-hl/containers.enabled` を実行し、ページを再読み込みします。メニューに **Containers** が表示されます。
 - Docker VM テンプレートをプールにインポートし、タグ `xcp-hl-docker-template-v1` を付けます。テンプレートが見つからない場合は、Containers ページに案内が表示されます。
-- XOA-hl から到達できる、DHCP のあるネットワークを使います。イメージをダウンロードするには、Docker VM からインターネットまたはネットワーク内のレジストリーに接続できる必要があります。
+- XOA-HL から到達できる、DHCP のあるネットワークを使います。イメージをダウンロードするには、Docker VM からインターネットまたはネットワーク内のレジストリーに接続できる必要があります。
 
 ## Docker VM をデプロイする {#deploy-a-docker-vm}
 
@@ -64,10 +64,10 @@ Docker VM が 1 台でもあると、**Dashboard** に管理者向けの **Docke
 
 ## バックアップと復旧 {#back-up-and-recover}
 
-- Docker VM は、通常の XOA-hl バックアップジョブでバックアップします。イメージ、コンテナー、ボリュームが含まれます。
-- XOA-hl アプライアンスもバックアップします。各 Docker VM のアクセスキーを保持しており、キーは再作成できません。
+- Docker VM は、通常の XOA-HL バックアップジョブでバックアップします。イメージ、コンテナー、ボリュームが含まれます。
+- XOA-HL アプライアンスもバックアップします。各 Docker VM のアクセスキーを保持しており、キーは再作成できません。
 - Docker VM を削除すると、そのキーがページの **Unused access keys** に表示されます。VM が本当になくなった場合にだけ削除してください。プールが切断されていると、その Docker VM は削除されたように見えます。
-- XOA-hl を更新しても Docker VM は更新されません。Docker VM のシステムと Docker は別に保守します。
+- XOA-HL を更新しても Docker VM は更新されません。Docker VM のシステムと Docker は別に保守します。
 
 ## このバージョンに含まれないもの {#not-in-this-version}
 

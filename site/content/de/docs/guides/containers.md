@@ -4,27 +4,27 @@ weight: 5
 translationKey: containers
 ---
 
-Führen Sie Docker-Container aus XOA-hl in einer dedizierten VM aus, ohne den Host oder die Appliance anzutasten.
+Führen Sie Docker-Container aus XOA-HL in einer dedizierten VM aus, ohne den Host oder die Appliance anzutasten.
 {class="lead"}
 
 {{< callout type="warning" >}}
-**Nicht veröffentlicht.** Diese Anleitung beschreibt eine Funktion in Entwicklung. Kein veröffentlichtes XOA-hl-Image enthält sie. Den Stand finden Sie in [Issue #7](https://github.com/Vagrantin/xcp-hl/issues/7).
+**Nicht veröffentlicht.** Diese Anleitung beschreibt eine Funktion in Entwicklung. Kein veröffentlichtes XOA-HL-Image enthält sie. Den Stand finden Sie in [Issue #7](https://github.com/Vagrantin/xcp-hl/issues/7).
 {{< /callout >}}
 
 ## Was Sie erhalten {#what-you-get}
 
-XOA-hl erhält eine Seite **Containers** für Administratoren. Container laufen in einer **Docker-VM**: einer normalen VM, die aus einer vorbereiteten Vorlage erstellt wird und nur Docker ausführt.
+XOA-HL erhält eine Seite **Containers** für Administratoren. Container laufen in einer **Docker-VM**: einer normalen VM, die aus einer vorbereiteten Vorlage erstellt wird und nur Docker ausführt.
 
-- XCP-hl-Hosts und die XOA-hl-Appliance führen selbst nie Docker aus.
+- XCP-hl-Hosts und die XOA-HL-Appliance führen selbst nie Docker aus.
 - Eine Docker-VM wird wie jede andere VM gesichert, als Snapshot festgehalten, gestartet und gestoppt.
 - Jeder Container hat ein CPU-Limit und ein Speicherlimit, damit eine Anwendung den anderen keine Ressourcen entzieht.
 
 ## Bevor Sie beginnen {#before-you-begin}
 
-- Melden Sie sich als Administrator bei XOA-hl an.
-- Schalten Sie die Funktion ein; standardmäßig ist sie ausgeschaltet. Führen Sie auf der Konsole der XOA-hl-Appliance `touch /etc/xoa-hl/containers.enabled` aus und laden Sie die Seite neu. Der Menüeintrag **Containers** erscheint.
+- Melden Sie sich als Administrator bei XOA-HL an.
+- Schalten Sie die Funktion ein; standardmäßig ist sie ausgeschaltet. Führen Sie auf der Konsole der XOA-HL-Appliance `touch /etc/xoa-hl/containers.enabled` aus und laden Sie die Seite neu. Der Menüeintrag **Containers** erscheint.
 - Importieren Sie die Docker-VM-Vorlage in Ihren Pool und geben Sie ihr das Tag `xcp-hl-docker-template-v1`. Die Seite Containers weist darauf hin, wenn keine Vorlage gefunden wird.
-- Verwenden Sie ein Netzwerk mit DHCP, das XOA-hl erreichen kann. Die Docker-VM braucht Internetzugang oder eine Registry in Ihrem Netzwerk, um Images herunterzuladen.
+- Verwenden Sie ein Netzwerk mit DHCP, das XOA-HL erreichen kann. Die Docker-VM braucht Internetzugang oder eine Registry in Ihrem Netzwerk, um Images herunterzuladen.
 
 ## Eine Docker-VM bereitstellen {#deploy-a-docker-vm}
 
@@ -64,10 +64,10 @@ Den Speicherplatz teilen sich alle Images, Container und Volumes der Docker-VM. 
 
 ## Sichern und wiederherstellen {#back-up-and-recover}
 
-- Sichern Sie die Docker-VM mit einem normalen XOA-hl-Backup-Job. Sie enthält die Images, die Container und die Volumes.
-- Sichern Sie auch die XOA-hl-Appliance. Sie hält die Zugriffsschlüssel jeder Docker-VM, und diese lassen sich nicht neu erzeugen.
+- Sichern Sie die Docker-VM mit einem normalen XOA-HL-Backup-Job. Sie enthält die Images, die Container und die Volumes.
+- Sichern Sie auch die XOA-HL-Appliance. Sie hält die Zugriffsschlüssel jeder Docker-VM, und diese lassen sich nicht neu erzeugen.
 - Nach dem Löschen einer Docker-VM führt die Seite ihre Schlüssel unter **Unused access keys** auf. Entfernen Sie sie nur, wenn die VM wirklich fort ist: ein getrennter Pool lässt seine Docker-VMs gelöscht erscheinen.
-- Ein Update von XOA-hl aktualisiert die Docker-VM nicht. Ihr System und Docker werden getrennt gepflegt.
+- Ein Update von XOA-HL aktualisiert die Docker-VM nicht. Ihr System und Docker werden getrennt gepflegt.
 
 ## Nicht in dieser Version {#not-in-this-version}
 
