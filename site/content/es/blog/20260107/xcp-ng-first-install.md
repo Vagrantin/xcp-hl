@@ -5,7 +5,7 @@ slug: xcp-ng-first-install
 translationKey: blog-xcp-ng-first-install
 ---
 
-La instalación paso a paso del autor para un primer XCP-ng 8.3 upstream, desde el ISO del instalador hasta una appliance de Xen Orchestra desplegada, con fotografías del instalador upstream.
+La instalación paso a paso del autor para un primer XCP-ng 8.3 upstream, desde el ISO del instalador hasta un appliance de Xen Orchestra desplegado, con fotografías del instalador upstream.
 {class="lead"}
 
 {{< callout type="warning" >}}
@@ -81,8 +81,8 @@ La consola del host solo ofrece administración básica de este host (red, VM, r
 
 XOA (Xen Orchestra) es la aplicación web que administra uno o varios hosts XCP-ng y sus VM. Se ejecuta como una máquina virtual en el host.
 
-1. En XO Lite, haga clic en **Deploy XOA** y elija la imagen de la appliance. En XCP-hl, la opción predeterminada es **XOA-hl**; consulte [Primeros pasos](/docs/start/).
+1. En XO Lite, haga clic en **Deploy XOA** y elija la imagen del appliance. En XCP-hl, la opción predeterminada es **XOA-hl**; consulte [Primeros pasos](/docs/start/).
 2. Rellene los campos de red y despliegue del formulario, revise la imagen y las credenciales seleccionadas, y haga clic en **Deploy**.
-3. Espere a que la VM de la appliance arranque, abra su dirección en el navegador e inicie sesión. La appliance tiene su propia dirección, distinta de la dirección de XO Lite del host.
+3. Espere a que la VM del appliance arranque, abra su dirección en el navegador e inicie sesión. El appliance tiene su propia dirección, distinta de la dirección de XO Lite del host.
 
 Una vez que el host esté conectado en Xen Orchestra (`Settings → Servers → Add server`, con la dirección del host y sus credenciales de root), suba un ISO de instalación a la biblioteca de ISO y cree su primera VM. La [guía de instalación upstream](https://docs.xcp-ng.org/installation/install-xcp-ng/) describe opciones adicionales.

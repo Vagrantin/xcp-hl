@@ -25,6 +25,7 @@ it never commits or publishes images here.
 | `xoa-language-offline.yaml` | Actual XOA-HL language-settings UI with a public read-only account fixture | 1 image × EN/FR/JA |
 | `xolite-login-error-offline.yaml` | XO Lite-ce authentication error with a fixed refused-login fixture | 1 image × EN/FR/JA |
 | `xolite-host.yaml` | Prepared documentation host shown in XO Lite-ce after login, plus its Patches card once loaded | 2 images × EN/FR/JA |
+| `docs-guides-ui.yaml` | One-session English pass over the XOA-HL pages used in the Guides (build 114, see `site/assets/images/guides/README.md`) | 16 images × EN; live lab |
 
 The existing combined `xoa-beginner.yaml` still uses a legacy component path because it spans two guides. The page-scoped requests and offline/XO Lite requests identify the active Hugo EN source. [STEP-COVERAGE.md](STEP-COVERAGE.md) inventories numbered guide steps and the requested checkpoints; it is a backlog, not proof that those screenshots have been captured or approved. Start live verification with an
 English-only request in a maintainer PR, then enable all three locales. The

@@ -1,5 +1,5 @@
 id: xoa-templates-live
-docPage: site/content/en/docs/xoa-hl/templates.md
+docPage: site/content/en/docs/guides/templates.md
 target: xoa
 mode: live
 locales: [en, fr, ja]

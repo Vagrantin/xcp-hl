@@ -37,7 +37,7 @@ tool rewrites small, targeted pieces of `xoa-deploy.vue` (see
 
 The upstream xo-lite version is pinned via the `UPSTREAM_TAG` file in
 `xolite-ce` (currently `xo-lite-v0.21.0`, the last known-good release) and
-only moves when that pin is deliberately bumped.
+only changes when that pinned version is deliberately updated.
 
 **What the patch changes:**
 
@@ -151,7 +151,7 @@ and creating one means picking a path, making a directory and running
 
 **What you get.** A fresh install reserves a 20 GB partition, formats it
 ext4 with the label `xcphl-iso`, mounts it at `/var/opt/xen/xcp-hl-iso` and
-registers it with XAPI as an ISO SR named **XCP-HL ISO library**. It shows
+registers it with XAPI as an ISO SR named **XCP-hl ISO library**. It shows
 up in Xen Orchestra straight away, so you can upload an ISO
 (*Import → Disk*, selecting the ISO SR) and boot a VM from it with no extra setup.
 
@@ -201,9 +201,9 @@ As of 2026-11-14, Docker management from XOA-HL is under development and has not
 
 See [the delivery status in #7](https://github.com/Vagrantin/xcp-hl/issues/7) and [the container guide](/docs/guides/containers/). Passing source CI does not prove that a released image provides this feature.
 
-### XOA-hl: the administration WebUI {#xen-orchestra-after-xoa-deployment}
+### XOA-HL: the administration WebUI {#xen-orchestra-after-xoa-deployment}
 
-Deploying the hl image gives you Xen Orchestra running in its own VM. XOA-hl provides:
+Deploying the hl image gives you Xen Orchestra running in its own VM. XOA-HL provides:
 
 - **Host and VM administration** through the Xen Orchestra 5 interface: inspect resources and manage virtual machines.
 - **Backup and scheduling controls** from the source-built Xen Orchestra application.
@@ -211,7 +211,7 @@ Deploying the hl image gives you Xen Orchestra running in its own VM. XOA-hl pro
 - **Appliance update controls** under Settings → XOA-HL Updates. The host and the appliance are updated separately.
 - **Focused menus**: the Vates appliance updater, Hub, proxies and XOSTOR menu entries are hidden; the community banner links to XCP-hl documentation.
 
-This description is based on `xoa-hl` release `v5.113.2_e281c536-ce20`, which pins Xen Orchestra to `5.113.2`. Other image choices have their own features and update mechanisms. See [Updates](/docs/guides/updates) and the [XOA-hl component](/docs/components/xoa-hl).
+This description is based on `xoa-hl` release `v5.113.2_e281c536-ce20`, which pins Xen Orchestra to `5.113.2`. Other image choices have their own features and update mechanisms. See [Updates](/docs/guides/updates) and the [XOA-HL component](/docs/components/xoa-hl).
 
 ---
 

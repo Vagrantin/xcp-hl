@@ -116,7 +116,7 @@ Die öffentliche Schlüsseldatei enthält beide Signatur-Unterschlüssel. Ein ei
 
 Direkt nach der Installation bietet XCP-ng keinen Ablageort für Installations-ISOs: Es gibt kein ISO-SR, und seine Erstellung erfordert die manuelle Auswahl eines Pfads, das Anlegen eines Verzeichnisses und `xe sr-create`. XCP-hl übernimmt das für Sie.
 
-**Was Sie erhalten.** Eine Neuinstallation reserviert eine Partition mit 20 GB, formatiert sie mit ext4 und dem Label `xcphl-iso`, hängt sie unter `/var/opt/xen/xcp-hl-iso` ein und registriert sie in XAPI als ISO-SR namens **XCP-HL ISO library**. Es erscheint sofort in Xen Orchestra. Sie können ein ISO hochladen (*Import → Disk*, ISO-SR auswählen) und ohne weitere Einrichtung eine VM davon starten.
+**Was Sie erhalten.** Eine Neuinstallation reserviert eine Partition mit 20 GB, formatiert sie mit ext4 und dem Label `xcphl-iso`, hängt sie unter `/var/opt/xen/xcp-hl-iso` ein und registriert sie in XAPI als ISO-SR namens **XCP-hl ISO library**. Es erscheint sofort in Xen Orchestra. Sie können ein ISO hochladen (*Import → Disk*, ISO-SR auswählen) und ohne weitere Einrichtung eine VM davon starten.
 
 **Datenträgeranforderung.** XCP-hl sieht einen Datenträger mit **100 GB** vor, der ungefähr so aufgeteilt wird:
 
@@ -149,9 +149,9 @@ Stand 2026-11-14 ist die Docker-Verwaltung aus XOA-HL in Entwicklung und nicht v
 
 Siehe [den Lieferstatus in #7](https://github.com/Vagrantin/xcp-hl/issues/7) und [die Container-Anleitung](/docs/guides/containers/). Ein bestandener Quellcode-CI-Lauf beweist nicht, dass ein veröffentlichtes Image diese Funktion bietet.
 
-### XOA-hl: die Verwaltungsoberfläche {#xen-orchestra-after-xoa-deployment}
+### XOA-HL: die Verwaltungsoberfläche {#xen-orchestra-after-xoa-deployment}
 
-Mit dem hl-Image erhalten Sie Xen Orchestra in einer eigenen VM. XOA-hl bietet:
+Mit dem hl-Image erhalten Sie Xen Orchestra in einer eigenen VM. XOA-HL bietet:
 
 - **Host- und VM-Verwaltung** über die Oberfläche von Xen Orchestra 5: Ressourcen prüfen und virtuelle Maschinen verwalten.
 - **Sicherungs- und Planungseinstellungen** der aus Quellcode erstellten Xen-Orchestra-Anwendung.
@@ -159,7 +159,7 @@ Mit dem hl-Image erhalten Sie Xen Orchestra in einer eigenen VM. XOA-hl bietet:
 - **Appliance-Update-Einstellungen** unter Settings → XOA-HL Updates. Host und Appliance werden separat aktualisiert.
 - **Übersichtliche Menüs**: Der Vates-Appliance-Updater sowie die Einträge Hub, Proxies und XOSTOR sind ausgeblendet; das Community-Banner verlinkt zur XCP-hl-Dokumentation.
 
-Diese Beschreibung basiert auf der `xoa-hl`-Veröffentlichung `v5.113.2_e281c536-ce20`, die Xen Orchestra auf `5.113.2` festlegt. Andere Images haben eigene Funktionen und Aktualisierungsverfahren. Siehe [Updates](/docs/guides/updates) und die [XOA-hl-Komponente](/docs/components/xoa-hl).
+Diese Beschreibung basiert auf der `xoa-hl`-Veröffentlichung `v5.113.2_e281c536-ce20`, die Xen Orchestra auf `5.113.2` festlegt. Andere Images haben eigene Funktionen und Aktualisierungsverfahren. Siehe [Updates](/docs/guides/updates) und die [XOA-HL-Komponente](/docs/components/xoa-hl).
 
 ---
 

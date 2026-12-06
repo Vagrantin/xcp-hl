@@ -1,0 +1,12 @@
+id: launch-update-controls-host
+docPage: site/content/en/docs/guides/updates.md
+target: xoa
+mode: live
+locales: [en]
+authenticate: true
+fixture: beginner
+steps:
+  - goto: /#/hosts/{{hostUuid}}/patches
+  - waitFor: {text: 'Host up-to-date!'}
+  - mask: {selector: 'pre.text-muted'}
+  - screenshot: {name: launch-04-update-controls-host-patches, fullPage: true}

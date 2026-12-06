@@ -3,11 +3,11 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright-core');
 const origin = 'http://127.0.0.1:8766';
-const routes = ['start', 'xoa-hl', ...[
+const routes = ['start', 'guides', ...[
   'first-login', 'create-vm', 'backup-restore', 'maintenance',
   'configuration-backup', 'troubleshooting', 'vm-operations', 'storage-networks',
   'vm-transfer', 'hosts-pools', 'permissions', 'sign-in-otp', 'templates', 'guest-tools', 'concepts', 'configuration', 'automation',
-].map(route => `xoa-hl/${route}`)];
+].map(route => `guides/${route}`)];
 
 async function focused(locator) {
   return locator.evaluate(element => element === document.activeElement);
@@ -51,7 +51,7 @@ async function readableLayout(page, label) {
   const evidence = [];
   for (const lang of ['', 'fr/', 'ja/', 'es/', 'de/']) {
     const code = lang.slice(0, -1) || 'en';
-    const url = `${origin}/${lang}docs/xoa-hl/configuration-backup/`;
+    const url = `${origin}/${lang}docs/guides/configuration-backup/`;
     await page.setViewportSize({width: 1440, height: 1000});
     await page.goto(url, {waitUntil: 'networkidle'});
     await page.keyboard.press('Tab');
@@ -120,15 +120,15 @@ async function readableLayout(page, label) {
     await page.waitForFunction(expected => {
       const first = document.querySelector('.hextra-search-results a');
       return first && first.href === expected;
-    }, `${origin}/${lang}docs/xoa-hl/automation/`);
+    }, `${origin}/${lang}docs/guides/automation/`);
     await page.unroute(searchDataRoute, delaySearchIndex);
     await page.keyboard.press('ArrowDown');
     assert(await page.evaluate(() => !!document.activeElement.closest('.hextra-search-results')), 'search result keyboard focus');
     // Hextra preselects result zero; Down moves to one, Up returns to zero.
     await page.keyboard.press('ArrowUp');
-    assert.equal(await page.evaluate(() => document.activeElement.href), `${origin}/${lang}docs/xoa-hl/automation/`);
+    assert.equal(await page.evaluate(() => document.activeElement.href), `${origin}/${lang}docs/guides/automation/`);
     await page.keyboard.press('Enter');
-    await page.waitForURL(`${origin}/${lang}docs/xoa-hl/automation/`);
+    await page.waitForURL(`${origin}/${lang}docs/guides/automation/`);
 
     await page.setViewportSize({width: 320, height: 800});
     await page.goto(url, {waitUntil: 'networkidle'});

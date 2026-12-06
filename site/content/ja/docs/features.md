@@ -42,7 +42,7 @@ XO Lite は、すべての XCP-ng ホストに同梱される軽量な単一ペ�
 **パッチによる変更点：**
 
 - **「Deploy XOA」**ボタンが、新しい XOA の展開画面を指すようになります。
-- XOA-hl イメージ。
+- XOA-HL イメージ。
 - Vates 公式のイメージ。
 - Ronivay 氏が提供するイメージ。
 - 独自の XOA イメージを展開するための入力欄。
@@ -158,7 +158,7 @@ XCP-ng は初期状態ではインストーラーの ISO を置く場所があ�
 
 **用意されるもの。** 新規インストール時に 20 GB のパーティションを確保し、
 `xcphl-iso` というラベルで ext4 にフォーマットして
-`/var/opt/xen/xcp-hl-iso` にマウントし、**XCP-HL ISO library** という名前の
+`/var/opt/xen/xcp-hl-iso` にマウントし、**XCP-hl ISO library** という名前の
 ISO SR として XAPI に登録します。Xen Orchestra からすぐ見えるので、ISO を
 アップロードし（*Import → Disk* で ISO SR を選択）、追加の設定なしにそこから
 VM を起動できます。
@@ -210,9 +210,9 @@ XAPI は接続し直しますがファイルシステムはマウントされな
 
 [#7 の提供状況](https://github.com/Vagrantin/xcp-hl/issues/7)と[コンテナーのガイド](/docs/guides/containers/)を参照してください。ソースの CI が成功しても、公開済みイメージで使えることの証明にはなりません。
 
-### XOA-hl：管理 Web UI {#xen-orchestraxoa-の展開後}
+### XOA-HL：管理 Web UI {#xen-orchestraxoa-の展開後}
 
-hl イメージを展開すると、専用 VM で Xen Orchestra が動作します。XOA-hl は次の機能を提供します。
+hl イメージを展開すると、専用 VM で Xen Orchestra が動作します。XOA-HL は次の機能を提供します。
 
 - **ホストと VM の管理**：Xen Orchestra 5 の画面でリソースを確認し、仮想マシンを管理します。
 - **バックアップとスケジュールの操作**：ソースからビルドした Xen Orchestra の機能を利用します。
@@ -220,7 +220,7 @@ hl イメージを展開すると、専用 VM で Xen Orchestra が動作しま�
 - **アプライアンスの更新操作**：Settings → XOA-HL Updates から実行します。ホストとアプライアンスの更新は別々です。
 - **整理されたメニュー**：Vates アプライアンスの更新、Hub、proxies、XOSTOR のメニューを非表示にし、コミュニティーバナーから XCP-hl のドキュメントにアクセスできます。
 
-この説明は Xen Orchestra `5.113.2` に固定された `xoa-hl` リリース `v5.113.2_e281c536-ce20` を対象としています。他のイメージでは機能と更新方法が異なります。[更新](/docs/guides/updates)と [XOA-hl コンポーネント](/docs/components/xoa-hl)をご覧ください。
+この説明は Xen Orchestra `5.113.2` に固定された `xoa-hl` リリース `v5.113.2_e281c536-ce20` を対象としています。他のイメージでは機能と更新方法が異なります。[更新](/docs/guides/updates)と [XOA-HL コンポーネント](/docs/components/xoa-hl)をご覧ください。
 
 ---
 

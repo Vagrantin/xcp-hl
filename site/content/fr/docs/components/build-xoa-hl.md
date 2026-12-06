@@ -5,7 +5,7 @@ translationKey: build-xoa-hl
 aliases: ["/fr/developers/build-xoa-hl.html"]
 ---
 
-Chaîne Packer qui construit l'appliance VM XOA-hl sur XCP-ng et produit
+Chaîne Packer qui construit l'appliance VM XOA-HL sur XCP-ng et produit
 l'image XVA que XO Lite CE déploie.
 {class="lead"}
 
@@ -114,7 +114,7 @@ commande du noyau, attend SSH, puis lance les provisionneurs :
    des RPM issues de `build.config`), nécessaires pour accéder à XenStore au
    premier démarrage.
 3. Installer **Node.js 24** (NodeSource).
-4. Installer le **RPM xoa-hl**, ce qui tire toute la pile XOA-hl (voir
+4. Installer le **RPM xoa-hl**, ce qui tire toute la pile XOA-HL (voir
    [`xoa-hl`](/docs/components/xoa-hl) : le RPM livre Xen Orchestra déjà construit dans
    `/opt/xo`, et son `%post` active `redis` + `xo-server`).
 5. Envoyer `xoa-first-boot.sh` / `xoa-credentials.sh` dans `/root/` et les

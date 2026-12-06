@@ -81,8 +81,9 @@ def inspect(site, require_reviewed=False):
         for lang in LANGS:
             if not term.get(lang, {}).get('label') or not term.get(lang, {}).get('definition'):
                 raise ValueError(f'glossary {key}: missing {lang} label/definition')
-    root = site / 'content/en/docs/xoa-hl'
-    pages = sorted(p.relative_to(root) for p in root.rglob('*.md'))
+    root = site / 'content/en/docs/guides'
+    # Guides also holds pages outside the manual; only translationStatus pages are tracked.
+    pages = sorted(p.relative_to(root) for p in root.rglob('*.md') if read_page(p)[0].get('translationStatus'))
     for required in REQUIRED:
         if pathlib.Path(required) not in pages:
             raise ValueError(f'missing required XOA-HL page: {required}')
@@ -103,9 +104,9 @@ def inspect(site, require_reviewed=False):
         if not key or key in keys:
             raise ValueError(f'{rel}: missing/duplicate translationKey')
         keys.add(key)
-        route = 'docs/xoa-hl/' + (str(rel.parent) + '/' if rel.name == '_index.md' and str(rel.parent) != '.' else '' if rel.name == '_index.md' else rel.with_suffix('').as_posix() + '/')
+        route = 'docs/guides/' + (str(rel.parent) + '/' if rel.name == '_index.md' and str(rel.parent) != '.' else '' if rel.name == '_index.md' else rel.with_suffix('').as_posix() + '/')
         for lang in LANGS:
-            other, translated_body = read_page(site / 'content' / lang / 'docs/xoa-hl' / rel)
+            other, translated_body = read_page(site / 'content' / lang / 'docs/guides' / rel)
             if other.get('translationKey') != key or other.get('glossaryTerms') != meta.get('glossaryTerms'):
                 raise ValueError(f'{lang}/{rel}: translation identity/terms differ')
             declared = other.get('translationStatus')

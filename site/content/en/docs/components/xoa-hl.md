@@ -5,7 +5,7 @@ translationKey: xoa-hl
 aliases: ["/developers/xoa-hl.html"]
 ---
 
-XOA-hl software build: patches Xen Orchestra for home-lab use and packages it as an RPM.
+XOA-HL software build: patches Xen Orchestra for home-lab use and packages it as an RPM.
 {class="lead"}
 
 **Repository:** [Vagrantin/xoa-hl](https://github.com/Vagrantin/xoa-hl)
@@ -13,7 +13,7 @@ XOA-hl software build: patches Xen Orchestra for home-lab use and packages it as
 
 ## Purpose
 
-This repo builds **Xen Orchestra HomeLab Edition** (XOA-hl): the full
+This repo builds **Xen Orchestra HomeLab Edition** (XOA-HL): the full
 open-source [`xen-orchestra`](https://github.com/vatesfr/xen-orchestra)
 server + XO 5 web UI, fetched at a pinned upstream commit, patched for
 home-lab use, and packaged for XCP-ng. Each build publishes one artifact

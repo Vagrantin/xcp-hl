@@ -152,11 +152,6 @@ defaultContentLanguageInSubdir = false   # keeps today's URL shapes: /, /fr/…,
     pageRef = '/docs/reference/release-matrix'
     weight = 2
   [[menu.main]]
-    name = 'XOA-HL manual'
-    identifier = 'xoaManualMenu'
-    pageRef = '/docs/xoa-hl/'
-    weight = 2
-  [[menu.main]]
     name = 'Search'
     weight = 3
     [menu.main.params]

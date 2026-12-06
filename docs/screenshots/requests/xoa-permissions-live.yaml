@@ -1,5 +1,5 @@
 id: xoa-permissions-live
-docPage: site/content/en/docs/xoa-hl/permissions.md
+docPage: site/content/en/docs/guides/permissions.md
 target: xoa
 mode: live
 locales: [en, fr, ja]

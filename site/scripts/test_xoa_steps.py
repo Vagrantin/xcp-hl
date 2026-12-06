@@ -51,7 +51,7 @@ title: example
     def test_inventory_includes_pages_without_steps_and_keeps_review_pending(self):
         with tempfile.TemporaryDirectory() as temp:
             site = pathlib.Path(temp) / 'site'
-            root = site / 'content/en/docs/xoa-hl'
+            root = site / 'content/en/docs/guides'
             root.mkdir(parents=True)
             for name, body in [('task', '1. Read it.\n1. Read again.'), ('concept', 'An explanation.')]:
                 (root / f'{name}.md').write_text(

@@ -84,7 +84,7 @@ def numbered_items(text):
 
 
 def inventory(site, source_commit):
-    root = site / 'content/en/docs/xoa-hl'
+    root = site / 'content/en/docs/guides'
     pages = []
     keys = set()
     for path in sorted(root.rglob('*.md')):

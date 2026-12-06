@@ -5,7 +5,7 @@ translationKey: components
 aliases: ["/es/developers/"]
 ---
 
-Todo lo que necesitas para comprender, construir y contribuir a XCP-hl.
+Todo lo que necesita para comprender, construir y contribuir a XCP-hl.
 {class="lead"}
 
 ## Resumen de los repositorios {#repository-overview}
@@ -24,14 +24,14 @@ Vagrantin/xcp-hl          ← docs (this site)
       ├── Vagrantin/xcp-ng-ce-iso   ← ISO assembly + ISO GitHub Releases
       │         │ downloads RPM from xolite-ce and xoa-proxy, assembles ISO
       │
-      ├── Vagrantin/xoa-hl          ← XOA-hl: patched Xen Orchestra (RPM + container)
+      ├── Vagrantin/xoa-hl          ← XOA-HL: patched Xen Orchestra (RPM + container)
       │         ▼
       ├── Vagrantin/build-xoa-hl    ← Packer pipeline → XOA XVA image on XCP-ng
       │         │ publishes the XVA as a GitHub Release (xoa-image-* tags)
       │
 ```
 
-Cada repositorio tiene su propio proceso de GitHub Actions. Están **acoplados de forma flexible**: `xolite-ce` y `xoa-proxy` publican artefactos RPM versionados que `xcp-ng-ce-iso` descarga por etiqueta de publicación. No es necesario descargar juntos los repositorios para las compilaciones habituales. `xoa-hl` construye Xen Orchestra con los parches comunitarios (XOA-hl), y `build-xoa-hl` lo empaqueta en una imagen XVA.
+Cada repositorio tiene su propio proceso de GitHub Actions. Están **acoplados de forma flexible**: `xolite-ce` y `xoa-proxy` publican artefactos RPM versionados que `xcp-ng-ce-iso` descarga por etiqueta de publicación. No es necesario descargar juntos los repositorios para las compilaciones habituales. `xoa-hl` construye Xen Orchestra con los parches comunitarios (XOA-HL), y `build-xoa-hl` lo empaqueta en una imagen XVA.
 
 ---
 
@@ -45,7 +45,7 @@ Cada repositorio tiene su propio proceso de GitHub Actions. Están **acoplados d
 | Empaquetado RPM | `rpmbuild`, `rpmsign`, `createrepo_c` |
 | Ensamblado de la ISO | `create-install-image` (herramientas de XCP-ng, rama master) |
 | Herramientas ISO | `mksquashfs`, `xorriso`, `isohybrid`, `implantisomd5` |
-| Compilación de XOA-hl | Node.js 24 · Espacios de trabajo Yarn · Contenedor AlmaLinux 9 |
+| Compilación de XOA-HL | Node.js 24 · Espacios de trabajo Yarn · Contenedor AlmaLinux 9 |
 | Construcción de la imagen XVA | Packer · Complemento `ddelnano/xenserver` · Kickstart |
 | Entorno de compilación | Docker (`xcp-ng-build-env:8.3`) |
 | Servidor proxy | Rust · `hyper` · `tokio` · `tokio_util::io::ReaderStream` |
@@ -121,7 +121,7 @@ Cada repositorio tiene su propio proceso de GitHub Actions. Están **acoplados d
 ## Decisiones de diseño {#key-design-decisions}
 
 ### División en tres repositorios para la ISO {#three-repo-split-for-the-iso-side}
-Esto se refiere específicamente al proceso de la ISO (`xolite-ce`, `xoa-proxy`, `xcp-ng-ce-iso`); el diagrama anterior muestra cómo encajan los repositorios de XOA-hl en el conjunto de componentes. Separar cada compilación RPM del ensamblado de la ISO mantiene claras las responsabilidades: `xolite-ce` (parches de la interfaz, empaquetado) y `xoa-proxy` (proxy Rust, empaquetado) pueden evolucionar independientemente sin tocar las herramientas ISO, y viceversa. Cada uno publica un RPM versionado y firmado como artefacto de una publicación de GitHub. Esos artefactos se consumen después para construir la ISO.
+Esto se refiere específicamente al proceso de la ISO (`xolite-ce`, `xoa-proxy`, `xcp-ng-ce-iso`); el diagrama anterior muestra cómo encajan los repositorios de XOA-HL en el conjunto de componentes. Separar cada compilación RPM del ensamblado de la ISO mantiene claras las responsabilidades: `xolite-ce` (parches de la interfaz, empaquetado) y `xoa-proxy` (proxy Rust, empaquetado) pueden evolucionar independientemente sin tocar las herramientas ISO, y viceversa. Cada uno publica un RPM versionado y firmado como artefacto de una publicación de GitHub. Esos artefactos se consumen después para construir la ISO.
 
 ### Parchear el código fuente {#patch-at-source-level}
 El parche de XO Lite se aplica al **código fuente** Vue/TypeScript de `xoa-deploy.vue`.
@@ -158,5 +158,5 @@ XCP-hl utiliza un solo par de claves siguiendo el modelo de **clave maestra sin 
 | [xoa-proxy](/docs/components/xoa-proxy) | Proxy HTTP/gzip en Rust para distribuir XVA |
 | [xolite-ce](/docs/components/xolite-ce) | Parche de XO Lite, especificación RPM y proceso de compilación |
 | [xcp-ng-ce-iso](/docs/components/xcp-ng-ce-iso) | Ensamblado de la ISO, herramientas y flujo CI |
-| [xoa-hl](/docs/components/xoa-hl) | Xen Orchestra modificado (XOA-hl), construido y empaquetado como RPM |
+| [xoa-hl](/docs/components/xoa-hl) | Xen Orchestra modificado (XOA-HL), construido y empaquetado como RPM |
 | [build-xoa-hl](/docs/components/build-xoa-hl) | Proceso Packer para construir la imagen XOA XVA en XCP-ng |

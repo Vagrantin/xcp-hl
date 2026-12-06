@@ -5,8 +5,8 @@ translationKey: release-matrix
 aliases: ["/release-matrix/"]
 ---
 
-XCP-hl and XOA-hl are released separately: the ISO you install on the
-host, and the XOA-hl appliance that XO Lite deploys on top of it. This page
+XCP-hl and XOA-HL are released separately: the ISO you install on the
+host, and the XOA-HL appliance that XO Lite deploys on top of it. This page
 records every release of each.
 {class="lead"}
 
@@ -28,7 +28,7 @@ rpm -q xoa-proxy xo-lite-ce xcp-hl-release
 
 {{< release-matrix-legacy >}}
 
-The `xcp-hl-release` column is populated from the RPM recorded in the ISO release notes. Older ISO releases without that provenance show “Not recorded”; their RPM identity is not inferred from the current latest release.
+The `xcp-hl-release` column is populated from the RPM recorded in the ISO release notes. Older ISO releases that did not record it show “Not recorded”; their RPM identity is not inferred from the current latest release.
 
 [`xoa-proxy`](https://github.com/Vagrantin/xoa-proxy) has no upstream column:
 it is original code written for this project, not a fork, so its version is
@@ -39,9 +39,9 @@ carries the CI run number and the source commit it was built from
 scheme, their tag is a build-run identifier and only the RPM states the
 version they shipped.
 
-## XOA-hl {#xoa-hl-releases}
+## XOA-HL {#xoa-hl-releases}
 
-The XOA-hl image is **not** baked into the ISO: XO Lite's deploy button
+The XOA-HL image is **not** baked into the ISO: XO Lite's deploy button
 resolves the newest VM image release at deploy time, so the appliance is
 versioned independently of the ISO. This table records each published image,
 the [`xoa-hl`](https://github.com/Vagrantin/xoa-hl) software release it

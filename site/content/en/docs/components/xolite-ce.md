@@ -19,7 +19,7 @@ directly from the host, and is implemented as a Vue 3 / TypeScript / Vite SPA.
 
 On a standard XCP-ng host, XO Lite's **"Deploy XOA"** screen downloads and imports one
 hardcoded Xen Orchestra image. XCP-hl replaces that screen with an **"XOA Image URL"**
-selector offering four sources: XOA-hl (default), the official Vates image, Ronivay's
+selector offering four sources: XOA-HL (default), the official Vates image, Ronivay's
 image, or a custom XVA URL, plus a **"Verify if ssl certificate is valid"** toggle so
 `xoa-proxy` can accept self-signed certificates upstream.
 

@@ -11,7 +11,7 @@ for lang in en fr ja es de; do
     route="$prefix"
     if [ "$page" = start ]; then route="${prefix}docs/start/"; fi
     if [ "$page" != home ] && [ "$page" != start ]; then
-      route="${prefix}docs/xoa-hl/${page}/"
+      route="${prefix}docs/guides/${page}/"
     fi
     node "$LIGHTHOUSE_CLI" "${base_url%/}/${route}" \
       --chrome-flags='--headless --no-sandbox --disable-gpu' \
