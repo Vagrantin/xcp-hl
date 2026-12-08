@@ -1,5 +1,13 @@
 # Published XOA images, newest first. Unknown identities are deliberately omitted.
 # Historical evidence and limitations: release-provenance.json (reviewed 2026-10-27).
+- image_tag: "xoa-image-20261208-6bff115"
+  build_date: "2026-12-08"
+  asset: "XOA-hl.xva"
+  xoa_hl_version: "v5.113.2_e281c536"
+  rpm_tag: "v5.113.2_e281c536-ce57"
+  rpm: "xoa-hl-5.113.2_e281c536-57.g6bff115.xcpng8.3.el9.x86_64"
+  upstream_xo: "5.113.2"
+  upstream_url: "https://github.com/vatesfr/xen-orchestra/commit/e281c536"
 - image_tag: "xoa-image-20261027-ca44911"
   build_date: "2026-10-27"
   asset: "qa-xoa-build-58.xva"
