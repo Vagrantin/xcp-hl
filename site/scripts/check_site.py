@@ -15,7 +15,7 @@ class Page(HTMLParser):
     def __init__(self, text):
         super().__init__(convert_charrefs=True)
         self.ids, self.links, self.alternates = set(), [], {}
-        self.canonical = self.redirect = self.lang = None
+        self.canonical = self.redirect = self.lang = self.og_image = None
         self.real = False
         self.problems = []
         self.feed(text)
@@ -35,6 +35,10 @@ class Page(HTMLParser):
                 self.canonical = a.get('href')
             if a.get('rel') == 'alternate' and a.get('hreflang'):
                 self.alternates[a['hreflang']] = a.get('href')
+        # Link previews need a local og:image, checked like any other asset.
+        if tag == 'meta' and a.get('property') == 'og:image' and a.get('content'):
+            self.og_image = a['content']
+            self.links.append((a['content'], True))
         if tag == 'meta' and a.get('http-equiv', '').lower() == 'refresh':
             m = re.search(r'url\s*=\s*(.*)', a.get('content', ''), re.I)
             if m:
@@ -57,6 +61,8 @@ def check(root):
     site = urlsplit(base)
     prefix = site.path if site.path.endswith('/') else site.path + '/'
     errors, checked, aliases = [], 0, 0
+    if not pages['index.html'].og_image:
+        errors.append('index.html: missing og:image (link previews fall back to a theme icon)')
 
     def resolve(url, origin):
         u = urlsplit(urljoin(origin, url))

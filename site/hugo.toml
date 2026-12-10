@@ -107,6 +107,9 @@ defaultContentLanguageInSubdir = false   # keeps today's URL shapes: /, /fr/…,
     rel = 'canonical'
 
 [params]
+  # Link-preview image (og:image, twitter:image). Regenerate with scripts/make_brand_images.py.
+  images = ['/images/og-image.png']
+
   # Full-viewport layout. `normal` is 1280px and `wide` is 90rem; `full` is what
   # the issue asks for: no empty margin on a wide display.
   [params.page]
