@@ -5,7 +5,7 @@ description: "XO の設定をエクスポートし、インポートを安全に
 weight: 81
 translationKey: xoa-manual-configuration-backup
 aliases: ["/ja/docs/xoa-hl/configuration-backup/"]
-translationStatus: reviewed
+translationStatus: draft
 sourceRevision: sha256:7253bee39cdfbc3cae5005b54865004870c23646a89087e7f3f6ad399775ad9e
 glossaryTerms: ["appliance", "backup", "host", "vm"]
 ---
@@ -129,13 +129,13 @@ glossaryTerms: ["appliance", "backup", "host", "vm"]
 {{< /details >}}
 ### 対応する復旧の境界 (OP04/OP05) {#supported-recovery-boundary}
 
-対象: XOA-HL ce40 と ce47 の Xen Orchestra 5.113.2（`e281c536`）です。**この版について、これらのガイドは完全なロールバック/ダウングレードや新規イメージからの災害復旧手順をサポートしません。** これは文書化したサポートの制限であり、古い RPM の導入や設定インポートが技術的に不可能という意味ではありません。
+対象：XOA-HL ce40 と ce47 の Xen Orchestra 5.113.2（`e281c536`）。**これらのリリースについて、このガイドはアプライアンス全体のロールバックやダウングレード、新しいイメージからの災害復旧の手順を扱っていません。** これはサポート範囲として明記した制限です。古い RPM のインストールや設定のインポートが、技術的に不可能だという意味ではありません。
 
-設定エクスポートは登録された XO 設定を保存し、OS、RPM トランザクション、ゲストディスク、TLS 鍵、運用者ファイルを保存しません。XOA-HL の更新は `dnf update` であり、データ/OS を一括で戻す機構ではありません。前記 ce43/ce47 設定インポートの結果は完全復旧の証明ではありません。
+設定のエクスポートが保存するのは、登録された XO の設定です。アプライアンスの OS、RPM のトランザクション、ゲストのディスク、TLS の鍵、運用者が管理するファイルは保存されません。XOA-HL の更新処理は前に進む `dnf update` を実行するだけで、データと OS をまとめて元に戻す仕組みはありません。上記の ce43 と ce47 の間での設定のインポートの結果は、アプライアンス全体の復旧を裏付けるものではありません。
 
-手順の提供には、既知イメージと正確な RPM、暗号化設定とパスフレーズ、別途保護した運用者設定/TLS/ローカルファイル、独立 VM バックアップが必要です。故障アプライアンスはオフラインで保持します。設定インポートは接続や予約を有効化し得るため、新規側を全管理ホスト、バックアップ先、本番網から **インポート前** に隔離します。その後、ローカル接続、設定/ファイル、予約無効、意図的な再接続、ゲスト隔離復元、ジョブ重複なしの確認が必要です。失敗時は部分状態が残り得るため、無条件再試行せず使い捨て先を再構築します。
+復旧の手順を提供するには、次のものが必要です：バージョンが分かっているイメージと正確な RPM の識別情報、暗号化した設定のエクスポートとそのパスフレーズ、別に保護した運用者の設定、TLS、その他のローカルファイル、そして独立した VM のバックアップ。故障したアプライアンスは、オフラインのまま保管します。設定をインポートすると接続やスケジュールが有効になることがあるため、代わりのアプライアンスは、設定を**インポートする前に**、管理するすべてのホスト、バックアップ先、本番ネットワークから隔離した状態で起動する必要があります。その後、ローカルからアクセスできること、設定とファイルが復元されたこと、スケジュールが無効であることを確認し、ホストとリモートに意図して接続し直し、ゲストの隔離した復元を行い、ジョブが重複していないことを確認する必要があります。インポートのエラーで中途半端な状態が残ることがあるため、むやみに再試行せず、使い捨ての復元先を作り直してください。
 
-これは今後の試験の前提で、検証済み復旧シーケンスではありません。版固有の試験が通るまでは保守担当者の承認した計画を得てください。`dnf downgrade`、Redis 上書き、旧予約実行機と未確認の新規側の並行接続を近道にしません。
+これらは今後のテストの前提条件であり、新しいイメージからの検証済みの復旧手順ではありません。そのリリースに固有のテストに合格するまでは、メンテナーが承認した復旧計画を用意してください。復旧の近道として、`dnf downgrade` を実行したり、Redis を上書きしたり、未確認の代わりのアプライアンスを古いスケジューラーと並べて接続したりしないでください。
 
 固定ソース: [packages/xo-server/src/xo-mixins/config-management.mjs](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/xo-mixins/config-management.mjs), [packages/xo-server/src/xo-mixins/scheduling.mjs](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/xo-mixins/scheduling.mjs), [packages/xo-server/src/xo-mixins/xen-servers.mjs](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/xo-mixins/xen-servers.mjs).
 

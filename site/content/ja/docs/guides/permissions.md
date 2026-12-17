@@ -5,7 +5,7 @@ description: "ユーザーとグループの作成、VM へのアクセス権の
 weight: 70
 translationKey: xoa-manual-permissions
 aliases: ["/ja/docs/xoa-hl/permissions/"]
-translationStatus: reviewed
+translationStatus: draft
 sourceRevision: sha256:36a1fd474e0908017ea2cac0bbb6a2753ef1e9932baf1c2e9e5916dae165df51
 glossaryTerms: ["appliance", "vm", "host", "pool"]
 ---
@@ -297,38 +297,38 @@ LDAP サインインは、XO アカウントを作成したり、既存のアカ
 - **LDAP**：[設定スキーマ・TLS・テスト・ユーザー登録・任意のグループ同期](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server-auth-ldap/src/index.js)、[プラグインの設定・読み込み・テスト UI](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-web/src/xo-app/settings/plugins/index.js)、[ユーザー登録と同名衝突処理](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/xo-mixins/subjects.mjs)、[認証設定の初期値](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/config.toml)、[XOA-HL のワークスペースビルド](https://github.com/Vagrantin/xoa-hl/blob/a28085219cdfe9d20700e6060377f5059e42e6b5/scripts/build-xo.sh)、[RPM 内容](https://github.com/Vagrantin/xoa-hl/blob/a28085219cdfe9d20700e6060377f5059e42e6b5/SPECS/xoa-hl.spec)。
 - **SAML**：[プラグイン設定・プロファイル属性・ユーザー登録](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server-auth-saml/src/index.js)、[Web の戻り先とトークン作成](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/index.mjs)、[プラグインの読み込み・自動読み込み UI](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-web/src/xo-app/settings/plugins/index.js)、[アカウント名衝突の処理](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/xo-mixins/subjects.mjs)、[XO 5 SAML ガイド](https://docs.xen-orchestra.com/users-and-access/users#saml)。
 {{< /details >}}
-## グループ名変更と入れ子の境界 {#group-modes}
+## グループ名の変更と入れ子の境界 {#group-modes}
 
-対象: XOA-HL ce40 と ce47 の Xen Orchestra 5.113.2（`e281c536`）です。ローカルグループのメンバーはユーザーで、子グループではありません。このバージョンは入れ子のグループを **サポートしません**。ユーザー欄にグループ ID を入れないでください。外部プロバイダーのグループ階層は、そのプロバイダーで別途テストする必要があります。
+対象：XOA-HL ce40 と ce47 の Xen Orchestra 5.113.2（`e281c536`）。ローカルグループに入るのはユーザーで、子グループではありません。このバージョンは、入れ子のローカルグループを **サポートしていません**。ユーザーの欄にグループ ID を入れないでください。外部プロバイダーのグループ階層は、そのプロバイダーで別にテストする必要があります。
 
-1. 独立管理者、通常のメンバーと非メンバーを保持します。既存手順でローカルグループと使い捨て VM の Viewer ACL を作り、グループ ID、メンバー、ACL 主体 ID を記録します。
-2. **Settings → Groups** で一意の名前に変え、Groups、Users、ACLs を読み直します。同じ ID/メンバー、新しい表示名、同じ ACL 主体/役割/対象を確認します。
-3. メンバーの権限と非メンバーの拒否を再確認し、試験 ACL、メンバー、グループの順に削除します。名前衝突やプロバイダー制限は停止して ID/権限を調べます。同期グループの名前変更のためにプロバイダーを解除しません。
+1. 独立した管理者と、通常のテスト用のメンバーと非メンバーの組を用意しておきます。上記の手順で、ローカルグループを 1 つと、使い捨ての VM に対する Viewer のルールを作成します。グループ ID、メンバー、ACL の対象者 ID を記録します。
+2. **Settings → Groups** で、ローカルグループの名前を一意のテスト用の名前に変更します。Groups、Users、ACLs を再読み込みします。グループ ID とメンバーが変わらず、表示名だけが新しくなり、ACL の対象者、ロール、対象オブジェクトが変わっていないことを確認します。
+3. メンバーが操作でき、非メンバーが拒否されることをもう一度テストします。テスト用の ACL とメンバーだけを削除し、その後でグループを削除します。名前の重複やプロバイダーの制限で変更できない場合は作業を止め、再試行の前に識別情報とアクセスが変わっていないことを確認します。同期されたグループの名前を変えるために、プロバイダーとの連携を解除しないでください。
 
-**ラボ結果、2026-11-03:** インストール済みの ce40 アプライアンスで API 経由で確認したところ、ローカルグループの名前を変更しても ID、メンバー一覧、ACL は保たれました。メンバーは引き続き VM を起動・停止でき、非メンバーは拒否され(`not enough permissions`)、オペレーター権限のメンバーは VM の説明を編集できませんでした。入れ子グループは上記のとおり未対応です。ブラウザでの名前変更は実行していません。
+**ラボ結果、2026-11-03:** インストール済みの ce40 アプライアンスで API 経由で確認したところ、ローカルグループの名前を変更しても、ID、メンバー一覧、ACL は保たれました。メンバーは引き続き VM を起動・停止でき、非メンバーは拒否されました（`not enough permissions`）。オペレーターの権限を持つメンバーは、VM の説明を編集できませんでした。入れ子のグループは、上記のとおり未対応です。ブラウザーでの名前の変更は実行していません。
 
-## IP プールと既定共有 {#resource-set-modes}
+## IP プールと既定での共有 {#resource-set-modes}
 
-対象は上記と同じバージョンです。使い捨てリソースセットの試験を管理者、通常メンバー 2 人、非メンバー 1 人で拡張します。
+対象：上記と同じバージョンです。既存の使い捨てのリソースセットのテストを拡張します。管理者はそのままにし、通常のメンバー 2 人と非メンバー 1 人を使います。
 
-1. **Share VMs by default** をオフにし、A として停止 VM を作って ACL を記録します。A が管理でき、B がこのセットから管理権限を得ないことを確認します。一覧の表示だけでは権限の証拠になりません。
-2. 共有を有効化し保存/再読み込み後、A として 2 台目の停止 VM を作ります。ACL、B による無害な説明編集、非メンバーの拒否を確認します。既存 VM は別に確認し、過去の ACL が書き換わるとは仮定しません。
-3. **設定 → IPアドレス (`/#/settings/ips`)** で一意のプールを作り、所有者が予約した試験アドレスと隔離ネットワークだけを指定します。有限 IP クォータでセットに追加し、両方を読み直します。IP プールは許可アドレスの割当管理で、DHCP やゲスト設定ではありません。
-4. A として制限内の停止 VM を作り、VIF にプールのアドレスを 1 個選びます。割当、VIF の許可アドレス、クォータを確認します。通信制限を主張するにはゲスト設定とホストのロックを別に試験します。割当のみの試験では実ネットワークにつなぎません。
-5. 他の資源が正しい状態で、クォータ超過を試し、拒否と VM/VDI/使用量不変を確認します。バックエンドは同じアドレスに複数 VIF を記録できるため、排他割当や重複 IP 防止を仮定しません。試験 VM/VIF を解放し、アドレス/クォータ解放を確認、セットからプールを外して削除します。共有設定を戻し、既知の試験 ACL を明示的に清掃します。
+1. 最初はセットを非公開にしておきます（**Share VMs by default** はオフ）。メンバー A として停止した VM を作成し、その ACL を記録します。A がその VM を管理でき、B はこのセットを通じて管理できないことを確認します。一覧に表示されるだけでは、権限の証明になりません。
+2. **Share VMs by default** を有効にし、保存して再読み込みします。A として 2 台目の停止した VM を作成し、その ACL を確認します。B が無害な説明の編集をできること、非メンバーが拒否されることをテストします。古い VM の実際の扱いは別に記録します。このフラグを切り替えても、過去の ACL がすべて書き換わるとは考えないでください。
+3. **設定 → IPアドレス (`/#/settings/ips`)** で、一意の名前のプールを作成します。アドレスには、所有者がテスト用に予約したものと、隔離した検証用ネットワークだけを使います。有限の IP クォータを付けてこのリソースセットに追加し、両方のオブジェクトを再読み込みします。IP プールが管理するのは許可されたアドレスの割り当てで、DHCP サーバーやゲストのネットワーク設定ではありません。
+4. A として、セットの制限内で停止した VM を 1 台作成し、その VIF にプールのアドレスを 1 つ選びます。プールの割り当て、VIF の許可アドレスの一覧、クォータの使用量を読み戻して確認します。通信が制限されると判断する前に、ゲストの設定とホストのロックを別にテストしてください。割り当てだけのテストでは、VIF を実際のネットワークに接続しないでください。
+5. ほかのリソースには余裕がある状態で、クォータを超える割り当てを試します。クォータによって拒否され、使用量、VDI、VM の一覧が変わらないことを確認します。バックエンドは 1 つのアドレスに複数の VIF を記録できるため、割り当てが排他的になることや、IP アドレスの重複が防がれることは期待しないでください。使い捨ての VIF と VM を解放し、アドレスとクォータが解放されたことを確認します。その後、プールをセットから外してから削除します。共有の設定を元に戻し、把握しているテスト用の ACL を明示的に削除します。
 
-**失敗時：** 予期しない他者権限、部分割当、使用量不一致があれば停止し、ID と権限を記録します。本番アドレスや、説明できない **Recompute all limits** を使いません。
+**失敗した場合：** ほかのユーザーからの想定外のアクセス、一部だけの割り当て、使用量の不一致があれば、作業を止めます。テスト用のオブジェクトだけを修正する前に、ID と権限を記録してください。説明のつかない結果を隠すために、本番のアドレスや **Recompute all limits** を使わないでください。
 
-**ラボ結果、2026-11-03(一部):** API 経由で、リソースセットに割り当てた IP プールは、VIF の許可アドレスが変わると割り当てを記録し、2 つの VIF が同じアドレスを持てました。許可アドレスを空にするとそのエントリは解放されました。VIF をプール外のアドレスへ移し、その VM を削除した後、古いプールのエントリが残りました(古い情報)。プールを確認して消去してください。CPU が残っていない状態で 2 CPU を要する作成は拒否され(`not enough resources in resource set`)、VM を削除すると使用量は解放されました。**既定で共有**は作成フォームの既定値にすぎません。API で `share: true` なしに作成した VM は他のサブジェクトが使えず、`share: true` ありでは他のサブジェクトが起動・停止・編集できました。ブラウザ手順は実行していないため、このケースはまだ十分にテストされていません。
+**ラボ結果、2026-11-03（一部）:** API 経由で確認したところ、リソースセットに割り当てた IP プールは、VIF の許可アドレスが変わったときに割り当てを記録しました。また、2 つの VIF が同じアドレスを持てました。許可アドレスを空にすると、そのエントリは解放されました。VIF をプール外のアドレスに移し、その VM を削除した後も、プールの古いエントリが残りました（古い情報）。プールを確認して削除してください。CPU が残っていない状態で 2 CPU が必要な作成は拒否され（`not enough resources in resource set`）、VM を削除すると使用量は解放されました。**既定で共有** は作成フォームの既定値にすぎません。API で `share: true` を付けずに作成した VM は、ほかのユーザーやグループからは使えませんでした。`share: true` を付けると、そのユーザーやグループが起動、停止、編集できました。ブラウザーでの手順は実行していないため、このケースはまだ十分にテストされていません。
 
-## パスワード忘れ：セルフサービスの再設定なし {#password-reset-boundary}
+## パスワードを忘れた場合：セルフサービスの再設定はない {#password-reset-boundary}
 
-XO 5.113.2 `e281c536` と確認した XOA-HL ce40/ce47 パッチでは、ローカルログインにメールによる忘れたパスワードの再設定フローがありません。`user.changePassword` は旧パスワードが必要で、`user.set` による変更は管理者用、同期アカウントのパスワード変更は拒否します。ローカルのセルフサービス再設定は明示的に **利用不可** で、メール設定の問題ではありません。
+XO 5.113.2 `e281c536` と、確認した XOA-HL ce40/ce47 のパッチでは、ローカルのログイン画面に、パスワードを忘れた場合の再設定やメールによる再設定の機能はありません。`user.changePassword` には古いパスワードが必要です。`user.set` は管理者の権限でパスワードを変更し、同期されたアカウントのパスワード変更は拒否します。つまり、ローカルのセルフサービスによる再設定は **利用できません**。これはメールの設定で解決する問題ではありません。
 
-現在のパスワードがあれば **User** で変更し新規ログインを確認します。忘れた場合は管理者が本人確認し、**Settings → Users** で試験ローカルアカウントだけを再設定します。別の管理者セッションを保ち、新規セッションで旧値の拒否と新値の成功を確認します。外部アカウントはプロバイダーの回復方針に従います。管理者不在なら [コンソール回復](/docs/guides/troubleshooting/#recover-admin-access)の権限/OTP への広い影響を確認し、セルフサービス扱いにしません。
+パスワードが分かっている場合は、**User** で変更し、新しいセッションでログインできることを確認します。分からない場合は、本人確認のできる管理者に依頼し、**Settings → Users** で確認済みのローカルのテスト用アカウントだけを再設定してもらいます。その後、新しいセッションで、古いパスワードが拒否され、新しいパスワードでログインできることをテストします。作業中は、独立した管理者のセッションを維持してください。外部アカウントは、その ID プロバイダーの復旧方針に従います。管理者が誰も残っていない場合は、別の[コンソールからの復旧手順](/docs/guides/troubleshooting/#recover-admin-access)を使います。この手順は権限やワンタイムコードにも広く影響するため、セルフサービスの代わりとして扱わないでください。
 
 固定ソース: [packages/xo-server/src/api/group.mjs](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/api/group.mjs), [packages/xo-server/src/xo-mixins/subjects.mjs](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/xo-mixins/subjects.mjs), [packages/xo-web/src/xo-app/settings/groups/index.js](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-web/src/xo-app/settings/groups/index.js), [packages/xo-server/src/xo-mixins/resource-sets.mjs](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/xo-mixins/resource-sets.mjs), [packages/xo-server/src/xo-mixins/ip-pools.mjs](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/xo-mixins/ip-pools.mjs), [packages/xo-web/src/xo-app/self/index.js](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-web/src/xo-app/self/index.js), [packages/xo-server/src/api/user.mjs](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/api/user.mjs), [packages/xo-server/signin.pug](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/signin.pug).
 
 [IP プール画面](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-web/src/xo-app/settings/ips/index.js).
 
-**ラボ結果、2026-11-03:** インストール済みの ce40 のサインインページには、パスワードを忘れた場合やリセットに関する文言がありません。API には `user.changePassword`(旧パスワードが必要)があり、リセット用メソッドはなく、誤ったパスワードは `invalid credentials` を返します。このリリースでは上記の境界を裏付けます。
+**ラボ結果、2026-11-03:** インストール済みの ce40 のログイン画面には、パスワードを忘れた場合や再設定に関する文言がありません。API には `user.changePassword`（古いパスワードが必要）があり、再設定用のメソッドはありません。誤ったパスワードでは `invalid credentials` が返ります。この結果は、このリリースについて上記の境界を裏付けます。
