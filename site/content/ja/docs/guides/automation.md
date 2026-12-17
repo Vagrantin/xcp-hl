@@ -106,12 +106,12 @@ unset xoa_cli_config xoa_cli_ca
 - **コマンドラインクライアント**：[xo-cli](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-cli/index.mjs)、[クライアントの設定の保存先](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-cli/config.mjs)、[xo-lib](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-lib/src/index.js)。
 - **トークンとインベントリ**：[トークンの API](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/api/token.mjs)、[トークンの有効期限](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/xo-mixins/authentication.mjs)、[インベントリの API](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/api/xo.mjs)、[ユーザーページのトークン](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-web/src/xo-app/user/index.js)。
 {{< /details >}}
-## 変更する CLI/JSON-RPC の演習 (RF01) {#mutating-example}
+## 変更を伴う CLI と JSON-RPC の演習 (RF01) {#mutating-example}
 
-対象は XO 5.113.2 `e281c536`、XOA-HL ce47、同梱 xo-cli 0.32.2 です。先に上記の信頼済み TLS 登録を終えます。**停止した使い捨て VM** の正確な UUID と説明を記録し、通常ユーザーに **その VM のみの Admin** を付与します。独立管理者を保持し、名前や `limit=1` で変更先を決めません。
+対象：XOA-HL ce47 の Xen Orchestra 5.113.2（`e281c536`）と、同梱の xo-cli 0.32.2。先に、上記の信頼された TLS での登録を済ませておきます。使い捨ての**停止した VM** を使い、その正確な UUID と説明を記録します。通常のテストユーザーには、**その VM だけに対する Admin** を付与します。テスト用の権限を取り消すために、別の管理者を確保しておきます。変更する対象を、名前や `limit=1` で探さないでください。
 
-1. 全 `VM_UUID` を記録した UUID に置き換えます。ブラウザーで UUID、停止状態、元の説明を確認します。`vm.set` の定義と対象を先に読みます。
-2. 説明のみ変更し、ブラウザーと新規一覧要求で確認します。`vm.set` は `id` を使います。他メソッドのパラメーター名から推測しません。
+1. すべてのコマンドの `VM_UUID` を、記録した使い捨ての VM の UUID に置き換えます。Web 画面で、UUID、停止状態、元の説明を別に確認します。変更する前に、`vm.set` の定義と、対象のオブジェクトそのものを読みます。
+2. 説明だけを変更し、ブラウザーと、新しいインベントリの要求で確認します。CLI では `id` を使いますが、`vm.start` は別のパラメーターの規約を使います。ほかのメソッドから名前を推測しないでください。
 
 ```bash
 xoa_cli list-commands vm.set
@@ -120,18 +120,18 @@ xoa_cli vm.set --json id=VM_UUID name_description=rf01-disposable-test
 xoa_cli xo.getAllObjects --json 'filter=json:{"id":"VM_UUID"}'
 ```
 
-認証済み `/api/` WebSocket の変更要求は次です。
+変更は、認証済みの `/api/` WebSocket 上で送る次の JSON-RPC メッセージです。
 
 ```json
 {"jsonrpc":"2.0","id":2,"method":"vm.set","params":{"id":"VM_UUID","name_description":"rf01-disposable-test"}}
 ```
 
-3. 記録した元の説明に `vm.set` で戻し、`name_description=...` 引数を引用符で囲みます。独立に読み直し、電源、ディスク、VIF が変わらないことを確認します。
-4. 管理者が試験 ACL のみ削除し、他の権限がないことを確認します。同じ要求を繰り返し、CLI 非ゼロ終了と説明不変を確認します。RPC 成功が空応答でも読み直しは必須です。
-5. 上記手順でトークンを失効し一時設定を削除します。時間切れ、切断、エラー後は書き込み済みの可能性があるため、読み直してから再試行します。破壊的操作を無条件で繰り返しません。
+3. `vm.set` で、記録しておいた元の説明に戻します。`name_description=...` の引数は引用符で囲みます。別の方法で読み戻し、電源、ディスク、VIF が変わっていないことを確認します。
+4. 管理者として、このユーザーのテスト用の Admin 権限だけを削除します（ほかの権限が残っていないことを確認します）。同じ説明の変更要求を繰り返します。CLI が 0 以外の終了コードで失敗し、説明が変わらないことが条件です。成功した RPC の応答が空の場合もあるため、読み戻しによる確認が必要です。
+5. 上記の手順で、トークンを失効させ、一時的なクライアントの設定を削除します。タイムアウト、切断、エラーの後は、サーバーが既に書き込みを適用している可能性があります。再試行の前に、オブジェクトを読んで確認してください。破壊的な変更を、むやみに再試行しないでください。
 
-**確認：** 許可された説明変更/復元が観察でき、権限削除後の同じ要求は VM を変えず拒否されること。1 件の変更契約の確認で、汎用自動化や一覧の秘匿性の保証ではありません。試験済みとするには実機の証拠が必要です。
+**確認：** 許可された説明の変更と、その復元を確認できます。権限を外した後の同じ要求は拒否され、VM は変わりません。これで確認できるのは 1 つの変更操作の動作だけで、自動化全般の安全性やインベントリの秘匿性を保証するものではありません。この演習をテスト済みとするには、インストール済みのアプライアンスでの動作の証拠が必要です。
 
 固定ソース: [packages/xo-server/src/api/vm.mjs](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/api/vm.mjs), [packages/xo-cli/index.mjs](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-cli/index.mjs), [packages/xo-server/src/xo-mixins/acls.mjs](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/xo-mixins/acls.mjs).
 
-**ラボ結果、2026-11-03(CLI は合格、失効は未テスト):** ラボのアプライアンスで、xo-cli 0.32.2 が使い捨ての停止状態 VM の説明を変更し、読み戻しは一致し、元の文字列を復元できました。ユーザーの管理者権限を外した後は、同じリクエストが失敗し(`not enough permissions`、終了コード 1)、ホスト側の独立した読み戻しは変わりませんでした。確認した前提条件: ラボの証明書(`CN=xoa.local`、SAN なし)には `xoa.local` の名前対応とピン留めした CA が必要でした(TLS の回避はしていません)。`register` は端末でパスワードを求め、端末がないと失敗する(`tty.setRawMode is not a function`)ため、テストでは `--token` を使いました。権限のないアカウントが呼んだ `token.delete` は拒否されたため、ブラウザーでの失効はまだテストしていません。
+**ラボ結果、2026-11-03（CLI は合格、失効は未テスト）:** ラボのアプライアンスで、xo-cli 0.32.2 を使って使い捨ての停止状態の VM の説明を変更しました。読み戻した値には変更が反映され、元の文字列にも戻せました。ユーザーの管理者権限を外した後は、同じリクエストが失敗し（`not enough permissions`、終了コード 1）、ホスト側で別に読み戻した値も変わりませんでした。確認できた前提条件：ラボの証明書（`CN=xoa.local`、SAN なし）を使うには、`xoa.local` の名前解決の設定と、ピン留めした CA が必要でした（TLS の検証は回避していません）。`register` は端末でパスワードを求め、端末がないと失敗する(`tty.setRawMode is not a function`)ため、テストでは `--token` を使いました。権限のないアカウントが呼んだ `token.delete` は拒否されたため、ブラウザーでの失効はまだテストしていません。
