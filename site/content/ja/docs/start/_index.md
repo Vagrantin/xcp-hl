@@ -136,4 +136,4 @@ XO Lite の **Deploy XOA** をクリックし、**XOA HomeLab Edition (latest bu
 
 ## ライセンス
 
-XCP-hl は **AGPL-3.0** ライセンスで公開されており、XCP-ng と Xen Orchestra を基にしています。独立したコミュニティープロジェクトです。Vates SAS および XCP-ng プロジェクトとは提携しておらず、承認やサポートも受けていません。
+XCP-hl は **AGPL-3.0** ライセンスで公開されており、XCP-ng と Xen Orchestra を基にしています。独立したコミュニティプロジェクトです。Vates SAS および XCP-ng プロジェクトとは提携しておらず、承認やサポートも受けていません。
