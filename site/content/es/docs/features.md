@@ -151,7 +151,7 @@ Consulte [el estado de entrega en #7](https://github.com/Vagrantin/xcp-hl/issues
 
 ### XOA-HL: la interfaz web de administración {#xen-orchestra-after-xoa-deployment}
 
-Al desplegar la imagen hl obtiene Xen Orchestra en su propia VM. XOA-HL ofrece:
+Al desplegar la imagen XOA-HL obtiene Xen Orchestra en su propia VM. XOA-HL ofrece:
 
 - **Administración de hosts y VM** mediante la interfaz Xen Orchestra 5: inspección de recursos y gestión de máquinas virtuales.
 - **Controles de copia de seguridad y programación** de Xen Orchestra compilado desde el código fuente.

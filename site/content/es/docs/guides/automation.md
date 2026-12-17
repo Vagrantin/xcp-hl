@@ -5,8 +5,8 @@ description: "Consultar el inventario con xo-cli mediante un token de corta dura
 weight: 92
 translationKey: xoa-manual-automation
 aliases: ["/es/docs/xoa-hl/automation/"]
-translationStatus: reviewed
-sourceRevision: sha256:6829a058f8e1e02929babca65a7807fc751539799a159aad05d76ed748fb0833
+translationStatus: draft
+sourceRevision: sha256:644a577e44ce4e1aa3097fbec672bfb0264212cb648596f6b96e2b078a21fd5e
 glossaryTerms: ["appliance", "host", "vm"]
 ---
 
@@ -106,7 +106,7 @@ unset xoa_cli_config xoa_cli_ca
 - **Cliente de línea de comandos**: [xo-cli](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-cli/index.mjs), [dónde guarda el cliente su configuración](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-cli/config.mjs), [xo-lib](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-lib/src/index.js).
 - **Tokens e inventario**: [API de tokens](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/api/token.mjs), [caducidad de los tokens](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/xo-mixins/authentication.mjs), [API de inventario](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/api/xo.mjs), [tokens en la página de usuario](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-web/src/xo-app/user/index.js).
 {{< /details >}}
-## Ejercicio de modificación con CLI y JSON-RPC (RF01) {#mutating-example}
+## Ejercicio de modificación con CLI y JSON-RPC {#mutating-example}
 
 Se aplica a: Xen Orchestra 5.113.2 (`e281c536`) en XOA-HL ce47, con el xo-cli 0.32.2 incluido. Complete antes el registro de confianza descrito arriba. Use una **VM detenida** desechable, anote su UUID exacto y su descripción, y conceda al usuario de prueba normal **Admin solo sobre esa VM**. Mantenga un segundo administrador para revocar el permiso de prueba. No elija el objetivo de una modificación por su nombre ni con `limit=1`.
 

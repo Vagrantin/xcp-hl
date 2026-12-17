@@ -2279,7 +2279,7 @@
   "pendingOwnerReview": [
     {
       "path": "site/content/es/docs/features.md",
-      "currentBodyRevision": "sha256:13b488565557db563bb387d407a865a5583c1ae425621500c64d67b87bf681f4",
+      "currentBodyRevision": "sha256:74eb2f87d6b897919fe25c50038ee0d9b7b3920a353cb6c50f792d9105cc587f",
       "change": "English-source revision of the signing-subkey scope and the xolite-ce unified-diff patch model on top of the previously pending translation; structure matches English",
       "approvalReceipt": null,
       "status": "not reviewed; substantive English-source revision after the 2026-11-10 receipt; needs maintainer review before the next gate",
@@ -2292,7 +2292,7 @@
     },
     {
       "path": "site/content/es/docs/guides/updates.md",
-      "currentBodyRevision": "sha256:0da97ee97006a4dd04113ba3d075c48a68c5e92560442f16fbdd3878a1f8acdb",
+      "currentBodyRevision": "sha256:9a4699aec2c9dfa3278fb66f48bb0fd993df08059c7c6722c1e4d05f2c15232e",
       "change": "translation of main-originated English text added after the owner receipt; structure matches English",
       "approvalReceipt": null,
       "status": "not reviewed; outside the 2026-11-10 receipt; ES/DE cutover timing deferred",
@@ -2331,7 +2331,7 @@
     },
     {
       "path": "site/content/de/docs/features.md",
-      "currentBodyRevision": "sha256:c3340fe06709e1dce8c667c595a74bb25c512bbc63dfa1a24d68334e4bdb571b",
+      "currentBodyRevision": "sha256:277e87de2f557721189cd2879ab38c3d3370d8007a9214cb670a0320d45fb160",
       "change": "English-source revision of the signing-subkey scope and the xolite-ce unified-diff patch model on top of the previously pending translation; structure matches English",
       "approvalReceipt": null,
       "status": "not reviewed; substantive English-source revision after the 2026-11-10 receipt; needs maintainer review before the next gate",
@@ -2344,7 +2344,7 @@
     },
     {
       "path": "site/content/de/docs/guides/updates.md",
-      "currentBodyRevision": "sha256:97754d973c43b65d7022a06254a31d60a73be035004bd9d0c716909657768bff",
+      "currentBodyRevision": "sha256:414fe1127c9a1c7609d4c901fc50c7ef6dd484e0b1f44208a2763106b4a8609a",
       "change": "translation of main-originated English text added after the owner receipt; structure matches English",
       "approvalReceipt": null,
       "status": "not reviewed; outside the 2026-11-10 receipt; ES/DE cutover timing deferred",
@@ -2383,7 +2383,7 @@
     },
     {
       "path": "site/content/fr/docs/features.md",
-      "currentBodyRevision": "sha256:e3ae34c1ec7b4f5a0333f205ea65b7a5c70c350f46616b7b3f20c2c2ed19fe5e",
+      "currentBodyRevision": "sha256:013e2d0eb0af11445e4fc1646d5b859814e6082c1718dfe75daff0608a6008ec",
       "change": "English-source revision of the signing-subkey scope, package names and the xolite-ce unified-diff patch model; structure matches English",
       "approvalReceipt": null,
       "status": "not reviewed; substantive English-source revision after the 2026-11-10 receipt; needs maintainer review before the next gate",
@@ -2567,16 +2567,17 @@
     },
     {
       "path": "site/content/ja/docs/guides/updates.md",
-      "currentBodyRevision": "sha256:0456000b31a240829abf1efa03ec731ab871b0f5c35dbe522835bdd766dfc7a2",
+      "currentBodyRevision": "sha256:5253b0f4dc8ceb9d38973a70cfe0d36487262e52806b8f1c8652495813d85a29",
       "change": "Japanese wording revision for natural phrasing; meaning unchanged; hard-wrapped lines joined; appliance (not VM) reboot sentence corrected to match English",
-      "approvalReceipt": "https://github.com/Vagrantin/xcp-hl/pull/446#issuecomment-7816348807",
-      "status": "reviewed by Vagrantin on 2026-12-18 (technical and language)",
+      "approvalReceipt": null,
+      "status": "not reviewed; English-source correction after the 2026-12-18 approval; needs maintainer review",
       "agentReview": {
         "reviewer": "Claude Opus 5.5 (AI agent)",
         "date": "2026-12-17",
         "report": "branch t3/261217-ja-wording, tracking issue https://github.com/Vagrantin/xcp-hl/issues/443",
         "result": "paragraph comparison against the English source; links, anchors, shortcodes and code unchanged except where noted; not a human review and not a language signoff"
-      }
+      },
+      "previousApprovalReceipt": "https://github.com/Vagrantin/xcp-hl/pull/446#issuecomment-7816348807"
     }
   ]
 }

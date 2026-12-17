@@ -5,8 +5,8 @@ description: "有効期間の短いトークンを使って xo-cli でインベ�
 weight: 92
 translationKey: xoa-manual-automation
 aliases: ["/ja/docs/xoa-hl/automation/"]
-translationStatus: reviewed
-sourceRevision: sha256:6829a058f8e1e02929babca65a7807fc751539799a159aad05d76ed748fb0833
+translationStatus: draft
+sourceRevision: sha256:644a577e44ce4e1aa3097fbec672bfb0264212cb648596f6b96e2b078a21fd5e
 glossaryTerms: ["appliance", "host", "vm"]
 ---
 
@@ -106,7 +106,7 @@ unset xoa_cli_config xoa_cli_ca
 - **コマンドラインクライアント**：[xo-cli](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-cli/index.mjs)、[クライアントの設定の保存先](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-cli/config.mjs)、[xo-lib](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-lib/src/index.js)。
 - **トークンとインベントリ**：[トークンの API](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/api/token.mjs)、[トークンの有効期限](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/xo-mixins/authentication.mjs)、[インベントリの API](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/api/xo.mjs)、[ユーザーページのトークン](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-web/src/xo-app/user/index.js)。
 {{< /details >}}
-## 変更を伴う CLI と JSON-RPC の演習 (RF01) {#mutating-example}
+## 変更を伴う CLI と JSON-RPC の演習 {#mutating-example}
 
 対象：XOA-HL ce47 の Xen Orchestra 5.113.2（`e281c536`）と、同梱の xo-cli 0.32.2。先に、上記の信頼された TLS での登録を済ませておきます。使い捨ての**停止した VM** を使い、その正確な UUID と説明を記録します。通常のテストユーザーには、**その VM だけに対する Admin** を付与します。テスト用の権限を取り消すために、別の管理者を確保しておきます。変更する対象を、名前や `limit=1` で探さないでください。
 

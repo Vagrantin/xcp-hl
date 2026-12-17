@@ -5,8 +5,8 @@ description: "ネットワーク、バックアップ、アップデート、ロ
 weight: 82
 translationKey: xoa-manual-troubleshooting
 aliases: ["/ja/docs/xoa-hl/troubleshooting/"]
-translationStatus: reviewed
-sourceRevision: sha256:5211f66269aa6acf5e3bc92579beed2c5ca2074618b0522ee503a96db798a9a8
+translationStatus: draft
+sourceRevision: sha256:d02559926aa5283dda8eaf0451f4cf4af7e38e2ab516dfbc74d82c609dd9c22f
 glossaryTerms: ["appliance", "backup", "host", "vm"]
 ---
 
@@ -284,7 +284,7 @@ cat /var/lib/xoa-hl/auto-update.status
 - **ネットワークの診断**：[VM のネットワーク画面](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-web/src/xo-app/vm/tab-network.js)、[ホストのネットワーク画面](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-web/src/xo-app/host/tab-network.js)、[プールのネットワーク画面](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-web/src/xo-app/pool/tab-network.js)、[PIF のキャリア表示](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-web/src/common/sorted-table/pifs-column.js)、[ゲストのメトリクスとインターフェースの対応](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/xapi-object-to-xo.mjs)、[サーバーの接続状態](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-web/src/xo-app/settings/servers/index.js)。
 - **管理者の復旧**：[復旧コマンド](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/recover-account-cli.mjs)、[アカウントの更新](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/xo-mixins/subjects.mjs)、[プロバイダーのアカウント照合](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/xo-mixins/subjects.mjs#L264-L320)、[統合の設定](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/config.toml#L48-L57)、[インストール先と設定](https://github.com/Vagrantin/xoa-hl/blob/a28085219cdfe9d20700e6060377f5059e42e6b5/SPECS/xoa-hl.spec)
 {{< /details >}}
-## 展開、ストレージ、ログインの FAQ (OP06) {#failure-faq}
+## 展開、ストレージ、ログインの FAQ {#failure-faq}
 
 対象：XOA-HL ce40 と ce47 の Xen Orchestra 5.113.2（`e281c536`）。まず、実際のイメージ、RPM、ホストのリリース、UTC の時刻、タスクのエラーを記録します。以下の確認で、どの層で失敗しているかが分かります。対処は、その確認に合格して初めて完了とみなします。
 

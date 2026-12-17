@@ -6,7 +6,7 @@ weight: 92
 translationKey: xoa-manual-automation
 aliases: ["/docs/xoa-hl/automation/"]
 translationStatus: source
-sourceRevision: sha256:6829a058f8e1e02929babca65a7807fc751539799a159aad05d76ed748fb0833
+sourceRevision: sha256:644a577e44ce4e1aa3097fbec672bfb0264212cb648596f6b96e2b078a21fd5e
 glossaryTerms: ["appliance", "host", "vm"]
 ---
 
@@ -106,7 +106,7 @@ unset xoa_cli_config xoa_cli_ca
 - **Command-line client**: [xo-cli](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-cli/index.mjs), [where the client stores its settings](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-cli/config.mjs), [xo-lib](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-lib/src/index.js).
 - **Tokens and inventory**: [token API](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/api/token.mjs), [token expiry](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/xo-mixins/authentication.mjs), [inventory API](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/api/xo.mjs), [tokens on the user page](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-web/src/xo-app/user/index.js).
 {{< /details >}}
-## Mutating CLI and JSON-RPC exercise (RF01) {#mutating-example}
+## Mutating CLI and JSON-RPC exercise {#mutating-example}
 
 Applies to: Xen Orchestra 5.113.2 (`e281c536`) in XOA-HL ce47, with the bundled xo-cli 0.32.2. Finish trusted registration above first. Use a disposable **halted VM**, record its exact UUID and description, and give the normal test user **Admin on that VM only**. Keep a second administrator to revoke the test grant. Do not discover a mutation target by name or `limit=1`.
 

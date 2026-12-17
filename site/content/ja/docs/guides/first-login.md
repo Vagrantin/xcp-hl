@@ -5,8 +5,8 @@ description: "XOA-HL にログインし、パスワードを変更して、表�
 weight: 10
 translationKey: xoa-manual-first-login
 aliases: ["/ja/docs/xoa-hl/first-login/"]
-translationStatus: reviewed
-sourceRevision: sha256:88a5e7e2bb6afe5e6c6268f8b59cf1ebe3af45bcb60f3a4a52004ff7c3ce09d0
+translationStatus: draft
+sourceRevision: sha256:63f4d14419499d6f22ad78c6497d80b992f42404da941c14b15a7923c22045cc
 glossaryTerms: ["appliance", "host", "pool", "vm", "xo-lite"]
 ---
 
@@ -72,7 +72,7 @@ glossaryTerms: ["appliance", "host", "pool", "vm", "xo-lite"]
 
 ## 5. インストール済みのバージョンを控える
 
-管理者として **XOについて**（`/#/about`）を開きます。**XOA-HL のバージョン** と **XOA-HL VM のバージョン** を控え、元のファイル名、チェックサム、イメージタグと一緒に保管します。2026-10-27 の 2 つのファイルは、About 画面のバージョン表示が同じです。このページのイメージの確認コマンドで、既定の Redis 設定の違いを見分けられます。後のパッケージ更新で、アプリケーションのバージョンは変わる場合があります。
+管理者として **XOについて**（`/#/about`）を開きます。**XOA-HL のバージョン** と **XOA-HL VM のバージョン** を控え、元のファイル名、チェックサム、イメージタグと一緒に保管します。2026-10-27 の 2 つのファイルは、About 画面のバージョン表示が同じです。下の「再ビルドしたイメージを確認する」のコマンドで、既定の Redis 設定の違いを見分けられます。後のパッケージ更新で、アプリケーションのバージョンは変わる場合があります。
 
 {{< screenshot src="guides/about.png" alt="About ページ。XOA-HL のバージョンと XOA-HL VM のバージョン" >}}
 
@@ -123,7 +123,7 @@ done
 
 XO Lite の展開タブは、処理が終わるまで開いたままにします。再ビルドしたイメージでは、初回起動後に、ゲスト内のクリーンアップ処理によって XAPI の永続的な `xenstore-data` からも `vm-data/admin-account` と `vm-data/system-account-xoa-password` が削除されました。これは [#311](https://github.com/Vagrantin/xcp-hl/issues/311#issuecomment-6439980771) で、XCP-hl v8.3 ホスト 1 台で観測された結果です。古いイメージ、Vates、Ronivay、カスタムイメージや、失敗または中断した展開でも同じ結果になるとは限りません。アカウントが適用された後、上記の手順でホストに残っているキーを確認して削除します。[#310](https://github.com/Vagrantin/xcp-hl/issues/310) の XO Lite の修正は、ほかのイメージソースも対象です。アプリケーションの RPM を更新するだけでは、古いイメージの初期設定スクリプトは置き換わりません。
 
-#310/#311 の修正を含めて再ビルドしたイメージでは、初回起動時の情報取得に失敗すると、意図的にネットワークの起動を停止します。XO Lite では IP アドレスが表示されず、「XOA が応答しません」となる場合があります。VM のコンソールで `systemctl status xoa-first-boot.service` と `/var/log/xoa-first-boot.log` を確認してください。このイメージには、XO Lite から渡す管理者のメールアドレスとパスワードの両方が必要です。このデータがないまま XVA をインポートしても、そのまま成功として扱われることはありません。再起動する前に展開データを修正し、取得に成功するまで認証情報のキーを残してください。情報の取得に成功しても認証情報が適用されない場合は、`systemctl status xoa-credentials.service` を確認し、原因を修正してからサービスを再実行します。root のみが読める `/etc/xoa-first-boot.env` を報告に貼り付けないでください。
+#310/#311 の修正を含めて再ビルドしたイメージでは、初回起動時の情報取得に失敗すると、意図的にネットワークの起動を停止します。XO Lite では IP アドレスが表示されず、「XOA is not responding」となる場合があります。VM のコンソールで `systemctl status xoa-first-boot.service` と `/var/log/xoa-first-boot.log` を確認してください。このイメージには、XO Lite から渡す管理者のメールアドレスとパスワードの両方が必要です。このデータがないまま XVA をインポートしても、そのまま成功として扱われることはありません。再起動する前に展開データを修正し、取得に成功するまで認証情報のキーを残してください。情報の取得に成功しても認証情報が適用されない場合は、`systemctl status xoa-credentials.service` を確認し、原因を修正してからサービスを再実行します。root のみが読める `/etc/xoa-first-boot.env` を報告に貼り付けないでください。
 
 ## うまくいかない場合
 

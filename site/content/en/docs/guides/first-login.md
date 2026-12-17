@@ -6,7 +6,7 @@ weight: 10
 translationKey: xoa-manual-first-login
 aliases: ["/docs/xoa-hl/first-login/"]
 translationStatus: source
-sourceRevision: sha256:88a5e7e2bb6afe5e6c6268f8b59cf1ebe3af45bcb60f3a4a52004ff7c3ce09d0
+sourceRevision: sha256:63f4d14419499d6f22ad78c6497d80b992f42404da941c14b15a7923c22045cc
 glossaryTerms: ["appliance", "host", "pool", "vm", "xo-lite"]
 ---
 
@@ -72,7 +72,7 @@ This setting only changes the XOA-HL interface. The documentation has its own la
 
 ## 5. Note the installed versions
 
-Open **About** (`/#/about`) as an administrator. Note the **XOA-HL version** and the **XOA-HL VM version**, and keep them with the original asset name, checksum and image tag. The two 2026-10-27 assets have the same About version strings. Use the image check above to distinguish their default Redis settings. Package updates can change the application version later.
+Open **About** (`/#/about`) as an administrator. Note the **XOA-HL version** and the **XOA-HL VM version**, and keep them with the original asset name, checksum and image tag. The two 2026-10-27 assets have the same About version strings. Use the check under **Identify the rebuilt image** below to distinguish their default Redis settings. Package updates can change the application version later.
 
 {{< screenshot src="guides/about.png" alt="The About page with the XOA-HL version and the XOA-HL VM version" >}}
 
@@ -123,7 +123,7 @@ A missing key is expected; investigate any removal error. Do not dump the whole 
 
 Keep the XO Lite deployment tab open until it finishes. On the rebuilt image, guest cleanup also removed `vm-data/admin-account` and `vm-data/system-account-xoa-password` from XAPI’s persistent `xenstore-data` after first boot. This was observed on one XCP-hl v8.3 host in [#311](https://github.com/Vagrantin/xcp-hl/issues/311#issuecomment-6439980771). Do not assume the same result for older images, Vates, Ronivay or custom images, or failed or abandoned deployments. Check and remove remaining keys on the host as above, after the accounts have been applied. The XO Lite cleanup fix in [#310](https://github.com/Vagrantin/xcp-hl/issues/310) also covers other image sources. An application RPM update alone does not replace the provisioning scripts in an older image.
 
-For images rebuilt with the #310/#311 fixes, a failed first-boot capture deliberately prevents networking; XO Lite may report "XOA not responding" without an IP address. From the VM console, inspect `systemctl status xoa-first-boot.service` and `/var/log/xoa-first-boot.log`. These images require a complete administrator email and password from XO Lite; importing the XVA without that data is not silently accepted. Correct the provisioning data before rebooting, and keep the credential keys until capture succeeds. If capture succeeded but credentials were not applied, inspect `systemctl status xoa-credentials.service` and retry that service after correcting the cause. Do not copy the root-only `/etc/xoa-first-boot.env` into reports.
+For images rebuilt with the #310/#311 fixes, a failed first-boot capture deliberately prevents networking; XO Lite may report "XOA is not responding" without an IP address. From the VM console, inspect `systemctl status xoa-first-boot.service` and `/var/log/xoa-first-boot.log`. These images require a complete administrator email and password from XO Lite; importing the XVA without that data is not silently accepted. Correct the provisioning data before rebooting, and keep the credential keys until capture succeeds. If capture succeeded but credentials were not applied, inspect `systemctl status xoa-credentials.service` and retry that service after correcting the cause. Do not copy the root-only `/etc/xoa-first-boot.env` into reports.
 
 ## If something goes wrong
 

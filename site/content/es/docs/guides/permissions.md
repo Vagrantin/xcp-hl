@@ -5,8 +5,8 @@ description: "Cree usuarios y grupos, conceda acceso a una VM, delegue recursos 
 weight: 70
 translationKey: xoa-manual-permissions
 aliases: ["/es/docs/xoa-hl/permissions/"]
-translationStatus: reviewed
-sourceRevision: sha256:36a1fd474e0908017ea2cac0bbb6a2753ef1e9932baf1c2e9e5916dae165df51
+translationStatus: draft
+sourceRevision: sha256:06c75e055059f5059863cfb7b28bd0da9799137c44c7f80d15313ec7acda77ea
 glossaryTerms: ["appliance", "vm", "host", "pool"]
 ---
 
@@ -319,7 +319,7 @@ Se aplica a: las mismas versiones que arriba. Amplíe la prueba existente con un
 
 **Fallo:** deténgase ante un acceso inesperado entre usuarios, una asignación parcial o un uso incoherente. Anote los ID y los derechos antes de corregir solo los objetos de prueba. Nunca use direcciones de producción ni **Recompute all limits** para ocultar un resultado sin explicar.
 
-**Resultado de laboratorio, 3 de noviembre de 2026 (parcial):** A través de la API, un grupo de IP asociado a un conjunto de recursos registró la asignación al cambiar una dirección permitida de un VIF, y dos VIF pudieron tener la misma dirección. Vaciar las direcciones permitidas liberó esa entrada. Después de mover un VIF a una dirección fuera del grupo y eliminar su VM, la entrada antigua del grupo permaneció (obsoleta), así que compruebe el grupo y límpielo. Se rechazó una creación que necesitaba dos CPU cuando no quedaba ninguna (`not enough resources in resource set`), y eliminar una VM liberó su uso. **Share by default** es solo el valor predeterminado del formulario de creación: una VM creada a través de la API sin `share: true` no pudo usarla otro usuario o grupo, y con `share: true` ese usuario o grupo pudo iniciarla, detenerla y editarla. No se ejecutaron los pasos en el navegador, así que este caso aún no está probado por completo.
+**Resultado de laboratorio, 3 de noviembre de 2026 (parcial):** A través de la API, un grupo de IP asociado a un conjunto de recursos registró la asignación al cambiar una dirección permitida de un VIF, y dos VIF pudieron tener la misma dirección. Vaciar las direcciones permitidas liberó esa entrada. Después de mover un VIF a una dirección fuera del grupo y eliminar su VM, la entrada antigua del grupo permaneció (obsoleta), así que compruebe el grupo y límpielo. Se rechazó una creación que necesitaba dos CPU cuando no quedaba ninguna (`not enough resources in resource set`), y eliminar una VM liberó su uso. **Share VMs by default** es solo el valor predeterminado del formulario de creación: una VM creada a través de la API sin `share: true` no pudo usarla otro usuario o grupo, y con `share: true` ese usuario o grupo pudo iniciarla, detenerla y editarla. No se ejecutaron los pasos en el navegador, así que este caso aún no está probado por completo.
 
 ## Contraseña olvidada: sin restablecimiento de autoservicio {#password-reset-boundary}
 

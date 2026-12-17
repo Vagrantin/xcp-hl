@@ -5,8 +5,8 @@ description: "Ursachen von Netzwerk-, Sicherungs-, Update- und Anmeldeproblemen 
 weight: 82
 translationKey: xoa-manual-troubleshooting
 aliases: ["/de/docs/xoa-hl/troubleshooting/"]
-translationStatus: reviewed
-sourceRevision: sha256:5211f66269aa6acf5e3bc92579beed2c5ca2074618b0522ee503a96db798a9a8
+translationStatus: draft
+sourceRevision: sha256:d02559926aa5283dda8eaf0451f4cf4af7e38e2ab516dfbc74d82c609dd9c22f
 glossaryTerms: ["appliance", "backup", "host", "vm"]
 ---
 
@@ -284,7 +284,7 @@ Entfernen Sie Passwörter, Token, Cookies, private Hostnamen und Adressen sowie 
 - **Netzwerkdiagnose**: [VM-Netzwerkansicht](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-web/src/xo-app/vm/tab-network.js), [Hostnetzwerkansicht](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-web/src/xo-app/host/tab-network.js), [Poolnetzwerkansicht](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-web/src/xo-app/pool/tab-network.js), [PIF-Carrier-Anzeige](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-web/src/common/sorted-table/pifs-column.js), [Gastmetriken und Schnittstellenzuordnung](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/xapi-object-to-xo.mjs), [Serververbindungszustand](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-web/src/xo-app/settings/servers/index.js).
 - **Administratorwiederherstellung**: [Wiederherstellungsbefehl](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/recover-account-cli.mjs), [Kontoaktualisierung](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/xo-mixins/subjects.mjs), [Zuordnung von Anbieterkonten](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/xo-mixins/subjects.mjs#L264-L320), [Zusammenführungseinstellung](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/config.toml#L48-L57), [Installierter Pfad und Konfiguration](https://github.com/Vagrantin/xoa-hl/blob/a28085219cdfe9d20700e6060377f5059e42e6b5/SPECS/xoa-hl.spec).
 {{< /details >}}
-## FAQ zu Bereitstellung, Speicher und Anmeldung (OP06) {#failure-faq}
+## FAQ zu Bereitstellung, Speicher und Anmeldung {#failure-faq}
 
 Gilt für: Xen Orchestra 5.113.2 (`e281c536`) in XOA-HL ce40 und ce47. Erfassen Sie zuerst das tatsächliche Image, das RPM, die Host-Version, die UTC-Zeit und den Aufgabenfehler. Diese Prüfungen zeigen, welche Schicht ausfällt. Eine Korrektur zählt erst, wenn ihre Prüfung erfolgreich ist.
 
@@ -297,7 +297,7 @@ Gilt für: Xen Orchestra 5.113.2 (`e281c536`) in XOA-HL ce40 und ce47. Erfassen 
 | ISO fehlt oder Upload wird abgelehnt | Unterscheiden Sie eine ISO-Bibliothek mit vorhandenen Medien von beschreibbarem Upload-Speicher. Prüfen Sie vollständige, verifizierte Medien, den gewählten Pool und das SR, und scannen Sie erneut; ein Dateiname ist kein Integritätsnachweis. | Das Installationsmedium ist im vorgesehenen SR sichtbar und startet den isolierten Gast |
 | Passwort wird abgelehnt | Prüfen Sie Appliance-URL und Kontotyp. Zugangsdaten für Web, Gast, SSH und root auf dem Host sind verschieden. Verwenden Sie einen vorhandenen Administrator für ein lokales Zurücksetzen, den Identitätsanbieter für ein externes Konto oder die dokumentierte Wiederherstellung über die Konsole, wenn alle Administratoren verloren sind. Veröffentlichen Sie keine Zugangsdaten und versuchen Sie es nicht fortlaufend erneut. | Eine neue Sitzung mit dem vorgesehenen lokalen oder Anbieterkonto gelingt; ein falsches oder altes Passwort scheitert weiterhin |
 | Passwort funktioniert, aber Einmalcode scheitert | Prüfen Sie die Uhrzeit von Appliance und Authenticator sowie die Registrierung des Kontos. Behalten Sie einen unabhängigen Administratorzugang; folgen Sie der [OTP-Wiederherstellung](/docs/guides/sign-in-otp/). Nehmen Sie niemals QR-Code, Geheimnis oder Code in einen Bericht auf. | Eine neue Anmeldung mit Passwort und Code funktioniert für das vorgesehene Konto |
-| Anmeldung funktioniert, aber eine Aktion wird abgelehnt | Prüfen Sie globale Rolle, genaues Subjekt und Objekt der ACL, Gruppen und geerbte Berechtigungen. Eine ausgeblendete Schaltfläche oder ein lesbares API-Inventar ist keine Berechtigung zum Ändern. Testen Sie nur ein entbehrliches Objekt; vergeben Sie nicht global Admin, um einen ungeklärten Fehler zu verdecken. | Die vorgesehene Aktion funktioniert im gewählten Umfang, und ein Kontrollkonto wird weiterhin abgelehnt |
+| Anmeldung funktioniert, aber eine Aktion wird abgelehnt | Prüfen Sie globale Rolle, genaues Subjekt und Objekt der ACL, Gruppen und geerbte Berechtigungen. Eine sichtbare Schaltfläche oder ein lesbares API-Inventar ist keine Berechtigung zum Ändern. Testen Sie nur ein entbehrliches Objekt; vergeben Sie nicht global Admin, um einen ungeklärten Fehler zu verdecken. | Die vorgesehene Aktion funktioniert im gewählten Umfang, und ein Kontrollkonto wird weiterhin abgelehnt |
 
 Halten Sie nach einer gescheiterten Abhilfe an und sichern Sie den neuen Fehler sowie den tatsächlichen Zustand von VM, Datenträgern und Diensten. Erstellen Sie einen bereinigten Bericht mit erwartetem und tatsächlichem Verhalten sowie dem Versionsumfang; erklären Sie eine Bereitstellung oder Speicherreparatur nicht für erfolgreich, nur weil die Seite neu lädt.
 

@@ -358,6 +358,6 @@ re-imported on each host.
 
 {{< callout type="info" >}}
 Remember that this distribution is in beta. Read the release notes before
-updating: breaking changes are expected at every release, and an update
+updating: any release can bring breaking changes, and an update
 may need manual intervention.
 {{< /callout >}}

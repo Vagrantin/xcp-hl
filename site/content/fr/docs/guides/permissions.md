@@ -5,8 +5,8 @@ description: "Créez des utilisateurs et des groupes, donnez accès à une VM, d
 weight: 70
 translationKey: xoa-manual-permissions
 aliases: ["/fr/docs/xoa-hl/permissions/"]
-translationStatus: reviewed
-sourceRevision: sha256:36a1fd474e0908017ea2cac0bbb6a2753ef1e9932baf1c2e9e5916dae165df51
+translationStatus: draft
+sourceRevision: sha256:06c75e055059f5059863cfb7b28bd0da9799137c44c7f80d15313ec7acda77ea
 glossaryTerms: ["appliance", "vm", "host", "pool"]
 ---
 
@@ -319,7 +319,7 @@ S'applique aux mêmes versions que ci-dessus. Complétez le test du jeu de resso
 
 **Échec :** arrêtez devant accès croisé imprévu, allocation partielle ou usage incohérent. Notez identités et droits avant correction des seuls objets de test. Pas d'adresse de production ni **Recompute all limits** pour masquer l'erreur.
 
-**Résultat du laboratoire, 2026-11-03 (partiel) :** Par l'API, un pool d'IP rattaché à un ensemble de ressources a enregistré l'allocation lorsque l'adresse autorisée d'un VIF changeait, et deux VIF pouvaient porter la même adresse. Vider les adresses autorisées a libéré cette entrée. Après le déplacement d'un VIF vers une adresse hors du pool puis la suppression de sa VM, l'ancienne entrée du pool est restée (périmée) : vérifiez le pool et videz-la. Une création demandant deux CPU alors qu'il n'en restait aucun a été refusée (`not enough resources in resource set`), et la suppression d'une VM a libéré sa consommation. **Share by default** n'est que la valeur par défaut du formulaire de création : une VM créée par l'API sans `share: true` n'était pas utilisable par un autre utilisateur ou groupe, et avec `share: true` cet autre utilisateur ou groupe pouvait la démarrer, l'arrêter et la modifier. Les étapes dans le navigateur n'ont pas été faites : ce cas n'est pas encore entièrement testé.
+**Résultat du laboratoire, 2026-11-03 (partiel) :** Par l'API, un pool d'IP rattaché à un ensemble de ressources a enregistré l'allocation lorsque l'adresse autorisée d'un VIF changeait, et deux VIF pouvaient porter la même adresse. Vider les adresses autorisées a libéré cette entrée. Après le déplacement d'un VIF vers une adresse hors du pool puis la suppression de sa VM, l'ancienne entrée du pool est restée (périmée) : vérifiez le pool et videz-la. Une création demandant deux CPU alors qu'il n'en restait aucun a été refusée (`not enough resources in resource set`), et la suppression d'une VM a libéré sa consommation. **Share VMs by default** n'est que la valeur par défaut du formulaire de création : une VM créée par l'API sans `share: true` n'était pas utilisable par un autre utilisateur ou groupe, et avec `share: true` cet autre utilisateur ou groupe pouvait la démarrer, l'arrêter et la modifier. Les étapes dans le navigateur n'ont pas été faites : ce cas n'est pas encore entièrement testé.
 
 ## Mot de passe oublié : pas de réinitialisation autonome {#password-reset-boundary}
 

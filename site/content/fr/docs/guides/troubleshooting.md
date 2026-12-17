@@ -5,8 +5,8 @@ description: "Trouvez la cause des problèmes de réseau, de sauvegarde, de mise
 weight: 82
 translationKey: xoa-manual-troubleshooting
 aliases: ["/fr/docs/xoa-hl/troubleshooting/"]
-translationStatus: reviewed
-sourceRevision: sha256:5211f66269aa6acf5e3bc92579beed2c5ca2074618b0522ee503a96db798a9a8
+translationStatus: draft
+sourceRevision: sha256:d02559926aa5283dda8eaf0451f4cf4af7e38e2ab516dfbc74d82c609dd9c22f
 glossaryTerms: ["appliance", "backup", "host", "vm"]
 ---
 
@@ -284,7 +284,7 @@ Retirez des journaux et des captures d’écran les mots de passe, jetons, cooki
 - **Diagnostic réseau** : [vue réseau de la VM](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-web/src/xo-app/vm/tab-network.js), [vue réseau de l’hôte](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-web/src/xo-app/host/tab-network.js), [vue réseau du pool](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-web/src/xo-app/pool/tab-network.js), [affichage de la porteuse des PIF](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-web/src/common/sorted-table/pifs-column.js), [métriques de l’invité et correspondance des interfaces](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/xapi-object-to-xo.mjs), [état de connexion des serveurs](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-web/src/xo-app/settings/servers/index.js).
 - **Récupération administrateur** : [commande de récupération](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/recover-account-cli.mjs), [mise à jour du compte](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/xo-mixins/subjects.mjs), [association des comptes du fournisseur](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/xo-mixins/subjects.mjs#L264-L320), [paramètre de fusion](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/config.toml#L48-L57), [chemin installé et configuration](https://github.com/Vagrantin/xoa-hl/blob/a28085219cdfe9d20700e6060377f5059e42e6b5/SPECS/xoa-hl.spec).
 {{< /details >}}
-## FAQ : déploiement, stockage et connexion (OP06) {#failure-faq}
+## FAQ : déploiement, stockage et connexion {#failure-faq}
 
 S'applique à : Xen Orchestra 5.113.2 (`e281c536`) dans XOA-HL ce40 et ce47. Relevez image, RPM, version hôte, heure UTC et erreur avant intervention. Ces contrôles montrent quelle couche échoue. Une correction ne compte qu'une fois son contrôle réussi.
 
@@ -297,7 +297,7 @@ S'applique à : Xen Orchestra 5.113.2 (`e281c536`) dans XOA-HL ce40 et ce47. Rel
 | ISO absent/import refusé | Distinguez bibliothèque existante et stockage inscriptible. Vérifiez média complet/intégrité, pool/SR et rescan. Le nom ne prouve pas l'intégrité. | Média visible sur le bon SR et démarrage invité isolé |
 | Mot de passe refusé | Vérifiez URL et type de compte. Web, invité, SSH et root hôte sont distincts. Administrateur pour compte local, IdP pour compte externe, récupération console sans administrateur. Pas de secrets publiés ni de tentatives continues. | Nouvelle session correcte ; ancien/mauvais mot de passe refusé |
 | OTP refusé | Vérifiez heure appliance/authentificateur et inscription ; gardez un admin indépendant et suivez [récupération OTP](/docs/guides/sign-in-otp/). Aucun code, QR ou secret dans le rapport. | Nouvelle connexion avec mot de passe et code réussie |
-| Action refusée après connexion | Vérifiez rôle global, sujet/objet ACL, groupes et héritage. Bouton caché ou inventaire API ne prouve pas le droit de modifier. Testez une VM jetable sans donner Admin global pour contourner l'erreur. | Action prévue dans son périmètre, compte témoin refusé |
+| Action refusée après connexion | Vérifiez rôle global, sujet/objet ACL, groupes et héritage. Bouton visible ou inventaire API lisible ne prouve pas le droit de modifier. Testez une VM jetable sans donner Admin global pour contourner l'erreur. | Action prévue dans son périmètre, compte témoin refusé |
 
 Après remède en échec, arrêtez et conservez erreur et état réel VM/disque/service. Signalez attendu/réel et versions sans secrets. Recharger une page ne valide pas une réparation.
 
