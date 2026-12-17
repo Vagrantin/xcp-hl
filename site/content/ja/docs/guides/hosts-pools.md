@@ -5,7 +5,7 @@ description: "プールを管理するアプライアンスの確認、ホスト
 weight: 60
 translationKey: xoa-manual-hosts-pools
 aliases: ["/ja/docs/xoa-hl/hosts-pools/"]
-translationStatus: reviewed
+translationStatus: draft
 sourceRevision: sha256:b336998da73830fca5ffa3eb13397102230c28d3bec10fc451949955bf4d11d8
 glossaryTerms: ["appliance", "host", "pool", "xo-lite", "backup"]
 ---
@@ -24,7 +24,7 @@ glossaryTerms: ["appliance", "host", "pool", "xo-lite", "backup"]
 
 {{< screenshot src="guides/pool-general.png" alt="プールの General タブ。ホスト、ストレージ、VM、メモリ使用量" >}}
 
-保存されたサーバーの項目があっても、接続が動作しているとは限りません。接続に失敗した場合は、エラーを読み、[接続ガイド](/docs/guides/first-login/)でアドレス、資格情報、証明書の扱いを確認します。
+保存されたサーバーの項目があっても、接続が動作しているとは限りません。接続に失敗した場合は、エラーを読み、[接続ガイド](/docs/guides/first-login/)でアドレス、認証情報、証明書の扱いを確認します。
 
 [Issue #126](https://github.com/Vagrantin/xcp-hl/issues/126) に記録されたサポート対象のルールは、**あるホストまたはプールを管理する XOA は 1 台だけ**というものです。複数のアプライアンスが技術的には接続できますが、同じプールを複数台から管理することはサポートされません。1 台のアプライアンスで複数のプールを管理することはできます。接続を追加する前に、どのアプライアンスがプールを管理するかを決めます。同じゲストに対して、重複したバックアップスケジュールを動かさないでください。
 
