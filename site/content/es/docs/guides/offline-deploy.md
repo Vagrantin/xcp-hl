@@ -5,14 +5,14 @@ description: "Descargue la imagen de XOA-HL en otro ordenador, compártala en su
 weight: 5
 translationKey: xoa-manual-offline-deploy
 translationStatus: draft
-sourceRevision: sha256:d86d8920c7e080d10c19e48f7c2f890e4389aeea4c58e851be5da8c059db5005
+sourceRevision: sha256:a3253d8e0064e8ff11516d8782be20a0b88df5b842911164d3369d929d40af2b
 glossaryTerms: ["appliance", "host", "sr", "vm", "xo-lite"]
 ---
 
 Use esta guía si el host tiene una conexión a Internet lenta o no tiene conexión. Descargue una sola vez la imagen de XOA-HL en otro ordenador, compártala en su red local y despliéguela desde XO Lite con **Custom URL**.
 
 {{< callout type="info" >}}
-**Se aplica a** la imagen `xoa-image-20261208-6bff115` (archivo `XOA-hl.xva`), XO Lite `xo-lite-ce-0.21.0-40.gad43fa2` y `xoa-proxy-0.1.3.1-73.g1b44984` en XCP-hl 8.3. Probado en un host de laboratorio el 2026-12-17: el host descargó la imagen desde un servidor HTTP simple de la red local, creó la VM, y el appliance arrancó y obtuvo una dirección. En esa prueba no se usó el formulario de XO Lite. Otras versiones pueden ser diferentes.
+**Se aplica a** la imagen `xoa-image-20261208-6bff115` (archivo `XOA-hl.xva`), XO Lite `xo-lite-ce-0.21.0-40.gad43fa2` y `xoa-proxy-0.1.3.2-74.gffd1e24` en XCP-hl 8.3 (publicados juntos en v8.3-ce56 y v8.3-ce57). Probado en un host de laboratorio el 2026-12-17: el host descargó la imagen desde un servidor HTTP simple de la red local, creó la VM, y el appliance arrancó y obtuvo una dirección. En esa prueba no se usó el formulario de XO Lite. El host de laboratorio usaba `xoa-proxy-0.1.3.1-73.g1b44984`, que tiene el mismo código. Otras versiones pueden ser diferentes.
 {{< /callout >}}
 
 ## Por qué la opción predeterminada necesita Internet {#why}

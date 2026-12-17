@@ -5,14 +5,14 @@ description: "別のコンピューターで XOA-HL のイメージをダウン�
 weight: 5
 translationKey: xoa-manual-offline-deploy
 translationStatus: draft
-sourceRevision: sha256:d86d8920c7e080d10c19e48f7c2f890e4389aeea4c58e851be5da8c059db5005
+sourceRevision: sha256:a3253d8e0064e8ff11516d8782be20a0b88df5b842911164d3369d929d40af2b
 glossaryTerms: ["appliance", "host", "sr", "vm", "xo-lite"]
 ---
 
 ホストのインターネット接続が遅い場合や、接続がない場合は、このガイドを使います。別のコンピューターで XOA-HL のイメージを一度だけダウンロードし、ローカルネットワークで共有して、XO Lite の **Custom URL** で展開します。
 
 {{< callout type="info" >}}
-**対象:** イメージ `xoa-image-20261208-6bff115`（ファイル `XOA-hl.xva`）、XCP-hl 8.3 上の XO Lite `xo-lite-ce-0.21.0-40.gad43fa2` と `xoa-proxy-0.1.3.1-73.g1b44984`。2026-12-17 にラボのホストでテストしました。ホストはローカルネットワーク上の通常の HTTP サーバーからイメージをダウンロードして VM を作成し、アプライアンスは起動してアドレスを取得しました。このテストでは XO Lite のフォーム自体は使っていません。ほかのバージョンでは動作が異なる場合があります。
+**対象:** イメージ `xoa-image-20261208-6bff115`（ファイル `XOA-hl.xva`）、XCP-hl 8.3 上の XO Lite `xo-lite-ce-0.21.0-40.gad43fa2` と `xoa-proxy-0.1.3.2-74.gffd1e24`（v8.3-ce56 と v8.3-ce57 で一緒にリリース）。2026-12-17 にラボのホストでテストしました。ホストはローカルネットワーク上の通常の HTTP サーバーからイメージをダウンロードして VM を作成し、アプライアンスは起動してアドレスを取得しました。このテストでは XO Lite のフォーム自体は使っていません。ラボのホストでは、コードが同じ `xoa-proxy-0.1.3.1-73.g1b44984` を使いました。ほかのバージョンでは動作が異なる場合があります。
 {{< /callout >}}
 
 ## 既定の選択肢にインターネットが必要な理由 {#why}
