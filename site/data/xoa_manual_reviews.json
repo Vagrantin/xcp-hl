@@ -680,6 +680,40 @@
         "reviewedAt": "2026-11-30",
         "reviewUrl": "https://github.com/Vagrantin/xcp-hl/pull/437#issuecomment-7270348047"
       }
+    },
+    "xoa-manual-offline-deploy": {
+      "fr": {
+        "sourceRevision": "sha256:a3253d8e0064e8ff11516d8782be20a0b88df5b842911164d3369d929d40af2b",
+        "translationRevision": "sha256:17556cc0f67157b3a7c4b7587267b443f3569a80380e4c6a6a7c273f5bfc346d",
+        "technicalReviewer": "Vagrantin",
+        "languageReviewer": "Vagrantin",
+        "reviewedAt": "2026-12-18",
+        "reviewUrl": "https://github.com/Vagrantin/xcp-hl/pull/444#issuecomment-7813801570"
+      },
+      "ja": {
+        "sourceRevision": "sha256:a3253d8e0064e8ff11516d8782be20a0b88df5b842911164d3369d929d40af2b",
+        "translationRevision": "sha256:5458da0603504a0a46f50058a60087093d4bce0b5e4744b0469421c17a3a39e6",
+        "technicalReviewer": "Vagrantin",
+        "languageReviewer": "Vagrantin",
+        "reviewedAt": "2026-12-18",
+        "reviewUrl": "https://github.com/Vagrantin/xcp-hl/pull/444#issuecomment-7813801570"
+      },
+      "es": {
+        "sourceRevision": "sha256:a3253d8e0064e8ff11516d8782be20a0b88df5b842911164d3369d929d40af2b",
+        "translationRevision": "sha256:4235c087575d931048e1fd9c1ee380b8e21238af7f32fbfe24672edb18361a87",
+        "technicalReviewer": "Vagrantin",
+        "languageReviewer": "Vagrantin",
+        "reviewedAt": "2026-12-18",
+        "reviewUrl": "https://github.com/Vagrantin/xcp-hl/pull/444#issuecomment-7813801570"
+      },
+      "de": {
+        "sourceRevision": "sha256:a3253d8e0064e8ff11516d8782be20a0b88df5b842911164d3369d929d40af2b",
+        "translationRevision": "sha256:b46e62b5b91ec47b12e313f8850c781e0c421445e2a063ad4ca0be2bb046b005",
+        "technicalReviewer": "Vagrantin",
+        "languageReviewer": "Vagrantin",
+        "reviewedAt": "2026-12-18",
+        "reviewUrl": "https://github.com/Vagrantin/xcp-hl/pull/444#issuecomment-7813801570"
+      }
     }
   }
 }
