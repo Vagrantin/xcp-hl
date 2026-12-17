@@ -5,7 +5,7 @@ description: "プールを管理するアプライアンスの確認、ホスト
 weight: 60
 translationKey: xoa-manual-hosts-pools
 aliases: ["/ja/docs/xoa-hl/hosts-pools/"]
-translationStatus: draft
+translationStatus: reviewed
 sourceRevision: sha256:b336998da73830fca5ffa3eb13397102230c28d3bec10fc451949955bf4d11d8
 glossaryTerms: ["appliance", "host", "pool", "xo-lite", "backup"]
 ---

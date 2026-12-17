@@ -5,7 +5,7 @@ description: "VM をバックアップして安全なコピーに復元し、ス
 weight: 30
 translationKey: xoa-manual-backup-restore
 aliases: ["/ja/docs/xoa-hl/backup-restore/"]
-translationStatus: draft
+translationStatus: reviewed
 sourceRevision: sha256:0acd1e7e391e397d04b996dafa08f53e3be2266751000b6fb9a66328bd125cdf
 glossaryTerms: ["appliance", "backup", "host", "snapshot", "sr", "vm"]
 ---

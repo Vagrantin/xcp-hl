@@ -5,7 +5,7 @@ description: "ユーザーとグループの作成、VM へのアクセス権の
 weight: 70
 translationKey: xoa-manual-permissions
 aliases: ["/ja/docs/xoa-hl/permissions/"]
-translationStatus: draft
+translationStatus: reviewed
 sourceRevision: sha256:36a1fd474e0908017ea2cac0bbb6a2753ef1e9932baf1c2e9e5916dae165df51
 glossaryTerms: ["appliance", "vm", "host", "pool"]
 ---

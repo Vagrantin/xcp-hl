@@ -5,7 +5,7 @@ description: "VM をプール内の別のホストへ移行し、XVA ファイ�
 weight: 43
 translationKey: xoa-manual-vm-transfer
 aliases: ["/ja/docs/xoa-hl/vm-transfer/"]
-translationStatus: draft
+translationStatus: reviewed
 sourceRevision: sha256:ff5a6d873222c2c83fc1bf3f90891bc9441cca534577d8dd56f556476d5464f5
 glossaryTerms: ["vm", "host", "pool", "sr", "snapshot", "backup"]
 ---

@@ -5,7 +5,7 @@ description: "コンソールの利用、VM の起動と停止、スナップシ
 weight: 40
 translationKey: xoa-manual-vm-operations
 aliases: ["/ja/docs/xoa-hl/vm-operations/"]
-translationStatus: draft
+translationStatus: reviewed
 sourceRevision: sha256:68a7283fd93120dead4d1035cf1ab1b0dd353383109afd00f5711d5d938aa21f
 glossaryTerms: ["vm", "snapshot", "backup", "sr"]
 ---

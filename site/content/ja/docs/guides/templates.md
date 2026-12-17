@@ -5,7 +5,7 @@ description: "準備した VM のコピーをテンプレートに変換し、�
 weight: 42
 translationKey: xoa-manual-templates
 aliases: ["/ja/docs/xoa-hl/templates/"]
-translationStatus: draft
+translationStatus: reviewed
 sourceRevision: sha256:5ab365626ba6fdcf5c59074690eb9f4161198fcfe695b4cbbb23426e74853d47
 glossaryTerms: ["backup", "pool", "sr", "vm"]
 ---

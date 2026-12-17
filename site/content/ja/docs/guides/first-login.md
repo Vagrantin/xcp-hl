@@ -5,7 +5,7 @@ description: "XOA-HL にログインし、パスワードを変更して、表�
 weight: 10
 translationKey: xoa-manual-first-login
 aliases: ["/ja/docs/xoa-hl/first-login/"]
-translationStatus: draft
+translationStatus: reviewed
 sourceRevision: sha256:88a5e7e2bb6afe5e6c6268f8b59cf1ebe3af45bcb60f3a4a52004ff7c3ce09d0
 glossaryTerms: ["appliance", "host", "pool", "vm", "xo-lite"]
 ---

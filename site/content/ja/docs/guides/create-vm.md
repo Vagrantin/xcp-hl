@@ -5,7 +5,7 @@ description: "インストール用 ISO をアップロードし、VM を作成�
 weight: 20
 translationKey: xoa-manual-create-vm
 aliases: ["/ja/docs/xoa-hl/create-vm/"]
-translationStatus: draft
+translationStatus: reviewed
 sourceRevision: sha256:351e2a10de00b66638803a6bddf96a041e2f7a4c74e7afb803962716d283c5fc
 glossaryTerms: ["backup", "host", "pool", "snapshot", "sr", "vm"]
 ---

@@ -5,7 +5,7 @@ description: "XO の設定をエクスポートし、インポートを安全に
 weight: 81
 translationKey: xoa-manual-configuration-backup
 aliases: ["/ja/docs/xoa-hl/configuration-backup/"]
-translationStatus: draft
+translationStatus: reviewed
 sourceRevision: sha256:7253bee39cdfbc3cae5005b54865004870c23646a89087e7f3f6ad399775ad9e
 glossaryTerms: ["appliance", "backup", "host", "vm"]
 ---
