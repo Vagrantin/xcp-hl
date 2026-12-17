@@ -2279,7 +2279,7 @@
   "pendingOwnerReview": [
     {
       "path": "site/content/es/docs/features.md",
-      "currentBodyRevision": "sha256:9463f340e2cdf6dad327026c48bfe8462e6f9b2e5b3570c63ddb57726ca3f7be",
+      "currentBodyRevision": "sha256:13b488565557db563bb387d407a865a5583c1ae425621500c64d67b87bf681f4",
       "change": "English-source revision of the signing-subkey scope and the xolite-ce unified-diff patch model on top of the previously pending translation; structure matches English",
       "approvalReceipt": null,
       "status": "not reviewed; substantive English-source revision after the 2026-11-10 receipt; needs maintainer review before the next gate",
@@ -2292,7 +2292,7 @@
     },
     {
       "path": "site/content/es/docs/guides/updates.md",
-      "currentBodyRevision": "sha256:5a83720b8cf410bf7bd20e1d4a26b81c3e5f99750e13799c6d457c6005a8e05f",
+      "currentBodyRevision": "sha256:0da97ee97006a4dd04113ba3d075c48a68c5e92560442f16fbdd3878a1f8acdb",
       "change": "translation of main-originated English text added after the owner receipt; structure matches English",
       "approvalReceipt": null,
       "status": "not reviewed; outside the 2026-11-10 receipt; ES/DE cutover timing deferred",
@@ -2305,7 +2305,7 @@
     },
     {
       "path": "site/content/es/docs/reference/roadmap.md",
-      "currentBodyRevision": "sha256:d4706ccbf38ec4e794d29356033fdbf3cd3491b8c00dd1a8821d1e4edd8ffaae",
+      "currentBodyRevision": "sha256:8b9adc577cecad0cb3ea8c6839fb4c577432be7ec9d5f7646b8c484c7b919f85",
       "change": "translation of main-originated English text added after the owner receipt; structure matches English",
       "approvalReceipt": null,
       "status": "not reviewed; outside the 2026-11-10 receipt; ES/DE cutover timing deferred",
@@ -2318,7 +2318,7 @@
     },
     {
       "path": "site/content/es/docs/components/known-observations/network-vlan-ce51.md",
-      "currentBodyRevision": "sha256:a235ba84a0d35b829603e057b54ef216aefd8d00a8dfac14f82ec896e75d2458",
+      "currentBodyRevision": "sha256:b6b7d0d4e04fb760f2f370b3e80fcad2ffa091301c10b4390948f99a49ed4158",
       "change": "translation of main-originated English text added after the owner receipt; structure matches English",
       "approvalReceipt": null,
       "status": "not reviewed; outside the 2026-11-10 receipt; ES/DE cutover timing deferred",
@@ -2331,7 +2331,7 @@
     },
     {
       "path": "site/content/de/docs/features.md",
-      "currentBodyRevision": "sha256:b0c871c292aebccb52c0d2113e7ad781880a0f88e189147f6ccd0d3916c7c2a4",
+      "currentBodyRevision": "sha256:c3340fe06709e1dce8c667c595a74bb25c512bbc63dfa1a24d68334e4bdb571b",
       "change": "English-source revision of the signing-subkey scope and the xolite-ce unified-diff patch model on top of the previously pending translation; structure matches English",
       "approvalReceipt": null,
       "status": "not reviewed; substantive English-source revision after the 2026-11-10 receipt; needs maintainer review before the next gate",
@@ -2344,7 +2344,7 @@
     },
     {
       "path": "site/content/de/docs/guides/updates.md",
-      "currentBodyRevision": "sha256:ef2ed852a71e4719604ddee2b613a99b8c30d0d73a02c4105270e9d3ffc7504b",
+      "currentBodyRevision": "sha256:97754d973c43b65d7022a06254a31d60a73be035004bd9d0c716909657768bff",
       "change": "translation of main-originated English text added after the owner receipt; structure matches English",
       "approvalReceipt": null,
       "status": "not reviewed; outside the 2026-11-10 receipt; ES/DE cutover timing deferred",
@@ -2357,7 +2357,7 @@
     },
     {
       "path": "site/content/de/docs/reference/roadmap.md",
-      "currentBodyRevision": "sha256:bbf66fceed4cc2d43eaa3bd72b847ea5dc7ed9c085ac26e0799e1d0443ff771f",
+      "currentBodyRevision": "sha256:bcd55c154988aacbebdc637f045d86c66c5c87b576c580a3ba3afe46a067b0cd",
       "change": "translation of main-originated English text added after the owner receipt; structure matches English",
       "approvalReceipt": null,
       "status": "not reviewed; outside the 2026-11-10 receipt; ES/DE cutover timing deferred",
@@ -2370,7 +2370,7 @@
     },
     {
       "path": "site/content/de/docs/components/known-observations/network-vlan-ce51.md",
-      "currentBodyRevision": "sha256:b6f618f5dcfe09e37b3035365ad0b046734eace64b0bcbb7708acfb7de53a06d",
+      "currentBodyRevision": "sha256:d9dd6d64cacf12ddee95322d6cb6402b24bb693aa6d9da47414ac2d1aee96e4a",
       "change": "translation of main-originated English text added after the owner receipt; structure matches English",
       "approvalReceipt": null,
       "status": "not reviewed; outside the 2026-11-10 receipt; ES/DE cutover timing deferred",
@@ -2383,7 +2383,7 @@
     },
     {
       "path": "site/content/fr/docs/features.md",
-      "currentBodyRevision": "sha256:519023a5e4125be06e87fd807ea7f868be3ccae74d06b8b478c0714a7275966b",
+      "currentBodyRevision": "sha256:e3ae34c1ec7b4f5a0333f205ea65b7a5c70c350f46616b7b3f20c2c2ed19fe5e",
       "change": "English-source revision of the signing-subkey scope, package names and the xolite-ce unified-diff patch model; structure matches English",
       "approvalReceipt": null,
       "status": "not reviewed; substantive English-source revision after the 2026-11-10 receipt; needs maintainer review before the next gate",
@@ -2396,7 +2396,7 @@
     },
     {
       "path": "site/content/ja/docs/features.md",
-      "currentBodyRevision": "sha256:7b2cb7d4a2f97b6f733e3c9be827214fbe4e94816500b1ff423715bfd6e8a81e",
+      "currentBodyRevision": "sha256:21de46f38a138ad53ff07676cf12cc13ed79e481a947ad28f39f895fa906ec9f",
       "change": "English-source revision of the signing-subkey scope, package names and the xolite-ce unified-diff patch model; structure matches English",
       "approvalReceipt": null,
       "status": "not reviewed; substantive English-source revision after the 2026-11-10 receipt; needs maintainer review before the next gate",
@@ -2409,7 +2409,7 @@
     },
     {
       "path": "site/content/fr/docs/components/_index.md",
-      "currentBodyRevision": "sha256:4d5dd61d14b33acf1e84e12f7c08e16e70843d81b03aca25988c8f56f10938fb",
+      "currentBodyRevision": "sha256:362cba9951dc29a465b40e008a0508dcb2e500f2468b07f5492ffc64a47e14e9",
       "change": "English-source revision of the signing-subkey scope, package names and the xolite-ce unified-diff patch model; structure matches English",
       "approvalReceipt": null,
       "status": "not reviewed; substantive English-source revision after the 2026-11-10 receipt; needs maintainer review before the next gate",
@@ -2422,7 +2422,7 @@
     },
     {
       "path": "site/content/ja/docs/components/_index.md",
-      "currentBodyRevision": "sha256:1ccd20a4bbaf832b1c3a1022f47d37870467b0f997b7679912445b53cf567f97",
+      "currentBodyRevision": "sha256:7cb102d61d1871c66c6b49754ce8bbed2d3403fd25777329395a5ebcb719f2c1",
       "change": "English-source revision of the signing-subkey scope, package names and the xolite-ce unified-diff patch model; structure matches English",
       "approvalReceipt": null,
       "status": "not reviewed; substantive English-source revision after the 2026-11-10 receipt; needs maintainer review before the next gate",
@@ -2435,7 +2435,7 @@
     },
     {
       "path": "site/content/es/docs/components/_index.md",
-      "currentBodyRevision": "sha256:c9e2edd5c4a9eb255206ab39929bf3e243eb881aef4e96558202b661e8b167db",
+      "currentBodyRevision": "sha256:dbec91ab47123e311c5986caa5ab3eafc075cfe432ce1f45c52646d9b0933bfb",
       "change": "English-source revision of the signing-subkey scope, package names and the xolite-ce unified-diff patch model; structure matches English",
       "approvalReceipt": null,
       "status": "not reviewed; substantive English-source revision after the 2026-11-10 receipt; needs maintainer review before the next gate",
@@ -2448,7 +2448,7 @@
     },
     {
       "path": "site/content/de/docs/components/_index.md",
-      "currentBodyRevision": "sha256:ca38854b10e3e031bdc20348b600b95d1194cb3d089c05dc3973f2ea8e86ca1c",
+      "currentBodyRevision": "sha256:abb861bd17ad2da67716e8048478eb510a81cb4f77fa09d16c1679ec53e08184",
       "change": "English-source revision of the signing-subkey scope, package names and the xolite-ce unified-diff patch model; structure matches English",
       "approvalReceipt": null,
       "status": "not reviewed; substantive English-source revision after the 2026-11-10 receipt; needs maintainer review before the next gate",
@@ -2461,7 +2461,7 @@
     },
     {
       "path": "site/content/fr/docs/components/xolite-ce.md",
-      "currentBodyRevision": "sha256:e48ab6ae8f014c556a054a2930ea1c81b11b5c3053baee6c2bdbed97359e57ea",
+      "currentBodyRevision": "sha256:61899f3d4dfb33d5642fec15d8d7d0e5dec7f43f6c7c1043da6849fe087035b5",
       "change": "English-source revision of the signing-subkey scope, package names and the xolite-ce unified-diff patch model, restated in the present tense; structure matches English",
       "approvalReceipt": null,
       "status": "not reviewed; substantive English-source revision after the 2026-11-10 receipt; needs maintainer review before the next gate",
@@ -2474,7 +2474,7 @@
     },
     {
       "path": "site/content/ja/docs/components/xolite-ce.md",
-      "currentBodyRevision": "sha256:e019fed4ea40dd6aebc016818bc6893115e24c4f88f9c8b0fae01c078fef8038",
+      "currentBodyRevision": "sha256:c333e82ef1cf3166c9ba47e1e906a1f9dec91a146d2b50f3ef3d31e91fb6bfe2",
       "change": "English-source revision of the signing-subkey scope, package names and the xolite-ce unified-diff patch model, restated in the present tense; structure matches English",
       "approvalReceipt": null,
       "status": "not reviewed; substantive English-source revision after the 2026-11-10 receipt; needs maintainer review before the next gate",
@@ -2487,7 +2487,7 @@
     },
     {
       "path": "site/content/es/docs/components/xolite-ce.md",
-      "currentBodyRevision": "sha256:4c8f0d7edfc20fc7defed27ccfe4a9d4f7ead90e8eb14e841fe3a40ac01b64e6",
+      "currentBodyRevision": "sha256:78c0b06fdaa498b059b81bae05313cad6a9873f82cc484d1499be323127f7995",
       "change": "English-source revision of the signing-subkey scope, package names and the xolite-ce unified-diff patch model, restated in the present tense; structure matches English",
       "approvalReceipt": null,
       "status": "not reviewed; substantive English-source revision after the 2026-11-10 receipt; needs maintainer review before the next gate",
@@ -2500,7 +2500,7 @@
     },
     {
       "path": "site/content/de/docs/components/xolite-ce.md",
-      "currentBodyRevision": "sha256:be8ffc234daab00e61660d54bfee230e055e7993768bdb4e7e0677e78464eacf",
+      "currentBodyRevision": "sha256:f529500804bad59531c670d8476a416a923b3fc8de416e643766b94c9c64e246",
       "change": "English-source revision of the signing-subkey scope, package names and the xolite-ce unified-diff patch model, restated in the present tense; structure matches English",
       "approvalReceipt": null,
       "status": "not reviewed; substantive English-source revision after the 2026-11-10 receipt; needs maintainer review before the next gate",

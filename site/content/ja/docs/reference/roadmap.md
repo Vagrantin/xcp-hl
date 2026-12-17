@@ -76,30 +76,15 @@ aliases: ["/ja/roadmap.html"]
 
 ### GPG 鍵：モジュールごとに 1 つの署名鍵 {#gpg-鍵-モジュールごとに-1-つの署名鍵}
 
-[xcp-hl#3](https://github.com/Vagrantin/xcp-hl/issues/3) で決めた統一的な
-GPG の構成は実装済みです。オフラインのマスターキーと 2 つの署名用サブキー
-（RPM 用と ISO 用）を用意し、公開鍵を keys.openpgp.org で公開しています。
-[GPG 署名](/docs/components/#gpg-signing)を参照してください。残っている改善点は、
-共通になっている RPM 用サブキーを分けて、モジュールごとに専用の鍵を持たせる
-ことです（`xo-lite-ce` の RPM 用、`xoa-proxy` の RPM 用、ISO 用）。
+[xcp-hl#3](https://github.com/Vagrantin/xcp-hl/issues/3) で決めた統一的なGPG の構成は実装済みです。オフラインのマスターキーと 2 つの署名用サブキー（RPM 用と ISO 用）を用意し、公開鍵を keys.openpgp.org で公開しています。[GPG 署名](/docs/components/#gpg-signing)を参照してください。残っている改善点は、共通になっている RPM 用サブキーを分けて、モジュールごとに専用の鍵を持たせることです（`xo-lite-ce` の RPM 用、`xoa-proxy` の RPM 用、ISO 用）。
 
 ### アップストリームのバージョンの自動追跡 {#アップストリームのバージョンの自動追跡}
 
-Rust 製のデーモン
-[`buildorchestration`](https://github.com/Vagrantin/buildorchestration)
-は、すでに毎日のタイマーですべてのコンポーネントのビルドを実行・監視し、
-最新の GitHub リリースがすでに最新のコンポーネントは飛ばし、失敗した CI の
-ログをローカルの LLM（Ollama）で診断します。残っているのは、XCP-ng 8.x の
-新しいポイントリリースや XO Lite のバージョン更新を検出し、固定している
-バージョン（たとえば `xolite-ce` の `UPSTREAM_TAG`）を更新するプルリクエストを
-自動で作ることです。
+Rust 製のデーモン[`buildorchestration`](https://github.com/Vagrantin/buildorchestration)は、すでに毎日のタイマーですべてのコンポーネントのビルドを実行・監視し、最新の GitHub リリースがすでに最新のコンポーネントは飛ばし、失敗した CI のログをローカルの LLM（Ollama）で診断します。残っているのは、XCP-ng 8.x の新しいポイントリリースや XO Lite のバージョン更新を検出し、固定しているバージョン（たとえば `xolite-ce` の `UPSTREAM_TAG`）を更新するプルリクエストを自動で作ることです。
 
 ### answerfile.xml による自動インストールへの対応
 
-完全に無人での HL の展開（PXE ブートやスクリプトによる構築）に使える
-`answerfile.xml` の例を用意します。これには応答ファイルを `install.img`
-（SquashFS）の中に入れる必要がありますが、現在のビルドのパイプラインは
-すでにそれに対応しています。
+完全に無人での HL の展開（PXE ブートやスクリプトによる構築）に使える`answerfile.xml` の例を用意します。これには応答ファイルを `install.img`（SquashFS）の中に入れる必要がありますが、現在のビルドのパイプラインはすでにそれに対応しています。
 
 ## 完了した項目
 
