@@ -108,6 +108,8 @@ Click **Deploy XOA** in XO Lite and choose **XOA HomeLab Edition (latest build)*
 
 The host downloads the selected image and creates the appliance VM from it. The image is fetched at deployment time, so its version does not depend on the ISO version.
 
+No internet access at the host's site? [Deploy XOA-HL without internet access](/docs/guides/offline-deploy/) from an image that you serve on your local network.
+
 <span id="start-connect-host"></span>
 
 ### 4 · Connect XO to your host
