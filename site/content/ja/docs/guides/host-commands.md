@@ -4,7 +4,7 @@ linkTitle: "ホストコマンド"
 description: "ホストのコンソールで使える、コピーしてそのまま使える xe コマンドです。UUID の確認、ISO の追加、VM の管理、ホストとネットワークの確認を扱います。"
 weight: 93
 translationKey: xoa-manual-host-commands
-translationStatus: draft
+translationStatus: reviewed
 sourceRevision: sha256:0e23aeaa15c3b899f3c2fd9eb2f0d5dcd660744799aa299d669b4a8ae8eb1550
 glossaryTerms: ["host", "sr", "vm", "snapshot", "xo-lite"]
 ---

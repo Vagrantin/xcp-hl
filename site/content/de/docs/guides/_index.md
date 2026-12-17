@@ -3,7 +3,7 @@ title: "Anleitungen"
 weight: 2
 translationKey: xoa-manual-home
 aliases: ["/de/docs/xoa-hl/"]
-translationStatus: draft
+translationStatus: reviewed
 sourceRevision: sha256:843a6c8ec44d4485a063be09897d57f3c466f1e5b7bac966578b4cf214b9651d
 glossaryTerms: ["appliance", "backup", "host", "pool", "snapshot", "sr", "vm", "xo-lite"]
 ---

@@ -5,7 +5,7 @@ description: "Datenträger und Netzwerkschnittstellen hinzufügen, NFS-Speicher 
 weight: 50
 translationKey: xoa-manual-storage-networks
 aliases: ["/de/docs/xoa-hl/storage-networks/"]
-translationStatus: draft
+translationStatus: reviewed
 sourceRevision: sha256:e9da758b1eb58883c6d0d0fdb7eb201a0284d379e5c27933fcdee4cce297f343
 glossaryTerms: ["vm", "sr", "host", "pool"]
 ---
