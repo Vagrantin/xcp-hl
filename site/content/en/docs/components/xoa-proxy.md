@@ -13,19 +13,11 @@ Rust HTTP/HTTPS proxy that streams an XOA image to XAPI.
 
 ## Purpose
 
-When XO Lite's patched "Deploy XOA" button is clicked, XAPI needs to import
-a `.xva` VM archive. XAPI calls `VM.import` with a URL, it expects the server
-at that URL to serve the file over HTTP only and the file must be an XVA format.
+XAPI's `VM.import` can only read an uncompressed XVA file over plain HTTP. It cannot reach an HTTPS source and cannot read a gzip-compressed image. Some XOA images, such as Ronivay's, are gzip files that are only available over HTTPS.
 
-With this limited support, was not statisfying for me, and originally even a blocker as 
-I was relaying on Ronivay's image which is a gz format that can be accessible over https
-only.
+xoa-proxy runs on the host (dom0) and closes that gap. It downloads the image over HTTP or HTTPS, including from servers with self-signed certificates, decompresses gzip on the fly, and passes a plain XVA stream to XAPI. XO Lite CE can then deploy an XOA image from GitHub, from another public source, or from a server on your local network.
 
-For that purpose, xoa-proxy is the interface in front of XAPI to support HTTP,HTTPS 
-(including self-signed certificates) protocol and supporting as well on top of XVA, the gz format.
-
-With this proxy it gives the flexibility to import images from different sources, even locally, and
-increase the security by introducing the HTTPS support.
+This page describes xoa-proxy at commit [`ffd1e24`](https://github.com/Vagrantin/xoa-proxy/tree/ffd1e24), shipped as `xoa-proxy-0.1.3.2-74.gffd1e24` in v8.3-ce56 and v8.3-ce57.
 
 ---
 
@@ -35,36 +27,41 @@ increase the security by introducing the HTTPS support.
 
 | Choice | Rationale |
 |---|---|
-| **Rust** | Memory safety, good for a long-lived server process in Dom0 |
+| **Rust** | Memory safety for a process that runs in dom0 |
+| **tokio and axum** | Asynchronous HTTP server that streams large images without holding them in memory |
+| **reqwest with rustls** | HTTPS without OpenSSL, so the binary can be a static musl build that does not depend on the old OpenSSL in dom0 |
 
 ### Request flow
 
 ```
-XO Lite (browser)
-    │  HTTP GET /image.xva
+XO Lite CE (browser)
+    │  VM.import, url = http://127.0.0.1:9001/image.xva?src=<image URL>
     ▼
-xoa-proxy
-    │  
-    │ HTTP/HTTPS interface for XAPI
-    │ Decompress Gzip format on the fly
-    │  
+XAPI on the host
+    │  HTTP GET http://127.0.0.1:9001/image.xva?src=<image URL>
+    ▼
+xoa-proxy on the host (127.0.0.1:9001)
+    │  Detects the format (file name ending, HEAD request if unknown)
+    │  Downloads the image over HTTP or HTTPS
+    │  Decompresses gzip on the fly when needed
     ▼
 XAPI VM.import
-    │  Writes VDIs to local SR
+    │  Writes the disks to the chosen SR
     ▼
 XOA VM created
 ```
 
+The host downloads the image, not the browser. The image URL must therefore be reachable from the host. To deploy from a server on your local network, see [Deploy XOA-HL without internet access](/docs/guides/offline-deploy/).
+
 ### HTTP vs HTTPS
 
-xoa-proxy supports both HTTP and HTTPS (including self-signed certificates) when fetching
-the upstream XOA image. During download, gzip-compressed images are decompressed on the fly
-so that XAPI always receives a raw, uncompressed XVA stream.
+xoa-proxy supports both HTTP and HTTPS (including self-signed certificates) when it fetches the upstream XOA image. During the download, gzip-compressed images are decompressed on the fly, so XAPI always receives a raw, uncompressed XVA stream. Only `http://` and `https://` source URLs are accepted; any other scheme gets an HTTP 400 answer.
 
-The handoff to XAPI via VM.import is deliberately served over HTTP/1.0, because XAPI does not
-support chunked transfer encoding (an HTTP/1.1 feature), so using HTTP/1.1 framing would
-corrupt the import. The proxy handles this constraint internally; callers do not need to
-configure anything.
+Certificate checking for HTTPS sources is set for each request with the `verify_ssl` query parameter. It is on by default. XO Lite CE adds `verify_ssl=false` when the **Verify if ssl certificate is valid** switch is off.
+
+The handoff to XAPI through `VM.import` is deliberately served over HTTP/1.0, because XAPI does not support chunked transfer encoding (an HTTP/1.1 feature). HTTP/1.1 framing would corrupt the import. The proxy handles this internally; callers do not need to configure anything.
+
+Only one import can run at a time. A second request during an import gets an HTTP 409 answer. A failed download gets an HTTP 502 answer. Errors are written to `/var/log/xoa-proxy.log`.
 
 ---
 
@@ -73,77 +70,51 @@ configure anything.
 ```
 xoa-proxy/
 ├── src/
-│   └── main.rs        ← HTTP server, request handler, streaming logic
-├── tests/             ← Integration tests
-├── .cargo/            ← Cargo config (cross-compile settings)
-├── Cargo.toml         ← Dependencies: hyper, tokio, tokio-util, ...
-└── Cargo.lock
-```
-
-### Core streaming pattern
-
-The heart of the proxy is converting a `tokio::fs::File` into a hyper response
-body without loading the whole file into memory:
-
-```rust
-use tokio_util::io::ReaderStream;
-use hyper::Body;
-
-let file = tokio::fs::File::open("image.xva").await?;
-let stream = ReaderStream::new(file);
-let body = Body::wrap_stream(stream);
-
-let response = Response::builder()
-    .header("Content-Type", "application/octet-stream")
-    .header("Content-Encoding", "gzip")
-    .body(body)?;
+│   ├── main.rs        ← entry point, logging, graceful shutdown
+│   ├── lib.rs         ← route setup (/image.xva)
+│   ├── config.rs      ← settings from environment variables
+│   ├── lifecycle.rs   ← systemd socket activation and idle exit
+│   ├── state.rs       ← shared state: two HTTP clients and the import lock
+│   ├── stream.rs      ← download pipeline and format handling
+│   ├── handler.rs     ← request handlers
+│   └── error.rs       ← maps errors to HTTP answers
+├── tests/             ← integration tests
+├── packaging/         ← systemd socket and service units, logrotate, preset
+└── SPECS/             ← RPM spec
 ```
 
 ---
 
 ## Building
 
-### Prerequisites
+All builds run in GitHub Actions. `.github/workflows/xoa-proxy.yml` builds the static `x86_64-unknown-linux-musl` binary and the signed RPM. The binary has no shared library dependencies, so it runs in the XCP-ng dom0 environment.
 
-- Rust toolchain (stable), installed via [rustup](https://rustup.rs/)
-- For cross-compilation to Dom0: `x86_64-unknown-linux-musl` target
+---
 
-```bash
-# Native build (for testing)
-cargo build
+## On-demand operation
 
-# Cross-compile for Dom0 (static musl binary)
-rustup target add x86_64-unknown-linux-musl
-cargo build --release --target x86_64-unknown-linux-musl
-```
+The RPM enables the systemd unit `xoa-proxy.socket`, which listens on `127.0.0.1:9001`. No proxy process runs at boot. The first connection starts `xoa-proxy.service`. The proxy exits 60 seconds after the last request ends, including failed or cancelled imports, and the socket keeps listening for the next deployment.
 
-The resulting binary at `target/x86_64-unknown-linux-musl/release/xoa-proxy`
-is a fully static executable with no shared library dependencies, suitable
-for embedding in the XCP-ng DOM0 environment.
-
-### Running locally for development or tests
+`xoa-proxy.socket` should be `active`. An `inactive` `xoa-proxy.service` is normal between deployments. To stop deployment access, stop **both** units; stopping only the service leaves activation enabled:
 
 ```bash
-# Place a test XVA at the expected path
-cp /path/to/test.xva image.xva
-
-# Start the proxy
-./target/release/xoa-proxy
-
-# Test streaming
-curl -v http://127.0.0.1:3000/image.xva -o /dev/null
+systemctl is-active xoa-proxy.socket
+systemctl stop xoa-proxy.socket xoa-proxy.service
+systemctl start xoa-proxy.socket
 ```
 
 ---
 
 ## Configuration
 
-In the current release the listen address and image path are hardcoded.
+| Setting | Default | How to change |
+|---|---|---|
+| Listen address | `127.0.0.1:9001` | systemd socket drop-in (`ListenStream=`) |
+| Endpoint | `/image.xva?src=<URL>`, optional `&verify_ssl=false` | Fixed |
+| Idle exit delay | 60 seconds | `XOA_PROXY_IDLE_SECONDS` in a service drop-in |
+| Log file | `/var/log/xoa-proxy.log` | Fixed |
 
-| Parameter | Current value |
-|---|---|
-| Listen address | `127.0.0.1:3000` |
-| Proxy endpoint | `image.xva` |
+Do not change the listen port on an XCP-hl host. XO Lite CE always uses port 9001, so deployment stops working if the proxy listens elsewhere. In socket mode, the `XOA_PROXY_BIND` and `XOA_PROXY_PORT` environment variables do not change the listener; they only apply when the binary runs without systemd.
 
 ---
 
@@ -174,21 +145,13 @@ rpm --checksig xoa-proxy-*.rpm
 
 ## Integration with XO Lite CE
 
-The XO Lite patch in [`xolite-ce`](/docs/components/xolite-ce) sets the deploy URL to
-`http://127.0.0.1:3000/image.xva`. This is the address `xoa-proxy` listens
-on when started on a XCP-hl host.
+The deploy patch in [`xolite-ce`](/docs/components/xolite-ce) (`010-xoa-deploy.patch`) sets the proxy port to 9001. For the XOA-HL, Ronivay and **Custom URL** sources, it calls `VM.import` with `http://127.0.0.1:9001/image.xva?src=<image URL>`. This is the address `xoa-proxy.socket` listens on. The Vates image is imported directly, without the proxy, as in upstream XO Lite.
 
 ---
 
 ## Testing
 
-```bash
-# Run unit and integration tests
-cargo test
-
-# Integration tests are in tests/
-# They spin up the proxy and verify streaming behaviour
-```
+`.github/workflows/check-rust.yml` runs on pull requests. It runs the unit and integration tests, tests the real systemd socket lifecycle, and compares CPU and memory use before and after the change with a synthetic upstream server.
 
 ---
 

@@ -2513,55 +2513,31 @@
     },
     {
       "path": "site/content/fr/docs/components/xoa-proxy.md",
-      "currentBodyRevision": "sha256:79e37c16ce7e5186ac6d3f590a94272d40a204dcf0f27bd301189d76134e13f2",
-      "change": "English-source revision of the RPM signing-subkey scope to all three RPMs; structure matches English",
+      "currentBodyRevision": "sha256:0c0479b17b4480ae699f1f5f3b6393f0487726df0f52daf5f2a292c9246646cd",
+      "change": "Rewrite from xoa-proxy ffd1e24: port 9001, request flow, code layout, CI-only builds, socket activation, configuration",
       "approvalReceipt": null,
-      "status": "not reviewed; agent-written translation of a substantive English revision after the 2026-11-10 receipt; needs maintainer review before the next gate",
-      "agentReview": {
-        "reviewer": "Mistral Vibe (AI agent)",
-        "date": "2026-11-11",
-        "report": "site/reviews/features-components-revision-20261111.md",
-        "result": "structural parity and inline-code/link comparison against English; not a human review and not a language signoff"
-      }
+      "status": "not reviewed; agent-written update; needs maintainer review before the next gate"
     },
     {
       "path": "site/content/ja/docs/components/xoa-proxy.md",
-      "currentBodyRevision": "sha256:f3a0073e483b0ceeeb5146d46a43136c911e8a8f26db50bf6b12e41181f94c8a",
-      "change": "English-source revision of the RPM signing-subkey scope to all three RPMs; structure matches English",
+      "currentBodyRevision": "sha256:5f437e0bfdc20f8038516cee58dbe80e1c4493fcfd06a0f9a8177590837140ef",
+      "change": "Rewrite from xoa-proxy ffd1e24: port 9001, request flow, code layout, CI-only builds, socket activation, configuration",
       "approvalReceipt": null,
-      "status": "not reviewed; agent-written translation of a substantive English revision after the 2026-11-10 receipt; needs maintainer review before the next gate",
-      "agentReview": {
-        "reviewer": "Mistral Vibe (AI agent)",
-        "date": "2026-11-11",
-        "report": "site/reviews/features-components-revision-20261111.md",
-        "result": "structural parity and inline-code/link comparison against English; not a human review and not a language signoff"
-      }
+      "status": "not reviewed; agent-written update; needs maintainer review before the next gate"
     },
     {
       "path": "site/content/es/docs/components/xoa-proxy.md",
-      "currentBodyRevision": "sha256:76f3bc094cbed84d3c2cab1b5bcb1447912b9320a831d7220bf6f4d8faf5a40a",
-      "change": "English-source revision of the RPM signing-subkey scope to all three RPMs; structure matches English",
+      "currentBodyRevision": "sha256:d4d98bd37ff2f45e632e89840fa59dcc89057ae73bca07c56933562071d8c620",
+      "change": "Rewrite from xoa-proxy ffd1e24: port 9001, request flow, code layout, CI-only builds, socket activation, configuration",
       "approvalReceipt": null,
-      "status": "not reviewed; agent-written translation of a substantive English revision after the 2026-11-10 receipt; needs maintainer review before the next gate",
-      "agentReview": {
-        "reviewer": "Mistral Vibe (AI agent)",
-        "date": "2026-11-11",
-        "report": "site/reviews/features-components-revision-20261111.md",
-        "result": "structural parity and inline-code/link comparison against English; not a human review and not a language signoff"
-      }
+      "status": "not reviewed; agent-written update; needs maintainer review before the next gate"
     },
     {
       "path": "site/content/de/docs/components/xoa-proxy.md",
-      "currentBodyRevision": "sha256:b8740318cf12a4463c529ff6302bae33a6587b04b65662f01a750ab37957b717",
-      "change": "English-source revision of the RPM signing-subkey scope to all three RPMs; structure matches English",
+      "currentBodyRevision": "sha256:6f62c0ed742f2e25978b7f6e39e64b7d1716d49f1bdea7bf13d4e727aa31c212",
+      "change": "Rewrite from xoa-proxy ffd1e24: port 9001, request flow, code layout, CI-only builds, socket activation, configuration",
       "approvalReceipt": null,
-      "status": "not reviewed; agent-written translation of a substantive English revision after the 2026-11-10 receipt; needs maintainer review before the next gate",
-      "agentReview": {
-        "reviewer": "Mistral Vibe (AI agent)",
-        "date": "2026-11-11",
-        "report": "site/reviews/features-components-revision-20261111.md",
-        "result": "structural parity and inline-code/link comparison against English; not a human review and not a language signoff"
-      }
+      "status": "not reviewed; agent-written update; needs maintainer review before the next gate"
     }
   ]
 }
