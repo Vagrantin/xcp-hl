@@ -108,6 +108,8 @@ XO Lite の **Deploy XOA** をクリックし、**XOA HomeLab Edition (latest bu
 
 ホストは選択したイメージをダウンロードし、そこからアプライアンス VM を作成します。イメージは展開時に取得されるため、そのバージョンは ISO のバージョンに左右されません。
 
+ホストの設置場所でインターネットに接続できない場合は、ローカルネットワークで配信したイメージを使って[インターネットに接続せずに XOA-HL を展開](/docs/guides/offline-deploy/)できます。
+
 <span id="start-connect-host"></span>
 
 ### 4 · XO をホストに接続する
