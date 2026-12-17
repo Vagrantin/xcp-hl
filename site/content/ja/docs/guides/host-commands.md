@@ -340,6 +340,6 @@ VM、ディスク、SR を削除するコマンド（`vm-uninstall`、`vdi-destr
 {{< details title="出典" closed="true" >}}
 - **内蔵 ISO ライブラリ:** [ISO SR を作成する初回起動スクリプト](https://github.com/Vagrantin/xcp-ng-ce-iso/blob/ef74c7dc089dbf46bbd827b690b5cdbf14c7313e/patches/host-installer-iso-sr.patch)と[ISO ストレージ機能の説明](/docs/features/#iso-storage)。
 - **NFS と SMB の ISO 設定:** [Xen Orchestra での ISO SR の作成](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/api/sr.mjs)と[NFS ISO のアドレス形式](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-web/src/xo-app/new/sr/index.js)。
-- **XO Lite の画面:** XO Lite 0.21.0 の [VM のメニュー](https://github.com/vatesfr/xen-orchestra/blob/xo-lite-v0.21.0/@xen-orchestra/lite/src/components/vm/VmHeader.vue)と [VM のストレージタブ](https://github.com/vatesfr/xen-orchestra/blob/xo-lite-v0.21.0/@xen-orchestra/lite/src/pages/vm/%5Buuid%5D/storage.vue)。
+- **XO Lite の画面:** XO Lite 0.21.0 の [VM のメニュー](https://github.com/vatesfr/xen-orchestra/blob/xo-lite-v0.21.0/@xen-orchestra/lite/src/components/vm/VmHeader.vue)と[VM のストレージタブ](https://github.com/vatesfr/xen-orchestra/blob/xo-lite-v0.21.0/@xen-orchestra/lite/src/pages/vm/%5Buuid%5D/storage.vue)。
 - **コマンドの書式:** XCP-ng 8.3.0 での `xe help <command>`。
 {{< /details >}}
