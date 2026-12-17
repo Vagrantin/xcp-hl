@@ -5,8 +5,8 @@ description: "Ajoutez des disques et des interfaces réseau, connectez un stocka
 weight: 50
 translationKey: xoa-manual-storage-networks
 aliases: ["/fr/docs/xoa-hl/storage-networks/"]
-translationStatus: reviewed
-sourceRevision: sha256:718a72829b15f9e922c4a69a21375f1f693c244e32c2f190799d1d630f3c362f
+translationStatus: draft
+sourceRevision: sha256:e9da758b1eb58883c6d0d0fdb7eb201a0284d379e5c27933fcdee4cce297f343
 glossaryTerms: ["vm", "sr", "host", "pool"]
 ---
 
@@ -77,6 +77,8 @@ Un SR ISO contient des médias d’installation. Il est différent d’un SR acc
 7. Utilisez l’action **Rescanner tous les disques** du SR, attendez la fin, puis ouvrez **Disques** (`/#/srs/<id>/disks`). Vérifiez le nom et la taille de l’ISO. Relancez le scan chaque fois que l’administrateur de stockage ajoute ou remplace un fichier. Vérifiez la somme de contrôle de l’éditeur à la source : un scan réussi ou un nom identique ne prouve pas que le fichier est intact.
 
 **Vérification :** dans l’[assistant de création de VM](/docs/guides/create-vm/), choisissez le même pool et vérifiez que **ISO/DVD** propose le média attendu. Si c’est le cas, passez l’envoi depuis le navigateur. Lire un média existant et envoyer un nouveau média sont deux capacités différentes : la liste d’import ne prouve pas que ce SR accepte de nouveaux fichiers ISO. N’élargissez jamais les permissions pour faire fonctionner un envoi.
+
+Sans XOA-HL, vous pouvez ajouter des fichiers ISO et créer une bibliothèque ISO depuis la console de l’hôte : voir [Ajouter des fichiers ISO](/docs/guides/host-commands/#iso-library).
 
 | Problème | À vérifier |
 | --- | --- |

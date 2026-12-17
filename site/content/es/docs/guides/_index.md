@@ -3,8 +3,8 @@ title: "Guías"
 weight: 2
 translationKey: xoa-manual-home
 aliases: ["/es/docs/xoa-hl/"]
-translationStatus: reviewed
-sourceRevision: sha256:9f0c374234b1f093c651a057c7bcaa0a91aae660df77ee02a711286a3d18cf33
+translationStatus: draft
+sourceRevision: sha256:843a6c8ec44d4485a063be09897d57f3c466f1e5b7bac966578b4cf214b9651d
 glossaryTerms: ["appliance", "backup", "host", "pool", "snapshot", "sr", "vm", "xo-lite"]
 ---
 
@@ -74,6 +74,7 @@ XOA-HL es el appliance, una máquina virtual lista para usar, que ejecuta Xen Or
 - [Conceptos y alcance funcional](/docs/guides/concepts/)
 - [Configuración del servicio](/docs/guides/configuration/)
 - [Automatización con xo-cli](/docs/guides/automation/)
+- [Comandos del host para usuarios de XO Lite](/docs/guides/host-commands/)
 - [Glosario](/docs/guides/glossary/)
 - [Páginas para colaboradores](/docs/components/)
 

@@ -3,8 +3,8 @@ title: "Anleitungen"
 weight: 2
 translationKey: xoa-manual-home
 aliases: ["/de/docs/xoa-hl/"]
-translationStatus: reviewed
-sourceRevision: sha256:9f0c374234b1f093c651a057c7bcaa0a91aae660df77ee02a711286a3d18cf33
+translationStatus: draft
+sourceRevision: sha256:843a6c8ec44d4485a063be09897d57f3c466f1e5b7bac966578b4cf214b9651d
 glossaryTerms: ["appliance", "backup", "host", "pool", "snapshot", "sr", "vm", "xo-lite"]
 ---
 
@@ -74,6 +74,7 @@ Noch nicht bereitgestellt? [Stellen Sie XOA-HL zunächst über XO Lite bereit](/
 - [Konzepte und Funktionsumfang](/docs/guides/concepts/)
 - [Diensteinstellungen](/docs/guides/configuration/)
 - [Automatisierung mit xo-cli](/docs/guides/automation/)
+- [Host-Befehle für XO-Lite-Benutzer](/docs/guides/host-commands/)
 - [Glossar](/docs/guides/glossary/)
 - [Seiten für Mitwirkende](/docs/components/)
 

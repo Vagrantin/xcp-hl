@@ -5,8 +5,8 @@ description: "Datenträger und Netzwerkschnittstellen hinzufügen, NFS-Speicher 
 weight: 50
 translationKey: xoa-manual-storage-networks
 aliases: ["/de/docs/xoa-hl/storage-networks/"]
-translationStatus: reviewed
-sourceRevision: sha256:718a72829b15f9e922c4a69a21375f1f693c244e32c2f190799d1d630f3c362f
+translationStatus: draft
+sourceRevision: sha256:e9da758b1eb58883c6d0d0fdb7eb201a0284d379e5c27933fcdee4cce297f343
 glossaryTerms: ["vm", "sr", "host", "pool"]
 ---
 
@@ -77,6 +77,8 @@ Ein ISO-SR enthält Installationsmedien. Es unterscheidet sich von einem beschre
 7. Verwenden Sie **Rescan all disks** des SRs, warten Sie auf das Ende und öffnen Sie **Disks** (`/#/srs/<id>/disks`). Prüfen Sie ISO-Name und Größe. Wiederholen Sie den Scan nach jeder vom Speicheradministrator hinzugefügten oder ersetzten Datei. Prüfen Sie die Herstellerprüfsumme an der Quelle: Ein erfolgreicher Scan oder gleicher Name belegt keine intakte Datei.
 
 **Prüfung:** Wählen Sie im [Assistenten für neue VMs](/docs/guides/create-vm/) denselben Pool und prüfen Sie die erwarteten Medien unter **ISO/DVD**. Sind sie vorhanden, überspringen Sie den Browserupload. Vorhandene Medien lesen und neue hochladen sind verschiedene Fähigkeiten: Die Importliste belegt nicht, dass dieses SR neue ISOs annimmt. Öffnen Sie Berechtigungen niemals breit, um einen Upload zu ermöglichen.
+
+Ohne XOA-HL können Sie ISO-Dateien über die Host-Konsole hinzufügen und eine ISO-Bibliothek erstellen: siehe [ISO-Dateien hinzufügen](/docs/guides/host-commands/#iso-library).
 
 | Problem | Prüfen |
 | --- | --- |

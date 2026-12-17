@@ -3,8 +3,8 @@ title: ガイド
 weight: 2
 translationKey: xoa-manual-home
 aliases: ["/ja/docs/xoa-hl/"]
-translationStatus: reviewed
-sourceRevision: sha256:9f0c374234b1f093c651a057c7bcaa0a91aae660df77ee02a711286a3d18cf33
+translationStatus: draft
+sourceRevision: sha256:843a6c8ec44d4485a063be09897d57f3c466f1e5b7bac966578b4cf214b9651d
 glossaryTerms: ["appliance", "backup", "host", "pool", "snapshot", "sr", "vm", "xo-lite"]
 ---
 
@@ -74,6 +74,7 @@ XOA-HL を初めて使う場合は、次の 3 つのガイドを順番に進め�
 - [概念と機能の範囲](/docs/guides/concepts/)
 - [サービスの設定](/docs/guides/configuration/)
 - [xo-cli による自動化](/docs/guides/automation/)
+- [XO Lite 利用者向けホストコマンド集](/docs/guides/host-commands/)
 - [用語集](/docs/guides/glossary/)
 - [コントリビューター向けのページ](/docs/components/)
 

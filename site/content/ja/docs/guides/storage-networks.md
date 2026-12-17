@@ -5,8 +5,8 @@ description: "ディスクとネットワークインターフェースの追加
 weight: 50
 translationKey: xoa-manual-storage-networks
 aliases: ["/ja/docs/xoa-hl/storage-networks/"]
-translationStatus: reviewed
-sourceRevision: sha256:718a72829b15f9e922c4a69a21375f1f693c244e32c2f190799d1d630f3c362f
+translationStatus: draft
+sourceRevision: sha256:e9da758b1eb58883c6d0d0fdb7eb201a0284d379e5c27933fcdee4cce297f343
 glossaryTerms: ["vm", "sr", "host", "pool"]
 ---
 
@@ -77,6 +77,8 @@ ISO SR はインストールメディアを保存します。VM ディスク用�
 7. SR の **Rescan all disks** 操作を使い、完了を待ってから **Disks**（`/#/srs/<id>/disks`）を開きます。ISO の名前とサイズを確認します。ストレージ管理者がファイルを追加・置換するたびに、再スキャンします。提供元のチェックサムは配置元で確認します。スキャンの成功や名前の一致は、ファイルが壊れていないことの証明にはなりません。
 
 **確認:** [VM 作成ウィザード](/docs/guides/create-vm/)で同じプールを選び、**ISO/DVD** に想定したメディアが表示されることを確認します。表示されれば、ブラウザーからのアップロードは不要です。既存メディアの読み込みと新しいメディアのアップロードは別の機能です。インポートの一覧に表示されても、この SR が新しい ISO ファイルを受け付けるとは限りません。アップロードのためにアクセス権を広げないでください。
+
+XOA-HL がない場合は、ホストのコンソールから ISO ファイルを追加し、ISO ライブラリを作成できます。[ISO ファイルを追加する](/docs/guides/host-commands/#iso-library)を参照してください。
 
 | 症状 | 確認すること |
 | --- | --- |
