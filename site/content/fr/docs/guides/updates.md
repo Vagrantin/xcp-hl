@@ -380,7 +380,7 @@ hôte.
 
 {{< callout type="info" >}}
 N'oubliez pas que cette distribution est en version bêta. Lisez les notes
-de version avant de mettre à jour : des changements incompatibles sont
-attendus à chaque version, et une mise à jour peut nécessiter une
+de version avant de mettre à jour : chaque version peut apporter des
+changements incompatibles, et une mise à jour peut nécessiter une
 intervention manuelle.
 {{< /callout >}}

@@ -5,8 +5,7 @@ translationKey: xcp-ng-ce-iso
 aliases: ["/ja/developers/xcp-ng-ce-iso.html"]
 ---
 
-ISO を組み立てるパイプラインです。コミュニティがビルドした RPM を受け取り、
-起動できる XCP-hl の ISO を公開します。
+ISO を組み立てるパイプラインです。コミュニティがビルドした RPM を受け取り、起動できる XCP-hl の ISO を公開します。
 {class="lead"}
 
 **リポジトリ：** [Vagrantin/xcp-ng-ce-iso](https://github.com/Vagrantin/xcp-ng-ce-iso)
@@ -14,20 +13,13 @@ ISO を組み立てるパイプラインです。コミュニティがビルド�
 
 ## 目的
 
-このリポジトリは、[`xolite-ce`](/docs/components/xolite-ce) が作った署名済みの
-`xo-lite-ce` RPM と、[`xoa-proxy`](/docs/components/xoa-proxy) が作った署名済みの
-`xoa-proxy` RPM を、公式のツールチェーン
-[`create-install-image`](https://github.com/xcp-ng/create-install-image)
-を使って標準の XCP-ng 8.3 のベースに重ね、できあがった ISO を GitHub の
-リリースとして公開します。
+このリポジトリは、[`xolite-ce`](/docs/components/xolite-ce) が作った署名済みの`xo-lite-ce` RPM と、[`xoa-proxy`](/docs/components/xoa-proxy) が作った署名済みの`xoa-proxy` RPM を、公式のツールチェーン[`create-install-image`](https://github.com/xcp-ng/create-install-image)を使って標準の XCP-ng 8.3 のベースに重ね、できあがった ISO を GitHub のリリースとして公開します。
 
 ---
 
 ## ツールチェーン（create-install-image）
 
-XCP-ng の公式のインストール用 ISO は、`create-install-image` という
-ツールチェーンで組み立てられます。XCP-hl はフォークを持たず、これを
-そのまま使います。
+XCP-ng の公式のインストール用 ISO は、`create-install-image` というツールチェーンで組み立てられます。XCP-hl はフォークを持たず、これをそのまま使います。
 
 このツールチェーンには 2 つのスクリプトがあります。
 
@@ -36,8 +28,7 @@ XCP-ng の公式のインストール用 ISO は、`create-install-image` とい
 | `create-installimg.sh` | **root** | `install.img`（SquashFS の ramdisk） |
 | `create-iso.sh` | 非 root | 最終的な `.iso` ファイル |
 
-この 2 つは、この順番で別々に実行する必要があります。`create-iso.sh` は
-MD5 の刻印のために `--sign-script` 引数を受け取ります。
+この 2 つは、この順番で別々に実行する必要があります。`create-iso.sh` はMD5 の刻印のために `--sign-script` 引数を受け取ります。
 
 ---
 
@@ -61,22 +52,17 @@ xcp-ng-ce-iso/
 
 ### CUSTOMREPO.tmpl
 
-コミュニティのリポジトリを定義するテンプレートは、ビルドの前に
-`configs/base/` から `configs/8.3/` へコピーしておく必要があります。
+コミュニティのリポジトリを定義するテンプレートは、ビルドの前に`configs/base/` から `configs/8.3/` へコピーしておく必要があります。
 
 ```bash
 cp configs/base/CUSTOMREPO.tmpl configs/8.3/CUSTOMREPO.tmpl
 ```
 
-このファイルは、コミュニティの RPM リポジトリの場所をインストーラーに
-伝えます。`--define-repo` オプションで、両方のビルドスクリプトに渡します。
+このファイルは、コミュニティの RPM リポジトリの場所をインストーラーに伝えます。`--define-repo` オプションで、両方のビルドスクリプトに渡します。
 
 ### コミュニティの RPM リポジトリの構成
 
-`yum` は、リポジトリのファイルに設定したベース URL に、ホストの
-アーキテクチャー（`x86_64/`）を自動で付け足します。そのため、コミュニティの
-リポジトリはアーキテクチャーのサブディレクトリーの下に `repodata/` を置く
-構成にする必要があります。
+`yum` は、リポジトリのファイルに設定したベース URL に、ホストのアーキテクチャー（`x86_64/`）を自動で付け足します。そのため、コミュニティのリポジトリはアーキテクチャーのサブディレクトリーの下に `repodata/` を置く構成にする必要があります。
 
 ```
 community-repo/
@@ -89,8 +75,7 @@ community-repo/
         └── ...
 ```
 
-リポジトリのメタデータは、アーキテクチャーのサブディレクトリーに対して
-生成します。
+リポジトリのメタデータは、アーキテクチャーのサブディレクトリーに対して生成します。
 
 ```bash
 createrepo_c community-repo/x86_64/
@@ -101,16 +86,10 @@ createrepo_c community-repo/x86_64/
 ## パッケージがインストール後のホストに届く仕組み {#how-packages-reach-the-installed-host}
 
 {{< callout type="error" >}}
-`install.img` は**インストーラー自身の ramdisk** であり、インストール後の
-ホストのファイルシステムではありません。`packages.lst` にパッケージを
-追加しても、それはインストーラーの環境に入るだけで、他のどこにも入りません。
+`install.img` は**インストーラー自身の ramdisk** であり、インストール後のホストのファイルシステムではありません。`packages.lst` にパッケージを追加しても、それはインストーラーの環境に入るだけで、他のどこにも入りません。
 {{< /callout >}}
 
-インストール後のホストは、ISO の `Packages/` ディレクトリーをもとに
-`host-installer` が作ります。そこでは `xcp-ng-deps` と、その依存関係を
-たどった一式がインストールされます。したがって、RPM をメディアに置くだけ
-では足りません。その依存関係の中でどこからも必要とされなければ、ISO の
-リポジトリに置かれたまま使われません。
+インストール後のホストは、ISO の `Packages/` ディレクトリーをもとに`host-installer` が作ります。そこでは `xcp-ng-deps` と、その依存関係をたどった一式がインストールされます。したがって、RPM をメディアに置くだけでは足りません。その依存関係の中でどこからも必要とされなければ、ISO のリポジトリに置かれたまま使われません。
 
 コミュニティのパッケージは、次の連鎖で入ります。
 
@@ -121,15 +100,9 @@ xcp-ng-deps
                                  └── xcp-hl-release を要求
 ```
 
-この `Requires:` だけが入口です。以前は `xcp-hl-release` を
-`--extra-packages` で名前を指定して置いてもいましたが、このオプションは
-パッケージを ISO のリポジトリに置くだけで、インストール対象には選びません。
-依存関係ができた時点で不要になり、どの仕組みでパッケージが届いているのかを
-分かりにくくするだけでした。
+この `Requires:` だけが入口です。以前は `xcp-hl-release` を`--extra-packages` で名前を指定して置いてもいましたが、このオプションはパッケージを ISO のリポジトリに置くだけで、インストール対象には選びません。依存関係ができた時点で不要になり、どの仕組みでパッケージが届いているのかを分かりにくくするだけでした。
 
-知っておくとよい影響が 1 つあります。`Requires:` が追加される前の
-`xolite-ce` のリリースを指定すると、`xcp-hl-release` の入っていない ISO が
-できます。ビルドの検証のステップが、そのまま出荷せずにこれを検出します。
+知っておくとよい影響が 1 つあります。`Requires:` が追加される前の`xolite-ce` のリリースを指定すると、`xcp-hl-release` の入っていない ISO ができます。ビルドの検証のステップが、そのまま出荷せずにこれを検出します。
 
 ISO からインストールしたホストでの確認方法：
 
@@ -142,8 +115,7 @@ ls /etc/yum.repos.d/xcp-hl.repo
 
 ## Docker のビルド環境
 
-ビルドは `xcp-ng-build-env:8.3` の中で動きます。初期設定のあと、
-`xcp-ng-build-ready` としてコミットしたものです。
+ビルドは `xcp-ng-build-env:8.3` の中で動きます。初期設定のあと、`xcp-ng-build-ready` としてコミットしたものです。
 
 ```bash
 # 初回：準備したイメージをコミットする
@@ -174,17 +146,10 @@ createrepo_c community-repo/x86_64/
 
 ### 2. コミュニティの公開鍵をインストーラーの chroot に注入する
 
-ISO 署名用サブキー（このリポジトリの `GPG_PRIVATE_KEY`）は、パイプラインの
-最初にランナーのキーリングへインポートされます。そのあと**公開**側の鍵を
-そのキーリングから取り出し、インストーラーの chroot のテンプレートへ
-注入します。こうすることで、利用者が手作業で鍵をインポートしなくても、
-インストール中にインストーラーがコミュニティの RPM を検証できます。
+ISO 署名用サブキー（このリポジトリの `GPG_PRIVATE_KEY`）は、パイプラインの最初にランナーのキーリングへインポートされます。そのあと**公開**側の鍵をそのキーリングから取り出し、インストーラーの chroot のテンプレートへ注入します。こうすることで、利用者が手作業で鍵をインポートしなくても、インストール中にインストーラーがコミュニティの RPM を検証できます。
 
 {{< callout type="error" >}}
-コンテナの中で `rpm --import` を実行すると、書き込まれるのは
-**コンテナ側**の RPM データベースであり、`install.img` に入る chroot の
-インストール先ではありません。正しい場所を指すよう、必ず `--root` を
-指定してください。
+コンテナの中で `rpm --import` を実行すると、書き込まれるのは**コンテナ側**の RPM データベースであり、`install.img` に入る chroot のインストール先ではありません。正しい場所を指すよう、必ず `--root` を指定してください。
 {{< /callout >}}
 
 ```bash
@@ -211,21 +176,13 @@ sudo ./create-installimg.sh \
     [その他のオプション]
 ```
 
-`--define-repo` には、`base`、`updates`、`community` の 3 つすべてを
-指定する必要があります。
+`--define-repo` には、`base`、`updates`、`community` の 3 つすべてを指定する必要があります。
 
 ### 4. ISO のビルド番号を刻む
 
-`host-installer` はメディアの `.treeinfo` にある `[build] number` を読み、
-インストール後のホストの `/etc/xensource-inventory` に `BUILD_NUMBER` と
-して書き込みます。アップストリームでは `cloud` というプレースホルダーが
-入っており、インストール後のホストには、どのメディアから入れたかを示すもの
-が他にありません。ボリュームラベルはインストール後には残らず、
-`/var/log/installer/` のログにも書かれていないからです。
+`host-installer` はメディアの `.treeinfo` にある `[build] number` を読み、インストール後のホストの `/etc/xensource-inventory` に `BUILD_NUMBER` として書き込みます。アップストリームでは `cloud` というプレースホルダーが入っており、インストール後のホストには、どのメディアから入れたかを示すものが他にありません。ボリュームラベルはインストール後には残らず、`/var/log/installer/` のログにも書かれていないからです。
 
-`create-iso.sh` がテンプレートを ISO へコピーする前に、ce の連番を刻んで
-おきます。置き換えられるのは `@@...@@` の形のトークンだけなので、そのままの
-値は手を加えられずに通ります。
+`create-iso.sh` がテンプレートを ISO へコピーする前に、ce の連番を刻んでおきます。置き換えられるのは `@@...@@` の形のトークンだけなので、そのままの値は手を加えられずに通ります。
 
 ```bash
 sed -i "s/^number = .*/number = ${CE_COUNTER}/" \
@@ -257,8 +214,7 @@ $ xe host-param-get uuid=<ホストの uuid> param-name=software-version
 ### 6. isohybrid による後処理
 
 {{< callout type="error" >}}
-UEFI に対応していない物理ハードウェアで ISO を起動するには、この手順が
-**必須**です。
+UEFI に対応していない物理ハードウェアで ISO を起動するには、この手順が**必須**です。
 {{< /callout >}}
 
 ```bash
@@ -274,8 +230,7 @@ xorriso -report_el_torito output.iso
 
 ### 7. チェックサムと署名
 
-各リリースでは、ISO と一緒に 3 つのファイルを配布します。チェックサムの
-ファイル名は、対象となる ISO に合わせています。
+各リリースでは、ISO と一緒に 3 つのファイルを配布します。チェックサムのファイル名は、対象となる ISO に合わせています。
 
 ```
 xcp-ng-ce-8.3.iso
@@ -283,9 +238,7 @@ xcp-ng-ce-8.3.iso.sha256
 xcp-ng-ce-8.3.iso.sha256.asc
 ```
 
-チェックサムのファイルには ISO の SHA256 のハッシュが入っています。`.asc`
-のファイルは、そのチェックサムのファイルに対する GPG の分離署名で、ISO
-署名用サブキーで作られています。この 2 つで、2 段階の検証の連鎖ができます。
+チェックサムのファイルには ISO の SHA256 のハッシュが入っています。`.asc`のファイルは、そのチェックサムのファイルに対する GPG の分離署名で、ISO署名用サブキーで作られています。この 2 つで、2 段階の検証の連鎖ができます。
 
 ```
 ISO 署名用サブキー
@@ -307,9 +260,7 @@ gpg --batch --pinentry-mode loopback \
 ### 8. リリースを検証する（利用者向けの手順）
 
 {{< callout type="info" >}}
-検証の前に、3 つのファイルを**同じディレクトリー**にダウンロードして
-ください。`sha256sum -c` は、現在のディレクトリーからファイル名で ISO を
-探します。
+検証の前に、3 つのファイルを**同じディレクトリー**にダウンロードしてください。`sha256sum -c` は、現在のディレクトリーからファイル名で ISO を探します。
 {{< /callout >}}
 
 ```bash
@@ -323,8 +274,7 @@ gpg --keyserver keys.openpgp.org \
     --recv-keys 2F591DB9D2C128C4C3D963F46DA00DCA5BBA215A
 ```
 
-**手順 3：チェックサムのファイルがこのプロジェクトの署名であることを
-確認する：**
+**手順 3：チェックサムのファイルがこのプロジェクトの署名であることを確認する：**
 
 ```bash
 gpg --verify xcp-ng-ce-8.3.iso.sha256.asc \
@@ -338,8 +288,7 @@ gpg: Signature made ...
 gpg: Good signature from "XCP-ng home lab Edition <xcp-ng-ce.lid530@passmail.com>"
 ```
 
-`BAD signature` と表示された場合、チェックサムのファイルは改ざんされて
-います。先へ進まないでください。
+`BAD signature` と表示された場合、チェックサムのファイルは改ざんされています。先へ進まないでください。
 
 **手順 4：ISO が署名されたチェックサムと一致することを確認する：**
 
@@ -353,24 +302,17 @@ sha256sum -c xcp-ng-ce-8.3.iso.sha256
 xcp-ng-ce-8.3.iso: OK
 ```
 
-`FAILED` と表示された場合、ISO のファイルは壊れているか差し替えられて
-います。削除してダウンロードし直してください。
+`FAILED` と表示された場合、ISO のファイルは壊れているか差し替えられています。削除してダウンロードし直してください。
 
 ---
 
 ## install.img の内部
 
 {{< callout type="warning" >}}
-`install.img` は **bzip2 で圧縮した cpio（`newc`）のアーカイブ**であり、
-SquashFS ではありません。`create-installimg.sh` は
-`find . | cpio -o -H newc | bzip2` で作るため、`unsquashfs` や
-`mksquashfs` は使えません。
+`install.img` は **bzip2 で圧縮した cpio（`newc`）のアーカイブ**であり、SquashFS ではありません。`create-installimg.sh` は`find . | cpio -o -H newc | bzip2` で作るため、`unsquashfs` や`mksquashfs` は使えません。
 {{< /callout >}}
 
-中身はインストーラーの ramdisk であり、インストール後のホストのファイル
-システムではありません。
-[パッケージがインストール後のホストに届く仕組み](#how-packages-reach-the-installed-host)
-を参照してください。
+中身はインストーラーの ramdisk であり、インストール後のホストのファイルシステムではありません。[パッケージがインストール後のホストに届く仕組み](#how-packages-reach-the-installed-host)を参照してください。
 
 ### 展開と再作成
 
@@ -394,32 +336,18 @@ bzip2 -dc install.img | cpio -it
 
 ### ISO ストレージのパーティションのための host-installer へのパッチ {#host-installer-patching}
 
-XCP-hl はインストール時に 20 GB の ISO 用パーティションを確保します。
-そのためには `host-installer` 自体に手を入れる必要があります。これは、
-フォークした `host-installer` の RPM を配布するのではなく、**ビルド時に
-`install.img` の中のファイルにパッチを当てる**ことで実現しています。
+XCP-hl はインストール時に 20 GB の ISO 用パーティションを確保します。そのためには `host-installer` 自体に手を入れる必要があります。これは、フォークした `host-installer` の RPM を配布するのではなく、**ビルド時に`install.img` の中のファイルにパッチを当てる**ことで実現しています。
 
-理由は次のとおりです。`xo-lite-ce` は仮想的な機能を提供する
-（`Provides: xo-lite`）ことで依存関係の解決に勝てますが、`host-installer`
-は XCP-ng の `base`/`updates` リポジトリにすでに存在する実在のパッケージ
-です。同じ名前の置き換えを公開するには、稼働中のホストが参照するチャンネル
-で epoch を上げる必要があり、それを安全に置ける場所がありません。ramdisk に
-パッチを当てれば、変更はインストーラーの環境に閉じ込められ、その環境は
-インストールが終われば破棄されます。
+理由は次のとおりです。`xo-lite-ce` は仮想的な機能を提供する（`Provides: xo-lite`）ことで依存関係の解決に勝てますが、`host-installer`は XCP-ng の `base`/`updates` リポジトリにすでに存在する実在のパッケージです。同じ名前の置き換えを公開するには、稼働中のホストが参照するチャンネルで epoch を上げる必要があり、それを安全に置ける場所がありません。ramdisk にパッチを当てれば、変更はインストーラーの環境に閉じ込められ、その環境はインストールが終われば破棄されます。
 
-これを実現しているのが `xcp-ng-ce-iso/patches/` にある 2 つのパッチで、
-CI の `Patch toolchain with git` のステップで適用されます。
+これを実現しているのが `xcp-ng-ce-iso/patches/` にある 2 つのパッチで、CI の `Patch toolchain with git` のステップで適用されます。
 
 | パッチ | 対象 | 目的 |
 |---|---|---|
 | `installer-iso-sr-hook.patch` | `scripts/create-installimg.sh` | yum によるインストールのあと、既存のインストーラーのブランディングのブロックの隣に `patch -p1 -d "$ROOTFS/opt/xensource/installer"` のステップを追加します |
 | `host-installer-iso-sr.patch` | `$ROOTFS/opt/xensource/installer/` | 変更の本体：パーティション分割、`mkfs`、fstab、インベントリ、それに初回起動用のスクリプトとユニット |
 
-2 つめのパッチは
-[`host-installer` のフォーク](https://github.com/Vagrantin/host-installer)
-（ブランチ `feat/xcp-hl-iso-storage`）から生成します。そこでは変更を
-アップストリームに対する実際のコミットとして管理しており、そのリポジトリの
-`test/` のテストを実行できます。
+2 つめのパッチは[`host-installer` のフォーク](https://github.com/Vagrantin/host-installer)（ブランチ `feat/xcp-hl-iso-storage`）から生成します。そこでは変更をアップストリームに対する実際のコミットとして管理しており、そのリポジトリの`test/` のテストを実行できます。
 
 ```bash
 cd host-installer
@@ -428,35 +356,15 @@ git diff 10.10.38-8.3..feat/xcp-hl-iso-storage \
     > ../xcp-ng-ce-iso/patches/host-installer-iso-sr.patch
 ```
 
-このブランチを新しいアップストリームのタグへリベースしたら、そのつど生成し
-直してください。適用できなくなったパッチは、パッチの当たっていない
-インストーラーを黙って出荷するのではなく、ビルドをはっきり失敗させます。
-また、あとの CI のステップで、ビルドした `install.img` を展開して
-`backend.py` を検索し、変更が実際に入ったことを確認します。
+このブランチを新しいアップストリームのタグへリベースしたら、そのつど生成し直してください。適用できなくなったパッチは、パッチの当たっていないインストーラーを黙って出荷するのではなく、ビルドをはっきり失敗させます。また、あとの CI のステップで、ビルドした `install.img` を展開して`backend.py` を検索し、変更が実際に入ったことを確認します。
 
-**パッチの内容。** `constants.py` に `iso_size`（20480 MB）と
-`min_primary_disk_size_with_iso`（100 GB）が追加されます。`backend.py`
-では、用意するパーティションの表に `ISO` の項目を加えます。ローカルの SR が
-これまでどおりディスクの末尾を使えるよう、LVM のパーティションの直前に
-サイズを決めて作成し、`xcphl-iso` という固定のラベルで ext4 に
-フォーマットし、fstab の行と `ISO_PARTITION` というインベントリのキーを
-書き込み、初回起動用のスクリプトと systemd のユニットをインストール先の
-ルートに置きます。
+**パッチの内容。** `constants.py` に `iso_size`（20480 MB）と`min_primary_disk_size_with_iso`（100 GB）が追加されます。`backend.py`では、用意するパーティションの表に `ISO` の項目を加えます。ローカルの SR がこれまでどおりディスクの末尾を使えるよう、LVM のパーティションの直前にサイズを決めて作成し、`xcphl-iso` という固定のラベルで ext4 にフォーマットし、fstab の行と `ISO_PARTITION` というインベントリのキーを書き込み、初回起動用のスクリプトと systemd のユニットをインストール先のルートに置きます。
 
-SR の登録には XAPI が必要で、XAPI はインストール後のホストでしか動きません。
-そのため、その部分は初回起動時に行います。これは、同じやり方でローカルの
-主要な SR を作る `storage-init.service` を参考にしています。その後の再起動で
-SR を接続し直すのに、こちらで何かする必要はありません。XAPI は起動時に、
-接続が外れているすべての PBD を接続します
-（`Create_storage.plug_unplugged_pbds`）。通常は API が使えるようになって
-から 10 秒ほどで行われます。
+SR の登録には XAPI が必要で、XAPI はインストール後のホストでしか動きません。そのため、その部分は初回起動時に行います。これは、同じやり方でローカルの主要な SR を作る `storage-init.service` を参考にしています。その後の再起動でSR を接続し直すのに、こちらで何かする必要はありません。XAPI は起動時に、接続が外れているすべての PBD を接続します（`Create_storage.plug_unplugged_pbds`）。通常は API が使えるようになってから 10 秒ほどで行われます。
 
 ### answerfile.xml の埋め込み（任意）
 
-インストーラーで `file:///` として参照される `answerfile.xml` は、ISO の
-CD-ROM のルートではなく、（`install.img` から展開された）**ramdisk の
-ルート**を指します。無人インストール用に応答ファイルを埋め込むには、上記の
-展開と再作成の手順で `install.img` の中に置いてください。
+インストーラーで `file:///` として参照される `answerfile.xml` は、ISO のCD-ROM のルートではなく、（`install.img` から展開された）**ramdisk のルート**を指します。無人インストール用に応答ファイルを埋め込むには、上記の展開と再作成の手順で `install.img` の中に置いてください。
 
 GPG に関する確認は、応答ファイルの属性で無効にできます。
 
@@ -470,12 +378,7 @@ GPG に関する確認は、応答ファイルの属性で無効にできます�
 
 ## CI のワークフロー（GitHub Actions）
 
-このワークフローは**手動の dispatch のみ**で動きます。`iso-agent` が
-リリースのタグを push し、そのタグの ref に対してワークフローを実行し、
-組み込むコンポーネントの正確なリリースタグを渡します。タグを push しただけ
-ではビルドされなくなりました。`releases/latest` でコンポーネントを解決すると、
-公開されたばかりのコンポーネントのリリースと競合し、古い RPM を組み込んで
-しまうことがあったためです。
+このワークフローは**手動の dispatch のみ**で動きます。`iso-agent` がリリースのタグを push し、そのタグの ref に対してワークフローを実行し、組み込むコンポーネントの正確なリリースタグを渡します。タグを push しただけではビルドされなくなりました。`releases/latest` でコンポーネントを解決すると、公開されたばかりのコンポーネントのリリースと競合し、古い RPM を組み込んでしまうことがあったためです。
 
 環境について重要な要件は次のとおりです。
 
@@ -578,14 +481,11 @@ env:
 ```
 
 {{< callout type="info" >}}
-Docker のボリュームのマウントは `create-install-image` を指す必要が
-あります。マウント先が、実際にクローンしたディレクトリー名と一致している
-ことを確認してください。
+Docker のボリュームのマウントは `create-install-image` を指す必要があります。マウント先が、実際にクローンしたディレクトリー名と一致していることを確認してください。
 {{< /callout >}}
 
 ---
 
 ## 開発に参加する
 
-問題の報告や変更の提案は、[Vagrantin/xcp-hl](https://github.com/Vagrantin/xcp-hl/issues)で
-issue を作ってください。
+問題の報告や変更の提案は、[Vagrantin/xcp-hl](https://github.com/Vagrantin/xcp-hl/issues)でissue を作ってください。

@@ -6,7 +6,7 @@ weight: 10
 translationKey: xoa-manual-first-login
 aliases: ["/fr/docs/xoa-hl/first-login/"]
 translationStatus: reviewed
-sourceRevision: sha256:88a5e7e2bb6afe5e6c6268f8b59cf1ebe3af45bcb60f3a4a52004ff7c3ce09d0
+sourceRevision: sha256:63f4d14419499d6f22ad78c6497d80b992f42404da941c14b15a7923c22045cc
 glossaryTerms: ["appliance", "host", "pool", "vm", "xo-lite"]
 ---
 
@@ -72,7 +72,7 @@ Ce réglage ne modifie que l’interface de XOA-HL. La documentation a son propr
 
 ## 5. Noter les versions installées
 
-Ouvrez **À propos** (`/#/about`) avec un compte administrateur. Notez la **version XOA-HL** et la **version de la VM XOA-HL**. Conservez-les avec le nom du fichier d’origine, sa somme de contrôle et le tag de l’image. Les deux fichiers du 2026-10-27 affichent les mêmes versions dans À propos. La vérification ci-dessus distingue leurs réglages Redis par défaut. Les mises à jour de paquets peuvent ensuite changer la version de l’application.
+Ouvrez **À propos** (`/#/about`) avec un compte administrateur. Notez la **version XOA-HL** et la **version de la VM XOA-HL**. Conservez-les avec le nom du fichier d’origine, sa somme de contrôle et le tag de l’image. Les deux fichiers du 2026-10-27 affichent les mêmes versions dans À propos. La vérification de **Identifier l’image reconstruite**, plus bas, distingue leurs réglages Redis par défaut. Les mises à jour de paquets peuvent ensuite changer la version de l’application.
 
 {{< screenshot src="guides/about.png" alt="La page About avec la version XOA-HL et la version de la VM XOA-HL" >}}
 
@@ -123,7 +123,7 @@ Une clé absente est normale ; examinez toute erreur de suppression. Ne copiez p
 
 Gardez l’onglet de déploiement XO Lite ouvert jusqu’à la fin. Sur l’image reconstruite, le nettoyage dans l’invité a aussi supprimé `vm-data/admin-account` et `vm-data/system-account-xoa-password` de la table persistante `xenstore-data` de XAPI après le premier démarrage. Ce résultat a été observé sur un seul hôte XCP-hl v8.3 dans [#311](https://github.com/Vagrantin/xcp-hl/issues/311#issuecomment-6439980771). Ne supposez pas le même résultat avec les images anciennes, Vates, Ronivay ou personnalisées, ni avec les déploiements en échec ou abandonnés. Vérifiez et supprimez les clés restantes sur l’hôte comme ci-dessus, après l’application des comptes. Le correctif XO Lite de [#310](https://github.com/Vagrantin/xcp-hl/issues/310) couvre aussi les autres sources d’images. Une mise à jour du seul RPM de l’application ne remplace pas les scripts de configuration d’une ancienne image.
 
-Pour les images reconstruites avec les correctifs #310/#311, un échec de la collecte au premier démarrage bloque volontairement le réseau ; XO Lite peut afficher « XOA ne répond pas » sans adresse IP. Depuis la console de la VM, consultez `systemctl status xoa-first-boot.service` et `/var/log/xoa-first-boot.log`. Ces images exigent une adresse e-mail et un mot de passe administrateur complets fournis par XO Lite ; un import de XVA sans ces données n’est pas accepté silencieusement. Corrigez les données de déploiement avant de redémarrer et conservez les clés jusqu’à la réussite de la collecte. Si la collecte a réussi mais que les identifiants n’ont pas été appliqués, consultez `systemctl status xoa-credentials.service` et relancez ce service après avoir corrigé la cause. Ne copiez pas le fichier `/etc/xoa-first-boot.env`, réservé à root, dans les rapports.
+Pour les images reconstruites avec les correctifs #310/#311, un échec de la collecte au premier démarrage bloque volontairement le réseau ; XO Lite peut afficher « La XOA ne répond pas » sans adresse IP. Depuis la console de la VM, consultez `systemctl status xoa-first-boot.service` et `/var/log/xoa-first-boot.log`. Ces images exigent une adresse e-mail et un mot de passe administrateur complets fournis par XO Lite ; un import de XVA sans ces données n’est pas accepté silencieusement. Corrigez les données de déploiement avant de redémarrer et conservez les clés jusqu’à la réussite de la collecte. Si la collecte a réussi mais que les identifiants n’ont pas été appliqués, consultez `systemctl status xoa-credentials.service` et relancez ce service après avoir corrigé la cause. Ne copiez pas le fichier `/etc/xoa-first-boot.env`, réservé à root, dans les rapports.
 
 ## En cas de problème
 

@@ -8,26 +8,15 @@ aliases: ["/ja/developers/xoa-proxy.html"]
 XOA のイメージを XAPI へ流し込む、Rust 製の HTTP/HTTPS プロキシです。
 {class="lead"}
 
-**リポジトリ：** [Vagrantin/xoa-proxy](https://github.com/Vagrantin/xoa-proxy)
-· 言語：Rust · ライセンス：AGPL-3.0
+**リポジトリ：** [Vagrantin/xoa-proxy](https://github.com/Vagrantin/xoa-proxy) · 言語：Rust · ライセンス：AGPL-3.0
 
 ## 目的
 
-XO Lite で手を入れた「Deploy XOA」ボタンを押すと、XAPI は `.xva` という
-VM のアーカイブを取り込む必要があります。XAPI は URL を指定して `VM.import`
-を呼びますが、その URL のサーバーには HTTP でのみファイルを配信することを
-求め、ファイルは XVA 形式でなければなりません。
+XAPI の `VM.import` が読み込めるのは、通常の HTTP で配信される、圧縮されていない XVA ファイルだけです。HTTPS のサーバーには接続できず、gzip で圧縮されたイメージも読み込めません。Ronivay 氏のイメージなど一部の XOA イメージは、HTTPS でしか取得できない gzip ファイルです。
 
-この制約は私にとって物足りないもので、当初は行き詰まりの原因でもありました。
-Ronivay 氏のイメージを使っていたのですが、これは gz 形式で、HTTPS でしか
-取得できなかったからです。
+xoa-proxy はホスト（dom0）で動き、この差を埋めます。HTTP または HTTPS（自己署名証明書のサーバーを含む）でイメージをダウンロードし、gzip をその場で展開して、通常の XVA のストリームとして XAPI に渡します。これにより XO Lite CE は、GitHub、ほかの公開サーバー、またはローカルネットワーク上のサーバーから XOA のイメージを展開できます。
 
-そのため xoa-proxy は、XAPI の手前に立つ窓口として、HTTP と HTTPS
-（自己署名証明書を含む）に対応し、さらに XVA に加えて gz 形式にも対応
-します。
-
-このプロキシがあることで、ローカルを含むさまざまな場所からイメージを取り込む
-柔軟性が生まれ、HTTPS への対応によって安全性も高まります。
+このページは、コミット [`ffd1e24`](https://github.com/Vagrantin/xoa-proxy/tree/ffd1e24) の xoa-proxy について説明します。このコミットは `xoa-proxy-0.1.3.2-74.gffd1e24` として v8.3-ce56 と v8.3-ce57 に含まれています。
 
 ---
 
@@ -37,37 +26,41 @@ Ronivay 氏のイメージを使っていたのですが、これは gz 形式�
 
 | 選択 | 理由 |
 |---|---|
-| **Rust** | メモリー安全性が高く、Dom0 で長時間動き続けるサーバープロセスに向いています |
+| **Rust** | dom0 で動くプロセスのためのメモリ安全性 |
+| **tokio と axum** | 大きなイメージをメモリに保持せずにストリームで渡せる、非同期の HTTP サーバー |
+| **reqwest と rustls** | OpenSSL を使わずに HTTPS に対応できるため、dom0 の古い OpenSSL に依存しない musl の静的バイナリーにできます |
 
 ### リクエストの流れ
 
 ```
-XO Lite（ブラウザー）
-    │  HTTP GET /image.xva
+XO Lite CE（ブラウザー）
+    │  VM.import、url = http://127.0.0.1:9001/image.xva?src=<イメージの URL>
     ▼
-xoa-proxy
-    │
-    │ XAPI 向けの HTTP/HTTPS の窓口
-    │ gzip 形式をその場で展開
-    │
+ホストの XAPI
+    │  HTTP GET http://127.0.0.1:9001/image.xva?src=<イメージの URL>
+    ▼
+ホストの xoa-proxy（127.0.0.1:9001）
+    │  形式を判別（ファイル名の末尾、不明な場合は HEAD リクエスト）
+    │  HTTP または HTTPS でイメージをダウンロード
+    │  必要に応じて gzip をその場で展開
     ▼
 XAPI VM.import
-    │  ローカルの SR に VDI を書き込む
+    │  選択した SR にディスクを書き込む
     ▼
 XOA の VM が作成される
 ```
 
+イメージをダウンロードするのはブラウザーではなくホストです。そのため、イメージの URL にはホストから接続できる必要があります。ローカルネットワーク上のサーバーから展開する方法は、[インターネットに接続せずに XOA-HL を展開する](/docs/guides/offline-deploy/)を参照してください。
+
 ### HTTP と HTTPS
 
-xoa-proxy は、上流の XOA イメージを取得するときに HTTP と HTTPS の両方
-（自己署名証明書を含む）に対応します。ダウンロード中、gzip で圧縮された
-イメージはその場で展開されるため、XAPI が受け取るのは常に圧縮されていない
-生の XVA のストリームです。
+xoa-proxy は、上流の XOA イメージを取得するときに HTTP と HTTPS の両方（自己署名証明書を含む）に対応します。ダウンロード中、gzip で圧縮されたイメージはその場で展開されるため、XAPI が受け取るのは常に圧縮されていない XVA のストリームです。受け付けるイメージの URL は `http://` と `https://` だけです。それ以外の形式には HTTP 400 を返します。
 
-XAPI への `VM.import` による受け渡しは、意図的に HTTP/1.0 で行っています。
-XAPI はチャンク転送エンコーディング（HTTP/1.1 の機能）に対応していないため、
-HTTP/1.1 の形式を使うと取り込みが壊れてしまいます。プロキシがこの制約を
-内部で処理するので、呼び出す側で設定することはありません。
+HTTPS のサーバーの証明書を確認するかどうかは、リクエストごとに `verify_ssl` パラメーターで指定します。既定では確認します。XO Lite CE は、**Verify if ssl certificate is valid** のスイッチがオフのときに `verify_ssl=false` を付けます。
+
+XAPI への `VM.import` による受け渡しは、意図的に HTTP/1.0 で行っています。XAPI はチャンク転送エンコーディング（HTTP/1.1 の機能）に対応していないため、HTTP/1.1 の形式を使うと取り込みが壊れてしまいます。プロキシがこの制約を内部で処理するので、呼び出す側で設定することはありません。
+
+同時に実行できる取り込みは 1 つだけです。取り込み中の 2 つ目のリクエストには HTTP 409 を返します。ダウンロードに失敗した場合は HTTP 502 を返します。エラーは `/var/log/xoa-proxy.log` に記録されます。
 
 ---
 
@@ -76,94 +69,59 @@ HTTP/1.1 の形式を使うと取り込みが壊れてしまいます。プロ�
 ```
 xoa-proxy/
 ├── src/
-│   └── main.rs        ← HTTP サーバー、リクエストの処理、ストリームの制御
+│   ├── main.rs        ← エントリポイント、ログ、正常な終了処理
+│   ├── lib.rs         ← ルートの定義（/image.xva）
+│   ├── config.rs      ← 環境変数からの設定
+│   ├── lifecycle.rs   ← systemd のソケット起動と、アイドル時の終了
+│   ├── state.rs       ← 共有状態：2 つの HTTP クライアントと取り込みのロック
+│   ├── stream.rs      ← ダウンロード処理と形式の扱い
+│   ├── handler.rs     ← リクエストの処理
+│   └── error.rs       ← エラーを HTTP の応答に変換
 ├── tests/             ← 結合テスト
-├── .cargo/            ← Cargo の設定（クロスコンパイルの設定）
-├── Cargo.toml         ← 依存：hyper、tokio、tokio-util など
-└── Cargo.lock
-```
-
-### ストリーム処理の中心となる書き方
-
-このプロキシの中心は、`tokio::fs::File` を、ファイル全体をメモリーに
-読み込むことなく hyper のレスポンスボディに変換する部分です。
-
-```rust
-use tokio_util::io::ReaderStream;
-use hyper::Body;
-
-let file = tokio::fs::File::open("image.xva").await?;
-let stream = ReaderStream::new(file);
-let body = Body::wrap_stream(stream);
-
-let response = Response::builder()
-    .header("Content-Type", "application/octet-stream")
-    .header("Content-Encoding", "gzip")
-    .body(body)?;
+├── packaging/         ← systemd のソケットとサービスのユニット、logrotate、preset
+└── SPECS/             ← RPM の spec
 ```
 
 ---
 
 ## ビルド
 
-### 事前に必要なもの
+ビルドはすべて GitHub Actions で行います。`.github/workflows/xoa-proxy.yml` が、`x86_64-unknown-linux-musl` の静的バイナリーと署名付きの RPM を作成します。このバイナリーは共有ライブラリに依存しないため、XCP-ng の dom0 環境で動作します。
 
-- Rust のツールチェーン（stable）：[rustup](https://rustup.rs/) で導入します
-- Dom0 向けのクロスコンパイルには `x86_64-unknown-linux-musl` ターゲット
+---
 
-```bash
-# ネイティブのビルド（テスト用）
-cargo build
+## 必要なときだけ動く仕組み
 
-# Dom0 向けのクロスコンパイル（musl の静的バイナリー）
-rustup target add x86_64-unknown-linux-musl
-cargo build --release --target x86_64-unknown-linux-musl
-```
+RPM は systemd のユニット `xoa-proxy.socket` を有効にします。このユニットが `127.0.0.1:9001` で待ち受けます。起動時にはプロキシのプロセスは動いていません。最初の接続で `xoa-proxy.service` が起動します。最後のリクエストが終わってから 60 秒後に、プロキシは終了します。取り込みが失敗した場合や取り消した場合も同じです。ソケットは次の展開に備えて待ち受けを続けます。
 
-できあがる
-`target/x86_64-unknown-linux-musl/release/xoa-proxy` は、共有ライブラリーに
-依存しない完全な静的実行ファイルで、XCP-ng の DOM0 環境に組み込むのに
-適しています。
-
-### 開発やテストのためにローカルで動かす
+`xoa-proxy.socket` は `active` になっているはずです。展開と展開の間に `xoa-proxy.service` が `inactive` なのは正常です。展開の受け付けを止めるには、**両方**のユニットを停止します。サービスだけを停止しても、ソケットによる起動は有効なままです。
 
 ```bash
-# テスト用の XVA を所定のパスに置く
-cp /path/to/test.xva image.xva
-
-# プロキシを起動する
-./target/release/xoa-proxy
-
-# ストリーム配信を試す
-curl -v http://127.0.0.1:3000/image.xva -o /dev/null
+systemctl is-active xoa-proxy.socket
+systemctl stop xoa-proxy.socket xoa-proxy.service
+systemctl start xoa-proxy.socket
 ```
 
 ---
 
 ## 設定
 
-現在のリリースでは、待ち受けアドレスとイメージのパスはコードに直接書かれて
-います。
+| 項目 | 既定値 | 変更方法 |
+|---|---|---|
+| 待ち受けアドレス | `127.0.0.1:9001` | systemd のソケットのドロップイン（`ListenStream=`） |
+| エンドポイント | `/image.xva?src=<URL>`、必要に応じて `&verify_ssl=false` | 固定 |
+| アイドル時の終了までの時間 | 60 秒 | サービスのドロップインで `XOA_PROXY_IDLE_SECONDS` を設定 |
+| ログファイル | `/var/log/xoa-proxy.log` | 固定 |
 
-| 項目 | 現在の値 |
-|---|---|
-| 待ち受けアドレス | `127.0.0.1:3000` |
-| プロキシのエンドポイント | `image.xva` |
+XCP-hl のホストでは、待ち受けポートを変更しないでください。XO Lite CE は常にポート 9001 を使うため、プロキシが別のポートで待ち受けると展開できなくなります。ソケットで起動する場合、環境変数 `XOA_PROXY_BIND` と `XOA_PROXY_PORT` は待ち受けに影響しません。これらは systemd を使わずにバイナリーを実行するときだけ使われます。
 
 ---
 
 ## GPG 署名
 
-`xoa-proxy` の RPM は、XCP-hl の鍵ペアの
-**RPM 署名用サブキー**で署名しています。同じサブキーで `xo-lite-ce` と
-`xcp-hl-release` の RPM にも署名しており、3 つの RPM でサブキーは 1 つだけです。
+`xoa-proxy` の RPM は、XCP-hl の鍵ペアの **RPM 署名用サブキー**で署名しています。同じサブキーで `xo-lite-ce` と `xcp-hl-release` の RPM にも署名しており、3 つの RPM でサブキーは 1 つだけです。
 
-プロジェクトの共通の[公開鍵](https://www.xcp-hl.org/xcp-ng-ce-public.asc)は
-本番サイトのルートで配布しています。インポート前にマスター鍵のフィンガープリントを
-確認してください。以下のコマンドには署名サブキーに対応した RPM が必要です。
-XCP-ng 8.3 の Dom0 は古い RPM 4.11 を使用するため、ホストでは
-`repo_gpgcheck=1` で署名付きリポジトリメタデータを検証します。
-[アップデート](/docs/guides/updates)に記載のリポジトリ設定を維持してください。
+プロジェクトの共通の[公開鍵](https://www.xcp-hl.org/xcp-ng-ce-public.asc)は本番サイトのルートで配布しています。インポート前にマスター鍵のフィンガープリントを確認してください。以下のコマンドには署名サブキーに対応した RPM が必要です。XCP-ng 8.3 の Dom0 は古い RPM 4.11 を使用するため、ホストでは `repo_gpgcheck=1` で署名付きリポジトリメタデータを検証します。[アップデート](/docs/guides/updates)に記載のリポジトリ設定を維持してください。
 
 ローカルで RPM を検証するには次のようにします。
 
@@ -179,25 +137,16 @@ rpm --checksig xoa-proxy-*.rpm
 
 ## XO Lite CE との連携
 
-[`xolite-ce`](/docs/components/xolite-ce) の XO Lite パッチは、展開先の URL を
-`http://127.0.0.1:3000/image.xva` に設定します。これは、XCP-hl のホストで
-起動したときに `xoa-proxy` が待ち受けるアドレスです。
+[`xolite-ce`](/docs/components/xolite-ce) の展開用パッチ（`010-xoa-deploy.patch`）は、プロキシのポートを 9001 に設定します。XOA-HL、Ronivay、**Custom URL** の各イメージでは、`http://127.0.0.1:9001/image.xva?src=<イメージの URL>` を指定して `VM.import` を呼び出します。これは `xoa-proxy.socket` が待ち受けるアドレスです。Vates のイメージは、元の XO Lite と同じく、プロキシを通さずに直接取り込みます。
 
 ---
 
 ## テスト
 
-```bash
-# ユニットテストと結合テストを実行する
-cargo test
-
-# 結合テストは tests/ にあります
-# プロキシを起動して、ストリーム配信の動作を確認します
-```
+`.github/workflows/check-rust.yml` はプルリクエストで実行されます。ユニットテストと結合テストを実行し、実際の systemd のソケットの動作を確認し、合成の上流サーバーを使って変更前後の CPU とメモリの使用量を比較します。
 
 ---
 
 ## 開発に参加する
 
-問題の報告や変更の提案は、[Vagrantin/xcp-hl](https://github.com/Vagrantin/xcp-hl/issues)で
-issue を作ってください。
+問題の報告や変更の提案は、[Vagrantin/xcp-hl](https://github.com/Vagrantin/xcp-hl/issues)で issue を作成してください。

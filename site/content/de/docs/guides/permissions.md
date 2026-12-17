@@ -6,7 +6,7 @@ weight: 70
 translationKey: xoa-manual-permissions
 aliases: ["/de/docs/xoa-hl/permissions/"]
 translationStatus: reviewed
-sourceRevision: sha256:36a1fd474e0908017ea2cac0bbb6a2753ef1e9932baf1c2e9e5916dae165df51
+sourceRevision: sha256:06c75e055059f5059863cfb7b28bd0da9799137c44c7f80d15313ec7acda77ea
 glossaryTerms: ["appliance", "vm", "host", "pool"]
 ---
 
@@ -319,7 +319,7 @@ Gilt für: dieselben Versionen wie oben. Erweitern Sie den bestehenden Test mit 
 
 **Fehler:** Halten Sie bei unerwartetem benutzerübergreifendem Zugriff, teilweiser Zuweisung oder inkonsistenter Nutzung an. Notieren Sie IDs und Rechte, bevor Sie nur die Testobjekte korrigieren. Verwenden Sie niemals produktive Adressen oder **Recompute all limits**, um ein ungeklärtes Ergebnis zu verdecken.
 
-**Laborergebnis, 03.11.2026 (teilweise):** Über die API erfasste ein an einen Ressourcensatz gebundener IP-Pool die Zuweisung, wenn sich eine erlaubte Adresse eines VIF änderte, und zwei VIFs konnten dieselbe Adresse belegen. Das Leeren der erlaubten Adressen gab diesen Eintrag frei. Nachdem ein VIF auf eine Adresse außerhalb des Pools verschoben und seine VM gelöscht wurde, blieb der alte Pooleintrag bestehen (veraltet); prüfen Sie daher den Pool und bereinigen Sie ihn. Eine Erstellung, die zwei CPUs benötigte, obwohl keine mehr übrig waren, wurde abgelehnt (`not enough resources in resource set`), und das Löschen einer VM gab ihre Nutzung frei. **Share by default** ist nur die Voreinstellung des Erstellungsformulars: Eine über die API ohne `share: true` erstellte VM konnte von keinem anderen Subjekt verwendet werden, mit `share: true` konnte das andere Subjekt sie starten, anhalten und bearbeiten. Browserschritte wurden nicht ausgeführt; dieser Fall ist daher noch nicht vollständig getestet.
+**Laborergebnis, 03.11.2026 (teilweise):** Über die API erfasste ein an einen Ressourcensatz gebundener IP-Pool die Zuweisung, wenn sich eine erlaubte Adresse eines VIF änderte, und zwei VIFs konnten dieselbe Adresse belegen. Das Leeren der erlaubten Adressen gab diesen Eintrag frei. Nachdem ein VIF auf eine Adresse außerhalb des Pools verschoben und seine VM gelöscht wurde, blieb der alte Pooleintrag bestehen (veraltet); prüfen Sie daher den Pool und bereinigen Sie ihn. Eine Erstellung, die zwei CPUs benötigte, obwohl keine mehr übrig waren, wurde abgelehnt (`not enough resources in resource set`), und das Löschen einer VM gab ihre Nutzung frei. **Share VMs by default** ist nur die Voreinstellung des Erstellungsformulars: Eine über die API ohne `share: true` erstellte VM konnte von keinem anderen Subjekt verwendet werden, mit `share: true` konnte das andere Subjekt sie starten, anhalten und bearbeiten. Browserschritte wurden nicht ausgeführt; dieser Fall ist daher noch nicht vollständig getestet.
 
 ## Vergessenes Passwort: kein Zurücksetzen per Selbstbedienung {#password-reset-boundary}
 

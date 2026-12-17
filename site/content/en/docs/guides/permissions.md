@@ -6,7 +6,7 @@ weight: 70
 translationKey: xoa-manual-permissions
 aliases: ["/docs/xoa-hl/permissions/"]
 translationStatus: source
-sourceRevision: sha256:36a1fd474e0908017ea2cac0bbb6a2753ef1e9932baf1c2e9e5916dae165df51
+sourceRevision: sha256:06c75e055059f5059863cfb7b28bd0da9799137c44c7f80d15313ec7acda77ea
 glossaryTerms: ["appliance", "vm", "host", "pool"]
 ---
 
@@ -319,7 +319,7 @@ Applies to: the same versions as above. Extend the existing disposable resource-
 
 **Failure:** stop on unexpected cross-user access, partial allocation or inconsistent usage. Record IDs and rights before correcting only the test objects. Never use production addresses or **Recompute all limits** to conceal an unexplained result.
 
-**Lab result, 2026-11-03 (partial):** Through the API, an IP pool attached to a resource set recorded the allocation when a VIF allowed address changed, and two VIFs could hold the same address. Clearing the allowed addresses released that entry. After a VIF was moved to an address outside the pool and its VM was deleted, the old pool entry stayed (stale), so check the pool and clear it. A creation needing two CPUs when none were left was refused (`not enough resources in resource set`), and deleting a VM released its usage. **Share by default** is only the default of the creation form: a VM created through the API without `share: true` could not be used by another user or group, and with `share: true` that user or group could start, stop and edit it. Browser steps were not run, so this case is not fully tested yet.
+**Lab result, 2026-11-03 (partial):** Through the API, an IP pool attached to a resource set recorded the allocation when a VIF allowed address changed, and two VIFs could hold the same address. Clearing the allowed addresses released that entry. After a VIF was moved to an address outside the pool and its VM was deleted, the old pool entry stayed (stale), so check the pool and clear it. A creation needing two CPUs when none were left was refused (`not enough resources in resource set`), and deleting a VM released its usage. **Share VMs by default** is only the default of the creation form: a VM created through the API without `share: true` could not be used by another user or group, and with `share: true` that user or group could start, stop and edit it. Browser steps were not run, so this case is not fully tested yet.
 
 ## Forgotten password: no self-service reset {#password-reset-boundary}
 

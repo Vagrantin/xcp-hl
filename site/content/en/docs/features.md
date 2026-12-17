@@ -203,7 +203,7 @@ See [the delivery status in #7](https://github.com/Vagrantin/xcp-hl/issues/7) an
 
 ### XOA-HL: the administration WebUI {#xen-orchestra-after-xoa-deployment}
 
-Deploying the hl image gives you Xen Orchestra running in its own VM. XOA-HL provides:
+Deploying the XOA-HL image gives you Xen Orchestra running in its own VM. XOA-HL provides:
 
 - **Host and VM administration** through the Xen Orchestra 5 interface: inspect resources and manage virtual machines.
 - **Backup and scheduling controls** from the source-built Xen Orchestra application.

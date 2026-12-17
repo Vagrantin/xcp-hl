@@ -6,7 +6,7 @@ weight: 81
 translationKey: xoa-manual-configuration-backup
 aliases: ["/de/docs/xoa-hl/configuration-backup/"]
 translationStatus: reviewed
-sourceRevision: sha256:7253bee39cdfbc3cae5005b54865004870c23646a89087e7f3f6ad399775ad9e
+sourceRevision: sha256:1b8d32aa70909eb972e5960fe4e7ae4b6edf96668a1fc2ce85c8930893f60926
 glossaryTerms: ["appliance", "backup", "host", "vm"]
 ---
 
@@ -123,7 +123,7 @@ Bei einem echten Verlust bewahren Sie die ausgefallene Appliance und die Nachwei
 
 Ein älteres RPM-Paket ist keine vollständige Rücknahme. Ein Downgrade macht weder Betriebssystemupdates rückgängig noch stellt es XO-Daten oder die oben separat genannten Dateien wieder her. Importe zwischen `v5.113.2_e281c536-ce43` und `v5.113.2_e281c536-ce47`, die dieselbe Xen-Orchestra-Version verwenden, funktionierten im Labor in beide Richtungen. Importe zwischen Xen-Orchestra-Versionen und Wiederherstellung per Downgrade wurden nicht getestet. Scheitert ein Update, siehe [Wartung](/docs/guides/maintenance/#update-problems) und [Fehlersuche](/docs/guides/troubleshooting/).
 
-### Grenze der unterstützten Wiederherstellung (OP04/OP05) {#supported-recovery-boundary}
+### Grenze der unterstützten Wiederherstellung {#supported-recovery-boundary}
 
 Gilt für: Xen Orchestra 5.113.2 (`e281c536`) in XOA-HL ce40 und ce47. **Eine vollständige Rücknahme bzw. ein Downgrade der Appliance oder ein Notfall-Wiederherstellungsverfahren mit einem frischen Image wird in diesen Anleitungen für diese Versionen nicht beschrieben.** Das ist eine dokumentierte Support-Grenze, keine Behauptung, dass die Installation eines älteren RPM oder der Import einer Konfiguration technisch unmöglich wäre.
 

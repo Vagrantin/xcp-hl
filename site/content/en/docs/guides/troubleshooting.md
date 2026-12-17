@@ -6,7 +6,7 @@ weight: 82
 translationKey: xoa-manual-troubleshooting
 aliases: ["/docs/xoa-hl/troubleshooting/"]
 translationStatus: source
-sourceRevision: sha256:5211f66269aa6acf5e3bc92579beed2c5ca2074618b0522ee503a96db798a9a8
+sourceRevision: sha256:d02559926aa5283dda8eaf0451f4cf4af7e38e2ab516dfbc74d82c609dd9c22f
 glossaryTerms: ["appliance", "backup", "host", "vm"]
 ---
 
@@ -284,7 +284,7 @@ Remove passwords, tokens, cookies, private host names and addresses, and user or
 - **Network diagnosis**: [VM network view](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-web/src/xo-app/vm/tab-network.js), [host network view](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-web/src/xo-app/host/tab-network.js), [pool network view](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-web/src/xo-app/pool/tab-network.js), [PIF carrier display](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-web/src/common/sorted-table/pifs-column.js), [guest metrics and interface mapping](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/xapi-object-to-xo.mjs), [server connection state](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-web/src/xo-app/settings/servers/index.js).
 - **Administrator recovery**: [recovery command](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/recover-account-cli.mjs), [account update](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/xo-mixins/subjects.mjs), [provider account matching](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/xo-mixins/subjects.mjs#L264-L320), [merge setting](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/config.toml#L48-L57), [installed path and configuration](https://github.com/Vagrantin/xoa-hl/blob/a28085219cdfe9d20700e6060377f5059e42e6b5/SPECS/xoa-hl.spec).
 {{< /details >}}
-## Deployment, storage and sign-in FAQ (OP06) {#failure-faq}
+## Deployment, storage and sign-in FAQ {#failure-faq}
 
 Applies to: Xen Orchestra 5.113.2 (`e281c536`) in XOA-HL ce40 and ce47. Collect the actual image, RPM, host release, UTC time and task error first. These checks show which layer fails. A fix counts only after its check passes.
 
@@ -297,7 +297,7 @@ Applies to: Xen Orchestra 5.113.2 (`e281c536`) in XOA-HL ce40 and ce47. Collect 
 | ISO absent or upload refused | Distinguish an existing-media ISO library from writable upload storage. Check completed verified media, selected pool/SR and rescan; do not treat a filename as integrity proof. | Installer is visible on the intended SR and boots the isolated guest |
 | Password refused | Verify appliance URL and account type. Web, guest, SSH and host root credentials are different. Use an existing admin for a local reset, the IdP for an external account, or the documented console recovery if all admins are lost. Do not publish credentials or retry continuously. | Fresh intended local/provider session succeeds; wrong/old password still fails |
 | Password works but OTP fails | Check appliance/authenticator time and account enrollment. Retain independent admin access; follow [OTP recovery](/docs/guides/sign-in-otp/). Never include a QR code, secret or code in a report. | Fresh password-plus-code sign-in works for the intended account |
-| Login works but an action is refused | Inspect global role, exact ACL subject/object, groups and inherited grants. A hidden button or readable API inventory is not permission to mutate. Test only a disposable object; do not grant global Admin to hide an unexplained error. | Intended action works at the chosen scope and a control account remains refused |
+| Login works but an action is refused | Inspect global role, exact ACL subject/object, groups and inherited grants. A visible button or readable API inventory is not permission to mutate. Test only a disposable object; do not grant global Admin to hide an unexplained error. | Intended action works at the chosen scope and a control account remains refused |
 
 After a failed remedy, stop and preserve the new error plus actual VM/disk/service state. File a sanitized report with expected/actual behavior and release scope; do not call a deployment or storage repair successful because the page reloads.
 

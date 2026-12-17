@@ -6,7 +6,7 @@ weight: 82
 translationKey: xoa-manual-troubleshooting
 aliases: ["/es/docs/xoa-hl/troubleshooting/"]
 translationStatus: reviewed
-sourceRevision: sha256:5211f66269aa6acf5e3bc92579beed2c5ca2074618b0522ee503a96db798a9a8
+sourceRevision: sha256:d02559926aa5283dda8eaf0451f4cf4af7e38e2ab516dfbc74d82c609dd9c22f
 glossaryTerms: ["appliance", "backup", "host", "vm"]
 ---
 
@@ -284,7 +284,7 @@ Quite contraseñas, tokens, cookies, nombres/direcciones privados y datos de usu
 - **Diagnóstico de red**: [vista de redes de VM](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-web/src/xo-app/vm/tab-network.js), [vista de redes del host](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-web/src/xo-app/host/tab-network.js), [vista de redes del pool](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-web/src/xo-app/pool/tab-network.js), [visualización de portadora PIF](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-web/src/common/sorted-table/pifs-column.js), [métricas del invitado y asignación de interfaces](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/xapi-object-to-xo.mjs), [estado de conexión de servidores](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-web/src/xo-app/settings/servers/index.js).
 - **Recuperación de administrador**: [comando de recuperación](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/recover-account-cli.mjs), [actualización de cuenta](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/xo-mixins/subjects.mjs), [asociación de cuentas del proveedor](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/xo-mixins/subjects.mjs#L264-L320), [ajuste de fusión](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/config.toml#L48-L57), [ruta instalada y configuración](https://github.com/Vagrantin/xoa-hl/blob/a28085219cdfe9d20700e6060377f5059e42e6b5/SPECS/xoa-hl.spec).
 {{< /details >}}
-## Preguntas frecuentes sobre despliegue, almacenamiento e inicio de sesión (OP06) {#failure-faq}
+## Preguntas frecuentes sobre despliegue, almacenamiento e inicio de sesión {#failure-faq}
 
 Se aplica a: Xen Orchestra 5.113.2 (`e281c536`) en XOA-HL ce40 y ce47. Recoja primero la imagen real, el RPM, la versión del host, la hora UTC y el error de la tarea. Estas comprobaciones muestran qué capa falla. Una solución solo cuenta cuando supera su comprobación.
 
@@ -297,7 +297,7 @@ Se aplica a: Xen Orchestra 5.113.2 (`e281c536`) en XOA-HL ce40 y ce47. Recoja pr
 | Falta la ISO o se rechaza la subida | Distinga una biblioteca ISO de medios existentes de un almacenamiento con escritura para subidas. Compruebe medios completos y verificados, el pool y el SR elegidos, y vuelva a explorar; un nombre de archivo no prueba la integridad. | El instalador es visible en el SR previsto y arranca el invitado aislado |
 | Contraseña rechazada | Compruebe la URL del appliance y el tipo de cuenta. Las credenciales web, del invitado, SSH y root del host son distintas. Use un administrador existente para un restablecimiento local, el proveedor de identidad para una cuenta externa o la recuperación documentada por consola si se han perdido todos los administradores. No publique credenciales ni reintente continuamente. | Una sesión nueva con la cuenta local o del proveedor prevista funciona; una contraseña errónea o antigua sigue fallando |
 | La contraseña funciona pero falla el OTP | Compruebe la hora del appliance y del autenticador y el registro de la cuenta. Mantenga un acceso de administrador independiente; siga la [recuperación OTP](/docs/guides/sign-in-otp/). Nunca incluya un código QR, un secreto ni un código en un informe. | Un inicio de sesión nuevo con contraseña y código funciona para la cuenta prevista |
-| El acceso funciona pero se rechaza una acción | Inspeccione el rol global, el sujeto y el objeto exactos de la ACL, los grupos y los permisos heredados. Un botón oculto o un inventario de API legible no es permiso para modificar. Pruebe solo un objeto desechable; no conceda Admin global para ocultar un error sin explicar. | La acción prevista funciona en el ámbito elegido y una cuenta de control sigue rechazada |
+| El acceso funciona pero se rechaza una acción | Inspeccione el rol global, el sujeto y el objeto exactos de la ACL, los grupos y los permisos heredados. Un botón visible o un inventario de API legible no es permiso para modificar. Pruebe solo un objeto desechable; no conceda Admin global para ocultar un error sin explicar. | La acción prevista funciona en el ámbito elegido y una cuenta de control sigue rechazada |
 
 Tras una solución fallida, deténgase y conserve el nuevo error y el estado real de la VM, los discos y los servicios. Presente un informe depurado con el comportamiento esperado y el real y el alcance de la versión; no dé por buena una reparación del despliegue o del almacenamiento porque la página vuelva a cargarse.
 

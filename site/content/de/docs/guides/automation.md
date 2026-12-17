@@ -6,7 +6,7 @@ weight: 92
 translationKey: xoa-manual-automation
 aliases: ["/de/docs/xoa-hl/automation/"]
 translationStatus: reviewed
-sourceRevision: sha256:6829a058f8e1e02929babca65a7807fc751539799a159aad05d76ed748fb0833
+sourceRevision: sha256:644a577e44ce4e1aa3097fbec672bfb0264212cb648596f6b96e2b078a21fd5e
 glossaryTerms: ["appliance", "host", "vm"]
 ---
 
@@ -106,7 +106,7 @@ unset xoa_cli_config xoa_cli_ca
 - **Kommandozeilenclient**: [xo-cli](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-cli/index.mjs), [Ablageort der Clienteinstellungen](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-cli/config.mjs), [xo-lib](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-lib/src/index.js).
 - **Token und Inventar**: [Token-API](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/api/token.mjs), [Token-Ablauf](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/xo-mixins/authentication.mjs), [Inventar-API](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/api/xo.mjs), [Token auf der Benutzerseite](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-web/src/xo-app/user/index.js).
 {{< /details >}}
-## Verändernde CLI- und JSON-RPC-Übung (RF01) {#mutating-example}
+## Verändernde CLI- und JSON-RPC-Übung {#mutating-example}
 
 Gilt für: Xen Orchestra 5.113.2 (`e281c536`) in XOA-HL ce47 mit dem mitgelieferten xo-cli 0.32.2. Schließen Sie zuerst die vertrauenswürdige Registrierung oben ab. Verwenden Sie eine entbehrliche **angehaltene VM**, notieren Sie ihre genaue UUID und Beschreibung, und geben Sie dem normalen Testbenutzer **Admin nur auf dieser VM**. Halten Sie einen zweiten Administrator bereit, um die Testberechtigung zu entziehen. Ermitteln Sie ein Änderungsziel nicht über den Namen oder `limit=1`.
 

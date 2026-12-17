@@ -6,7 +6,7 @@ weight: 81
 translationKey: xoa-manual-configuration-backup
 aliases: ["/es/docs/xoa-hl/configuration-backup/"]
 translationStatus: reviewed
-sourceRevision: sha256:7253bee39cdfbc3cae5005b54865004870c23646a89087e7f3f6ad399775ad9e
+sourceRevision: sha256:1b8d32aa70909eb972e5960fe4e7ae4b6edf96668a1fc2ce85c8930893f60926
 glossaryTerms: ["appliance", "backup", "host", "vm"]
 ---
 
@@ -123,7 +123,7 @@ Ante una pérdida real, conserve el appliance averiado y las pruebas. Identifiqu
 
 Un paquete RPM anterior no constituye una reversión completa. Volver a una versión anterior no deshace las actualizaciones del sistema operativo, no restaura los datos de XO ni recupera los archivos independientes enumerados arriba. Las importaciones entre `v5.113.2_e281c536-ce43` y `v5.113.2_e281c536-ce47`, que usan la misma versión de Xen Orchestra, funcionaron en el laboratorio en ambos sentidos. No se han probado las importaciones entre versiones de Xen Orchestra ni la recuperación mediante una versión anterior. Si falla una actualización, consulte [mantenimiento](/docs/guides/maintenance/#update-problems) y [solución de problemas](/docs/guides/troubleshooting/).
 
-### Límite de la recuperación admitida (OP04/OP05) {#supported-recovery-boundary}
+### Límite de la recuperación admitida {#supported-recovery-boundary}
 
 Se aplica a: Xen Orchestra 5.113.2 (`e281c536`) en XOA-HL ce40 y ce47. **Para estas versiones, estas guías no cubren la vuelta completa del appliance a una versión anterior ni la recuperación ante desastres con una imagen nueva.** Es un límite de soporte documentado, no una afirmación de que instalar un RPM anterior o importar la configuración sea técnicamente imposible.
 
