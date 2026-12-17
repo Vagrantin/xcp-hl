@@ -5,7 +5,7 @@ description: "Iniciar sesión en XOA-HL, establecer su contraseña, elegir el id
 weight: 10
 translationKey: xoa-manual-first-login
 aliases: ["/es/docs/xoa-hl/first-login/"]
-translationStatus: draft
+translationStatus: reviewed
 sourceRevision: sha256:63f4d14419499d6f22ad78c6497d80b992f42404da941c14b15a7923c22045cc
 glossaryTerms: ["appliance", "host", "pool", "vm", "xo-lite"]
 ---

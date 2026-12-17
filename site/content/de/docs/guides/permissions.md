@@ -5,7 +5,7 @@ description: "Benutzer und Gruppen erstellen, VM-Zugriff gewähren, Ressourcen d
 weight: 70
 translationKey: xoa-manual-permissions
 aliases: ["/de/docs/xoa-hl/permissions/"]
-translationStatus: draft
+translationStatus: reviewed
 sourceRevision: sha256:06c75e055059f5059863cfb7b28bd0da9799137c44c7f80d15313ec7acda77ea
 glossaryTerms: ["appliance", "vm", "host", "pool"]
 ---

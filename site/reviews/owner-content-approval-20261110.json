@@ -2515,29 +2515,29 @@
       "path": "site/content/fr/docs/components/xoa-proxy.md",
       "currentBodyRevision": "sha256:0c0479b17b4480ae699f1f5f3b6393f0487726df0f52daf5f2a292c9246646cd",
       "change": "Rewrite from xoa-proxy ffd1e24: port 9001, request flow, code layout, CI-only builds, socket activation, configuration",
-      "approvalReceipt": null,
-      "status": "not reviewed; agent-written update; needs maintainer review before the next gate"
+      "approvalReceipt": "https://github.com/Vagrantin/xcp-hl/pull/447#issuecomment-7817553164",
+      "status": "reviewed by Vagrantin on 2026-12-18 (technical and language)"
     },
     {
       "path": "site/content/ja/docs/components/xoa-proxy.md",
       "currentBodyRevision": "sha256:5f437e0bfdc20f8038516cee58dbe80e1c4493fcfd06a0f9a8177590837140ef",
       "change": "Rewrite from xoa-proxy ffd1e24: port 9001, request flow, code layout, CI-only builds, socket activation, configuration",
-      "approvalReceipt": null,
-      "status": "not reviewed; agent-written update; needs maintainer review before the next gate"
+      "approvalReceipt": "https://github.com/Vagrantin/xcp-hl/pull/447#issuecomment-7817553164",
+      "status": "reviewed by Vagrantin on 2026-12-18 (technical and language)"
     },
     {
       "path": "site/content/es/docs/components/xoa-proxy.md",
       "currentBodyRevision": "sha256:d4d98bd37ff2f45e632e89840fa59dcc89057ae73bca07c56933562071d8c620",
       "change": "Rewrite from xoa-proxy ffd1e24: port 9001, request flow, code layout, CI-only builds, socket activation, configuration",
-      "approvalReceipt": null,
-      "status": "not reviewed; agent-written update; needs maintainer review before the next gate"
+      "approvalReceipt": "https://github.com/Vagrantin/xcp-hl/pull/447#issuecomment-7817553164",
+      "status": "reviewed by Vagrantin on 2026-12-18 (technical and language)"
     },
     {
       "path": "site/content/de/docs/components/xoa-proxy.md",
       "currentBodyRevision": "sha256:6f62c0ed742f2e25978b7f6e39e64b7d1716d49f1bdea7bf13d4e727aa31c212",
       "change": "Rewrite from xoa-proxy ffd1e24: port 9001, request flow, code layout, CI-only builds, socket activation, configuration",
-      "approvalReceipt": null,
-      "status": "not reviewed; agent-written update; needs maintainer review before the next gate"
+      "approvalReceipt": "https://github.com/Vagrantin/xcp-hl/pull/447#issuecomment-7817553164",
+      "status": "reviewed by Vagrantin on 2026-12-18 (technical and language)"
     },
     {
       "path": "site/content/ja/docs/start/_index.md",
@@ -2569,8 +2569,8 @@
       "path": "site/content/ja/docs/guides/updates.md",
       "currentBodyRevision": "sha256:5253b0f4dc8ceb9d38973a70cfe0d36487262e52806b8f1c8652495813d85a29",
       "change": "Japanese wording revision for natural phrasing; meaning unchanged; hard-wrapped lines joined; appliance (not VM) reboot sentence corrected to match English",
-      "approvalReceipt": null,
-      "status": "not reviewed; English-source correction after the 2026-12-18 approval; needs maintainer review",
+      "approvalReceipt": "https://github.com/Vagrantin/xcp-hl/pull/447#issuecomment-7817553164",
+      "status": "reviewed by Vagrantin on 2026-12-18 (technical and language)",
       "agentReview": {
         "reviewer": "Claude Opus 5.5 (AI agent)",
         "date": "2026-12-17",

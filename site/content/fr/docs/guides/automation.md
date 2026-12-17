@@ -5,7 +5,7 @@ description: "Lisez l’inventaire avec xo-cli et un jeton de courte durée, pui
 weight: 92
 translationKey: xoa-manual-automation
 aliases: ["/fr/docs/xoa-hl/automation/"]
-translationStatus: draft
+translationStatus: reviewed
 sourceRevision: sha256:644a577e44ce4e1aa3097fbec672bfb0264212cb648596f6b96e2b078a21fd5e
 glossaryTerms: ["appliance", "host", "vm"]
 ---

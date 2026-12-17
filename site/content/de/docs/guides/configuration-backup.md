@@ -5,7 +5,7 @@ description: "XO-Konfiguration exportieren, einen Import sicher testen und Pool-
 weight: 81
 translationKey: xoa-manual-configuration-backup
 aliases: ["/de/docs/xoa-hl/configuration-backup/"]
-translationStatus: draft
+translationStatus: reviewed
 sourceRevision: sha256:1b8d32aa70909eb972e5960fe4e7ae4b6edf96668a1fc2ce85c8930893f60926
 glossaryTerms: ["appliance", "backup", "host", "vm"]
 ---

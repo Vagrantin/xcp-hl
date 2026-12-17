@@ -5,7 +5,7 @@ description: "有効期間の短いトークンを使って xo-cli でインベ�
 weight: 92
 translationKey: xoa-manual-automation
 aliases: ["/ja/docs/xoa-hl/automation/"]
-translationStatus: draft
+translationStatus: reviewed
 sourceRevision: sha256:644a577e44ce4e1aa3097fbec672bfb0264212cb648596f6b96e2b078a21fd5e
 glossaryTerms: ["appliance", "host", "vm"]
 ---

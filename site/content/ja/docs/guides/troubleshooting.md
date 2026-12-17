@@ -5,7 +5,7 @@ description: "ネットワーク、バックアップ、アップデート、ロ
 weight: 82
 translationKey: xoa-manual-troubleshooting
 aliases: ["/ja/docs/xoa-hl/troubleshooting/"]
-translationStatus: draft
+translationStatus: reviewed
 sourceRevision: sha256:d02559926aa5283dda8eaf0451f4cf4af7e38e2ab516dfbc74d82c609dd9c22f
 glossaryTerms: ["appliance", "backup", "host", "vm"]
 ---
