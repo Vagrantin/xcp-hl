@@ -6,7 +6,7 @@ weight: 50
 translationKey: xoa-manual-storage-networks
 aliases: ["/docs/xoa-hl/storage-networks/"]
 translationStatus: source
-sourceRevision: sha256:718a72829b15f9e922c4a69a21375f1f693c244e32c2f190799d1d630f3c362f
+sourceRevision: sha256:e9da758b1eb58883c6d0d0fdb7eb201a0284d379e5c27933fcdee4cce297f343
 glossaryTerms: ["vm", "sr", "host", "pool"]
 ---
 
@@ -77,6 +77,8 @@ An ISO SR holds installation media. It is different from a writable SR for VM di
 7. Use the SR's **Rescan all disks** action, wait for it to finish, then open **Disks** (`/#/srs/<id>/disks`). Check the ISO's name and size. Rescan again whenever the storage administrator adds or replaces a file. Check the vendor's checksum at the source: a successful scan or a matching name does not prove that the file is intact.
 
 **Check:** in the [new VM wizard](/docs/guides/create-vm/), choose the same pool and check that **ISO/DVD** offers the expected media. If it does, skip the browser upload. Reading existing media and uploading new media are different abilities: the import list does not prove that this SR accepts new ISO files. Never open up permissions broadly to make an upload work.
+
+Without XOA-HL, you can add ISO files and create an ISO library from the host console: see [Add ISO files](/docs/guides/host-commands/#iso-library).
 
 | Problem | What to check |
 | --- | --- |

@@ -4,7 +4,7 @@ weight: 2
 translationKey: xoa-manual-home
 aliases: ["/docs/xoa-hl/"]
 translationStatus: source
-sourceRevision: sha256:9f0c374234b1f093c651a057c7bcaa0a91aae660df77ee02a711286a3d18cf33
+sourceRevision: sha256:843a6c8ec44d4485a063be09897d57f3c466f1e5b7bac966578b4cf214b9651d
 glossaryTerms: ["appliance", "backup", "host", "pool", "snapshot", "sr", "vm", "xo-lite"]
 ---
 
@@ -74,6 +74,7 @@ Not deployed yet? [Deploy XOA-HL from XO Lite](/docs/start/#start-deploy-xoa) fi
 - [Concepts and feature scope](/docs/guides/concepts/)
 - [Service settings](/docs/guides/configuration/)
 - [Automation with xo-cli](/docs/guides/automation/)
+- [Host commands for XO Lite users](/docs/guides/host-commands/)
 - [Glossary](/docs/guides/glossary/)
 - [Pages for contributors](/docs/components/)
 

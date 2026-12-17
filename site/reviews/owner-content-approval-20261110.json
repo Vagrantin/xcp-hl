@@ -2396,10 +2396,10 @@
     },
     {
       "path": "site/content/ja/docs/features.md",
-      "currentBodyRevision": "sha256:21de46f38a138ad53ff07676cf12cc13ed79e481a947ad28f39f895fa906ec9f",
-      "change": "English-source revision of the signing-subkey scope, package names and the xolite-ce unified-diff patch model; structure matches English",
-      "approvalReceipt": null,
-      "status": "not reviewed; substantive English-source revision after the 2026-11-10 receipt; needs maintainer review before the next gate",
+      "currentBodyRevision": "sha256:abdd163bb735d46af7ed2cd807358508095a4e1fce700a249447b0cda437d5f0",
+      "change": "English-source revision of the signing-subkey scope, package names and the xolite-ce unified-diff patch model; structure matches English; 2026-12-17 Japanese wording revision (#443): lines joined, XO Lite URL corrected to https, Deploy XOA patch summary aligned with the current English",
+      "approvalReceipt": "https://github.com/Vagrantin/xcp-hl/pull/446#issuecomment-7816348807",
+      "status": "reviewed by Vagrantin on 2026-12-18 (technical and language)",
       "agentReview": {
         "reviewer": "Mistral Vibe (AI agent)",
         "date": "2026-11-11",
@@ -2538,6 +2538,45 @@
       "change": "Rewrite from xoa-proxy ffd1e24: port 9001, request flow, code layout, CI-only builds, socket activation, configuration",
       "approvalReceipt": null,
       "status": "not reviewed; agent-written update; needs maintainer review before the next gate"
+    },
+    {
+      "path": "site/content/ja/docs/start/_index.md",
+      "currentBodyRevision": "sha256:4f5de66b9ae428a4fc087debb47e613a12d59220c593e0fb2b8a59abe3e67a99",
+      "change": "Japanese wording revision for natural phrasing; meaning unchanged",
+      "approvalReceipt": "https://github.com/Vagrantin/xcp-hl/pull/446#issuecomment-7816348807",
+      "status": "reviewed by Vagrantin on 2026-12-18 (technical and language)",
+      "agentReview": {
+        "reviewer": "Claude Opus 5.5 (AI agent)",
+        "date": "2026-12-17",
+        "report": "branch t3/261217-ja-wording, tracking issue https://github.com/Vagrantin/xcp-hl/issues/443",
+        "result": "paragraph comparison against the English source; links, anchors, shortcodes and code unchanged except where noted; not a human review and not a language signoff"
+      }
+    },
+    {
+      "path": "site/content/ja/docs/_index.md",
+      "currentBodyRevision": "sha256:2fad3eb5da0ce0090aad5ea2bda7fd6a7847261968ddc8cad553d3c1fca401d7",
+      "change": "Japanese wording revision for natural phrasing; meaning unchanged",
+      "approvalReceipt": "https://github.com/Vagrantin/xcp-hl/pull/446#issuecomment-7816348807",
+      "status": "reviewed by Vagrantin on 2026-12-18 (technical and language)",
+      "agentReview": {
+        "reviewer": "Claude Opus 5.5 (AI agent)",
+        "date": "2026-12-17",
+        "report": "branch t3/261217-ja-wording, tracking issue https://github.com/Vagrantin/xcp-hl/issues/443",
+        "result": "paragraph comparison against the English source; links, anchors, shortcodes and code unchanged except where noted; not a human review and not a language signoff"
+      }
+    },
+    {
+      "path": "site/content/ja/docs/guides/updates.md",
+      "currentBodyRevision": "sha256:0456000b31a240829abf1efa03ec731ab871b0f5c35dbe522835bdd766dfc7a2",
+      "change": "Japanese wording revision for natural phrasing; meaning unchanged; hard-wrapped lines joined; appliance (not VM) reboot sentence corrected to match English",
+      "approvalReceipt": "https://github.com/Vagrantin/xcp-hl/pull/446#issuecomment-7816348807",
+      "status": "reviewed by Vagrantin on 2026-12-18 (technical and language)",
+      "agentReview": {
+        "reviewer": "Claude Opus 5.5 (AI agent)",
+        "date": "2026-12-17",
+        "report": "branch t3/261217-ja-wording, tracking issue https://github.com/Vagrantin/xcp-hl/issues/443",
+        "result": "paragraph comparison against the English source; links, anchors, shortcodes and code unchanged except where noted; not a human review and not a language signoff"
+      }
     }
   ]
 }

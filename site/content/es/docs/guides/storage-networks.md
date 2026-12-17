@@ -6,7 +6,7 @@ weight: 50
 translationKey: xoa-manual-storage-networks
 aliases: ["/es/docs/xoa-hl/storage-networks/"]
 translationStatus: reviewed
-sourceRevision: sha256:718a72829b15f9e922c4a69a21375f1f693c244e32c2f190799d1d630f3c362f
+sourceRevision: sha256:e9da758b1eb58883c6d0d0fdb7eb201a0284d379e5c27933fcdee4cce297f343
 glossaryTerms: ["vm", "sr", "host", "pool"]
 ---
 
@@ -77,6 +77,8 @@ Un SR ISO contiene medios de instalación. Difiere de un SR con escritura para d
 7. Use **Rescan all disks** del SR, espere y abra **Disks** (`/#/srs/<id>/disks`). Compruebe nombre y tamaño del ISO. Repita el escaneo cuando el administrador añada o sustituya archivos. Compruebe la suma del proveedor en origen: un escaneo correcto o nombre coincidente no demuestran integridad.
 
 **Comprobación:** en el [asistente de VM nueva](/docs/guides/create-vm/), elija el mismo pool y compruebe que **ISO/DVD** ofrece el medio esperado. Si aparece, omita la carga por navegador. Leer medios y cargar nuevos son capacidades distintas: la lista de importación no demuestra que este SR admita ISO nuevos. Nunca amplíe permisos indiscriminadamente para hacer funcionar una carga.
+
+Sin XOA-HL, puede añadir archivos ISO y crear una biblioteca ISO desde la consola del host: consulte [Añadir archivos ISO](/docs/guides/host-commands/#iso-library).
 
 | Problema | Qué comprobar |
 | --- | --- |
