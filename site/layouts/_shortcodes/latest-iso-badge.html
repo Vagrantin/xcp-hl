@@ -9,7 +9,7 @@
   release was v8.3-ce33 (2026-09-08): 24 releases stale. See site/README.md.
 
   Params:
-    label   Text before the separator, e.g. "Alpha" or "アルファ版". Not
+    label   Text before the separator, e.g. "Beta" or "ベータ版". Not
             translated here: pass the right word per language, the same way
             every other piece of copy in _index.md already does.
 
@@ -18,7 +18,7 @@
 {{- if not site.Data.releases -}}
   {{- errorf "latest-iso-badge: site.Data.releases is empty: data/releases.yml was not staged before this build; see site/README.md, \"Data staging\"" -}}
 {{- end -}}
-{{- $label := .Get "label" | default "Alpha" -}}
+{{- $label := .Get "label" | default "Beta" -}}
 {{- $latest := partial "latest-iso-release.html" . -}}
 {{- if not $latest.iso_version -}}
   {{- errorf "latest-iso-badge: the newest entry in site.Data.releases has no iso_version" -}}
