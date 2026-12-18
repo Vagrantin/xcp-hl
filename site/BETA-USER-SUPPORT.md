@@ -7,8 +7,8 @@ promoted to stable repository generation 20. Jenkins `prod/promote` #45 was
 admin-approved, `promotion-consumer-check` #27 passed for the exact RPM, and
 the GitHub release is non-prerelease and Latest. This establishes RPM promotion
 only. XVA build #76 has separate, limited deployed evidence below; this does not
-establish updater or beta-launch acceptance. The intended
-beta keeps today's alpha feature scope while reducing risk of breakage. Do not
+establish updater or beta-launch acceptance. The beta keeps the feature
+scope of the earlier alpha releases while reducing risk of breakage. Do not
 translate that intent into a compatibility or reliability guarantee.
 
 **Current route status: owner-lifted with a mandatory security limit.** The

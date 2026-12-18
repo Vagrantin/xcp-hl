@@ -3,7 +3,8 @@
 Status: active, written 2026-11-03. Phase 0 and the V/X cells have run. Results go to
 the `site/XOA-*-VALIDATION.md` records only after observation. Release scope
 for every result is the one read from the cell at run time (host build, appliance
-image, RPM NEVRA); XCP-HL is alpha and no compatibility claim follows.
+image, RPM NEVRA). XCP-HL is in beta, the cells ran alpha releases, and no
+compatibility claim follows.
 
 ## Why not the shared docs lab
 
