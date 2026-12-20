@@ -4,7 +4,7 @@ linkTitle: "Comandos del host"
 description: "Comandos xe listos para copiar en la consola del host: buscar UUID, añadir ISO, gestionar y eliminar con seguridad VM y discos, y revisar el host y su red."
 weight: 93
 translationKey: xoa-manual-host-commands
-translationStatus: draft
+translationStatus: reviewed
 sourceRevision: sha256:706498862a63c24c31543f1f8567e020e8d7b69079b008a35e6f5c339a24f017
 glossaryTerms: ["host", "sr", "vm", "snapshot", "xo-lite"]
 ---

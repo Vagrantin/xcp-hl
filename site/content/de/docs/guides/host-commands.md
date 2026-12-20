@@ -4,7 +4,7 @@ linkTitle: "Host-Befehle"
 description: "Kopierfertige xe-Befehle für die Host-Konsole: UUIDs finden, ISO-Dateien hinzufügen, VMs verwalten, VMs und Festplatten sicher löschen, Host und Netzwerk prüfen."
 weight: 93
 translationKey: xoa-manual-host-commands
-translationStatus: draft
+translationStatus: reviewed
 sourceRevision: sha256:706498862a63c24c31543f1f8567e020e8d7b69079b008a35e6f5c339a24f017
 glossaryTerms: ["host", "sr", "vm", "snapshot", "xo-lite"]
 ---

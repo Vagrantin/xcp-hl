@@ -4,7 +4,7 @@ linkTitle: "Commandes de l’hôte"
 description: "Commandes xe prêtes à copier pour la console de l’hôte : trouver les UUID, ajouter des ISO, gérer et supprimer en sécurité les VM et les disques, vérifier l’hôte et son réseau."
 weight: 93
 translationKey: xoa-manual-host-commands
-translationStatus: draft
+translationStatus: reviewed
 sourceRevision: sha256:706498862a63c24c31543f1f8567e020e8d7b69079b008a35e6f5c339a24f017
 glossaryTerms: ["host", "sr", "vm", "snapshot", "xo-lite"]
 ---
