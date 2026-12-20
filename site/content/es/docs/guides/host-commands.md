@@ -1,18 +1,18 @@
 ---
 title: "Comandos del host para usuarios de XO Lite"
 linkTitle: "Comandos del host"
-description: "Comandos xe listos para copiar en la consola del host: buscar UUID, añadir ISO, gestionar VM y revisar el host y su red."
+description: "Comandos xe listos para copiar en la consola del host: buscar UUID, añadir ISO, gestionar y eliminar con seguridad VM y discos, y revisar el host y su red."
 weight: 93
 translationKey: xoa-manual-host-commands
 translationStatus: reviewed
-sourceRevision: sha256:0e23aeaa15c3b899f3c2fd9eb2f0d5dcd660744799aa299d669b4a8ae8eb1550
+sourceRevision: sha256:706498862a63c24c31543f1f8567e020e8d7b69079b008a35e6f5c339a24f017
 glossaryTerms: ["host", "sr", "vm", "snapshot", "xo-lite"]
 ---
 
 Sin XOA-HL, algunas tareas todavía no tienen pantalla en XO Lite: añadir archivos ISO, insertar un CD en una VM existente, cambiar la CPU o la memoria, añadir un disco o revertir una instantánea. Esta página indica los comandos para esas tareas. Usted los escribe en la consola del host, como usuario `root`.
 
 {{< callout type="info" >}}
-**Se aplica a** hosts XCP-hl basados en XCP-ng 8.3, con XO Lite CE `0.21.0-40` y `xcp-hl-release` `0.0.5` (los paquetes incluidos en las versiones ISO `v8.3-ce56` y `v8.3-ce57`). La sintaxis de los comandos se comprobó con `xe help` y con comandos de lista de solo lectura en un host de laboratorio con XCP-ng 8.3.0 el 2026-12-17. Los comandos que cambian algo no se ejecutaron para esta página. Practique primero con una VM de prueba.
+**Se aplica a** hosts XCP-hl basados en XCP-ng 8.3, con XO Lite CE `0.21.0-40` y `xcp-hl-release` `0.0.5` (los paquetes incluidos en las versiones ISO `v8.3-ce56` y `v8.3-ce57`). La sintaxis de los comandos se comprobó con `xe help` y con comandos de lista de solo lectura en un host de laboratorio con XCP-ng 8.3.0 el 2026-12-17. Los comandos que cambian algo no se ejecutaron para esta página, salvo los comandos de eliminación, que se ejecutaron en una VM desechable el 2026-12-20. Practique primero con una VM de prueba.
 {{< /callout >}}
 
 ## Antes de empezar {#before-you-begin}
@@ -35,6 +35,7 @@ XO Lite muestra lo que cambia y es más difícil equivocarse. Use un comando sol
 | Cambiar las vCPU o la memoria | Sin pantalla (la pestaña **Sistema** de la VM solo muestra los valores) | [Cambiar las vCPU y la memoria](#vm-resources) |
 | Añadir un disco, revertir una instantánea, añadir archivos ISO | Sin pantalla | Esta página |
 | Revisar la memoria y las redes del host | Pestañas **Panel** y **Red** del host | [Host y red](#host-network) |
+| Eliminar una VM | Lista **Máquinas virtuales**: seleccione la VM y luego **Eliminar**. Los discos se quedan en el SR ([#452](https://github.com/Vagrantin/xcp-hl/issues/452)) | [Eliminar VM y discos](#delete) |
 
 ## Buscar los UUID {#find-uuids}
 
@@ -269,6 +270,67 @@ xe snapshot-uninstall snapshot-uuid=<snapshot-uuid>
 
 Una instantánea se guarda en el mismo SR que la VM. No es una copia de seguridad: si se pierde el SR, también se pierde la instantánea.
 
+## Eliminar VM y discos {#delete}
+
+{{< callout type="warning" >}}
+**Una eliminación no se puede deshacer.** No hay papelera, y XO Lite `0.21.0` no puede exportar una VM a un archivo: su menú **Exportar** solo guarda la tabla de VM. `vdi-destroy` no hace ninguna pregunta y elimina un disco incluso cuando está conectado a una VM detenida. Siga todas las reglas de abajo. Los comandos de esta sección se ejecutaron en una VM desechable el 2026-12-20.
+{{< /callout >}}
+
+### Reglas de seguridad {#delete-safety}
+
+1. **Guarde primero lo que necesite.** Copie los archivos importantes fuera del invitado. Si el SR tiene espacio, conserve una copia completa: en XO Lite, seleccione la VM en la lista **Máquinas virtuales** y luego **Copiar**. Una instantánea no le protege: `vm-uninstall` también elimina las instantáneas de la VM.
+2. **Compruebe antes de eliminar.** Ejecute primero el comando de lista con el UUID exacto. Compruebe que muestra un solo objeto, con el nombre que espera.
+3. **Use siempre `uuid=`.** Nunca elimine por nombre ni omita el selector. Un comando sin selector actúa sobre todos los objetos.
+4. **Detenga primero la VM** con `xe vm-shutdown uuid=<vm-uuid>`.
+5. **Compruebe que ninguna VM usa el disco.** `xe vbd-list vdi-uuid=<vdi-uuid> params=vm-name-label` no debe mostrar nada antes de ejecutar `vdi-destroy`.
+6. **No toque los objetos del sistema.** Nunca elimine el dominio de control, una plantilla, un SR de ISO ni un disco cuyo nombre no conozca. Ante la duda, consérvelo: un disco sin usar solo ocupa espacio.
+7. **Anótelo.** Copie los UUID y los nombres en una nota antes de eliminar. Los necesitará si algo sale mal.
+8. **No añada `--force`.** Sin esta opción, `vm-uninstall` muestra la lista de lo que va a destruir y espera a que usted escriba `yes`. Lea esa lista. Cualquier otra respuesta cancela.
+
+### Eliminar una VM y sus discos {#delete-vm}
+
+Compruebe la VM, sus discos y sus instantáneas:
+
+```bash
+xe vm-list uuid=<vm-uuid> params=uuid,name-label,power-state
+xe vm-disk-list uuid=<vm-uuid> vdi-params=uuid,name-label,virtual-size
+xe snapshot-list snapshot-of=<vm-uuid> params=uuid,name-label
+```
+
+Apáguela y luego desinstálela:
+
+```bash
+xe vm-shutdown uuid=<vm-uuid>
+xe vm-uninstall uuid=<vm-uuid>
+```
+
+`vm-uninstall` muestra las VM y los discos que va a destruir y luego `Type 'yes' to continue`. Elimina la VM, sus instantáneas y los discos que pertenecen a la VM. Un disco pertenece a la VM cuando su enlace con la VM lleva un indicador `owner`. Las VM creadas a partir de una plantilla lo tienen. Dos tipos de disco no lo tienen, así que se quedan en el SR:
+
+- un disco que usted añadió con `vdi-create` y `vbd-create` ([Añadir un disco](#vm-add-disk));
+- el disco de una VM importada desde un archivo XVA, como un despliegue de XOA-HL.
+
+Después de `vm-uninstall`, busque estos discos como se indica en la sección siguiente. No use `xe vm-destroy`: solo elimina la VM y conserva todos los discos. La acción **Eliminar** de XO Lite `0.21.0` hace lo mismo ([#452](https://github.com/Vagrantin/xcp-hl/issues/452)).
+
+### Buscar y eliminar discos que ninguna VM usa {#orphan-disks}
+
+Un disco se queda en el SR después de **Eliminar** en XO Lite, después de `vm-destroy`, después de `vm-uninstall` de una VM con discos que no le pertenecen y después de un despliegue de XOA cancelado o fallido ([#453](https://github.com/Vagrantin/xcp-hl/issues/453)). Liste los discos de un SR que no están conectados a ninguna VM:
+
+```bash
+xe vdi-list sr-uuid=<sr-uuid> vbd-uuids= is-a-snapshot=false managed=true params=uuid,name-label,virtual-size
+```
+
+`vbd-uuids=` deja solo los discos sin enlace con una VM. Los discos de instantáneas y las copias internas quedan fuera. No todos los discos de esta lista sobran: también aparecen los archivos ISO guardados en el SR y los discos conservados a propósito. Compruebe cada uno por su nombre, su tamaño y sus notas. El disco de un despliegue de XOA-HL ocupa unos 10 GB y se llama `Packer-disk-0`.
+
+Compruebe el disco una vez más y luego elimínelo:
+
+```bash
+xe vdi-list uuid=<vdi-uuid> params=uuid,name-label,virtual-size,vbd-uuids
+xe vbd-list vdi-uuid=<vdi-uuid> params=vm-name-label
+xe vdi-destroy uuid=<vdi-uuid>
+```
+
+El comando `vbd-list` no debe mostrar nada. `vdi-destroy` no muestra nada ni pregunta nada cuando funciona.
+
 ## Host y red {#host-network}
 
 ```bash
@@ -312,12 +374,15 @@ El host se actualiza con `yum`, desde los repositorios de XCP-ng y XCP-hl. Sin X
 | `vm-shutdown --force`, `vm-reboot --force` | Detiene la VM como un corte de corriente. Se pierden los datos no guardados en el invitado. |
 | `snapshot-revert` | Devuelve la VM a la instantánea. Todo lo escrito después se pierde. |
 | `snapshot-uninstall` | Elimina la instantánea y sus discos. |
+| `vm-uninstall` | Elimina la VM, sus instantáneas y los discos que le pertenecen. |
+| `vm-destroy` | Elimina la VM y deja todos sus discos en el SR. |
+| `vdi-destroy` | Elimina el disco y sus datos, sin confirmación, incluso si el disco está conectado a una VM detenida. |
 | `rm` en una carpeta de biblioteca ISO | Elimina el archivo ISO. |
 | `mkfs.ext4` | Borra todo el disco que usted indique. |
 | `xe-toolstack-restart` | Detiene las tareas en curso, como importaciones y copias. |
 | Cualquier comando `xe vm-` sin `uuid=` | Puede actuar sobre todas las VM. |
 
-Esta página no trata los comandos que eliminan VM, discos o SR (`vm-uninstall`, `vdi-destroy`, `sr-destroy`, `sr-forget`), ni los que cambian la configuración de red del host. No los ejecute sin un plan de recuperación probado.
+Antes de eliminar nada, lea las [reglas de seguridad](#delete-safety). Esta página no trata los comandos que eliminan u olvidan SR (`sr-destroy`, `sr-forget`), ni los que cambian la configuración de red del host. No los ejecute sin un plan de recuperación probado.
 
 ## Problemas frecuentes {#problems}
 
@@ -342,4 +407,5 @@ Esta página no trata los comandos que eliminan VM, discos o SR (`vm-uninstall`,
 - **Ajustes ISO NFS y SMB**: [creación de SR ISO en Xen Orchestra](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/api/sr.mjs) y el [formato de dirección NFS ISO](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-web/src/xo-app/new/sr/index.js).
 - **Pantallas de XO Lite**: [menús de la VM](https://github.com/vatesfr/xen-orchestra/blob/xo-lite-v0.21.0/@xen-orchestra/lite/src/components/vm/VmHeader.vue) y la [pestaña de almacenamiento de la VM](https://github.com/vatesfr/xen-orchestra/blob/xo-lite-v0.21.0/@xen-orchestra/lite/src/pages/vm/%5Buuid%5D/storage.vue) en XO Lite 0.21.0.
 - **Sintaxis de los comandos**: `xe help <command>` en XCP-ng 8.3.0.
+- **Comportamiento de la eliminación**: `vm-uninstall`, `vdi-destroy` y el filtro `vbd-uuids=` se ejecutaron en una VM desechable con XCP-ng 8.3.0 el 2026-12-20. En XO Lite 0.21.0: [barra de acciones de VM](https://github.com/vatesfr/xen-orchestra/blob/xo-lite-v0.21.0/@xen-orchestra/lite/src/components/vm/VmsActionsBar.vue) y [operación de eliminación](https://github.com/vatesfr/xen-orchestra/blob/xo-lite-v0.21.0/@xen-orchestra/lite/src/libs/xen-api/operations/vm-operations.ts).
 {{< /details >}}
