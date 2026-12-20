@@ -1,18 +1,18 @@
 ---
 title: "XO Lite 利用者向けホストコマンド集"
 linkTitle: "ホストコマンド"
-description: "ホストのコンソールで使える、コピーしてそのまま使える xe コマンドです。UUID の確認、ISO の追加、VM の管理、ホストとネットワークの確認を扱います。"
+description: "ホストのコンソールで使える、コピーしてそのまま使える xe コマンドです。UUID の確認、ISO の追加、VM の管理、VM とディスクの安全な削除、ホストとネットワークの確認を扱います。"
 weight: 93
 translationKey: xoa-manual-host-commands
-translationStatus: reviewed
-sourceRevision: sha256:0e23aeaa15c3b899f3c2fd9eb2f0d5dcd660744799aa299d669b4a8ae8eb1550
+translationStatus: draft
+sourceRevision: sha256:706498862a63c24c31543f1f8567e020e8d7b69079b008a35e6f5c339a24f017
 glossaryTerms: ["host", "sr", "vm", "snapshot", "xo-lite"]
 ---
 
 XOA-HL がない場合、XO Lite にはまだ画面がない作業があります。ISO ファイルの追加、既存の VM への CD の挿入、CPU やメモリの変更、ディスクの追加、スナップショットへの復元です。このページでは、これらの作業のコマンドを説明します。コマンドはホストのコンソールで、`root` ユーザーとして入力します。
 
 {{< callout type="info" >}}
-**対象:** XCP-ng 8.3 ベースの XCP-hl ホストで、XO Lite CE `0.21.0-40` と `xcp-hl-release` `0.0.5` を使うもの（ISO リリース `v8.3-ce56` と `v8.3-ce57` に含まれていたパッケージ）。コマンドの書式は、2026-12-17 に XCP-ng 8.3.0 の検証用ホストで、`xe help` と読み取り専用の一覧コマンドを使って確認しました。設定を変更するコマンドは、このページのためには実行していません。まずテスト用 VM で練習してください。
+**対象:** XCP-ng 8.3 ベースの XCP-hl ホストで、XO Lite CE `0.21.0-40` と `xcp-hl-release` `0.0.5` を使うもの（ISO リリース `v8.3-ce56` と `v8.3-ce57` に含まれていたパッケージ）。コマンドの書式は、2026-12-17 に XCP-ng 8.3.0 の検証用ホストで、`xe help` と読み取り専用の一覧コマンドを使って確認しました。設定を変更するコマンドは、このページのためには実行していません。ただし削除のコマンドは、2026-12-20 に使い捨ての VM で実行しました。まずテスト用 VM で練習してください。
 {{< /callout >}}
 
 ## 始める前に {#before-you-begin}
@@ -35,6 +35,7 @@ XO Lite は変更内容を画面に表示するので、間違いが起きにく
 | vCPU とメモリの変更 | 画面なし（VM の **システム** タブは値を表示するだけです） | [vCPU とメモリの変更](#vm-resources) |
 | ディスクの追加、スナップショットへの復元、ISO ファイルの追加 | 画面なし | このページ |
 | ホストのメモリとネットワークの確認 | ホストの **ダッシュボード** と **ネットワーク** タブ | [ホストとネットワーク](#host-network) |
+| VM の削除 | **仮想マシン** の一覧で VM を選び、**Delete** を選びます。ディスクは SR に残ります（[#452](https://github.com/Vagrantin/xcp-hl/issues/452)） | [VM とディスクの削除](#delete) |
 
 ## UUID を調べる {#find-uuids}
 
@@ -269,6 +270,67 @@ xe snapshot-uninstall snapshot-uuid=<snapshot-uuid>
 
 スナップショットは、VM と同じ SR に保存されます。バックアップではありません。SR が失われると、スナップショットも失われます。
 
+## VM とディスクの削除 {#delete}
+
+{{< callout type="warning" >}}
+**削除は元に戻せません。** ごみ箱はありません。また XO Lite `0.21.0` は VM をファイルにエクスポートできません。**Export** メニューで保存できるのは VM の一覧表だけです。`vdi-destroy` は確認を求めず、停止中の VM に接続されているディスクでも削除します。次の規則をすべて守ってください。このセクションのコマンドは、2026-12-20 に使い捨ての VM で実行しました。
+{{< /callout >}}
+
+### 安全のための規則 {#delete-safety}
+
+1. **必要なものを先に保存します。** 大切なファイルはゲストの外にコピーしてください。SR に空きがあれば、完全なコピーを残します。XO Lite の **仮想マシン** の一覧で VM を選び、**Copy** を選びます。スナップショットでは守れません。`vm-uninstall` は VM のスナップショットも削除します。
+2. **削除の前に確認します。** まず正確な UUID を付けて一覧コマンドを実行し、表示されるのが 1 つだけで、名前が想定どおりかを確認してください。
+3. **必ず `uuid=` を使います。** 名前で削除しないでください。対象の指定も省かないでください。指定のないコマンドは、すべてのオブジェクトに対して実行されます。
+4. **先に VM を停止します。** `xe vm-shutdown uuid=<vm-uuid>` を使います。
+5. **ディスクを使っている VM がないか確認します。** `vdi-destroy` の前に、`xe vbd-list vdi-uuid=<vdi-uuid> params=vm-name-label` の結果が空であることを確認してください。
+6. **システムのオブジェクトには触れません。** 制御ドメイン、テンプレート、ISO SR、名前のわからないディスクは削除しないでください。迷ったら残します。使っていないディスクは、場所を取るだけです。
+7. **記録を残します。** 削除の前に、UUID と名前をメモに写してください。問題が起きたときに必要です。
+8. **`--force` を付けません。** 付けなければ、`vm-uninstall` は削除するものの一覧を表示し、`yes` の入力を待ちます。一覧を読んでください。`yes` 以外を入力すると中止されます。
+
+### VM とそのディスクの削除 {#delete-vm}
+
+VM、ディスク、スナップショットを確認します。
+
+```bash
+xe vm-list uuid=<vm-uuid> params=uuid,name-label,power-state
+xe vm-disk-list uuid=<vm-uuid> vdi-params=uuid,name-label,virtual-size
+xe snapshot-list snapshot-of=<vm-uuid> params=uuid,name-label
+```
+
+停止してから、アンインストールします。
+
+```bash
+xe vm-shutdown uuid=<vm-uuid>
+xe vm-uninstall uuid=<vm-uuid>
+```
+
+`vm-uninstall` は、削除する VM とディスクを表示してから `Type 'yes' to continue` と表示します。VM、そのスナップショット、VM が所有するディスクを削除します。ディスクと VM のつながりに `owner` フラグがあれば、そのディスクは VM の所有です。テンプレートから作った VM にはこのフラグがあります。次の 2 種類のディスクにはないため、SR に残ります。
+
+- `vdi-create` と `vbd-create` で追加したディスク（[ディスクの追加](#vm-add-disk)）
+- XVA ファイルからインポートした VM のディスク（XOA-HL のデプロイなど）
+
+`vm-uninstall` の後は、次のセクションの方法でこれらのディスクを探してください。`xe vm-destroy` は使わないでください。VM だけを削除し、ディスクはすべて残します。XO Lite `0.21.0` の **Delete** も同じ動作です（[#452](https://github.com/Vagrantin/xcp-hl/issues/452)）。
+
+### どの VM も使っていないディスクを探して削除する {#orphan-disks}
+
+XO Lite の **Delete**、`vm-destroy`、所有していないディスクを持つ VM の `vm-uninstall`、キャンセルまたは失敗した XOA のデプロイ（[#453](https://github.com/Vagrantin/xcp-hl/issues/453)）の後には、ディスクが SR に残ります。どの VM にも接続されていない SR 上のディスクを一覧にします。
+
+```bash
+xe vdi-list sr-uuid=<sr-uuid> vbd-uuids= is-a-snapshot=false managed=true params=uuid,name-label,virtual-size
+```
+
+`vbd-uuids=` を付けると、VM とのつながりがないディスクだけが残ります。スナップショットのディスクと内部のコピーは表示されません。この一覧のディスクがすべて不要とは限りません。SR に置いた ISO ファイルや、意図して残したディスクも表示されます。名前、サイズ、メモで 1 つずつ確認してください。XOA-HL のデプロイのディスクは約 10 GB で、名前は `Packer-disk-0` です。
+
+もう一度ディスクを確認してから削除します。
+
+```bash
+xe vdi-list uuid=<vdi-uuid> params=uuid,name-label,virtual-size,vbd-uuids
+xe vbd-list vdi-uuid=<vdi-uuid> params=vm-name-label
+xe vdi-destroy uuid=<vdi-uuid>
+```
+
+`vbd-list` コマンドの結果は空でなければなりません。`vdi-destroy` は、成功しても何も表示せず、確認も求めません。
+
 ## ホストとネットワーク {#host-network}
 
 ```bash
@@ -312,12 +374,15 @@ xe-toolstack-restart
 | `vm-shutdown --force`、`vm-reboot --force` | 停電のように VM を止めます。ゲストで保存していないデータは失われます。 |
 | `snapshot-revert` | VM をスナップショットの状態に戻します。その後に書き込んだ内容はすべて失われます。 |
 | `snapshot-uninstall` | スナップショットとそのディスクを削除します。 |
+| `vm-uninstall` | VM、そのスナップショット、VM が所有するディスクを削除します。 |
+| `vm-destroy` | VM を削除し、ディスクはすべて SR に残します。 |
+| `vdi-destroy` | 確認なしでディスクとそのデータを削除します。停止中の VM に接続されたディスクも削除します。 |
 | ISO ライブラリのフォルダーでの `rm` | ISO ファイルを削除します。 |
 | `mkfs.ext4` | 指定したディスク全体を消去します。 |
 | `xe-toolstack-restart` | インポートやコピーなど、実行中のタスクを止めます。 |
 | `uuid=` のない `xe vm-` コマンド | すべての VM に対して実行されることがあります。 |
 
-VM、ディスク、SR を削除するコマンド（`vm-uninstall`、`vdi-destroy`、`sr-destroy`、`sr-forget`）や、ホストのネットワーク設定を変えるコマンドは、このページでは扱いません。テスト済みの復旧手順がないまま実行しないでください。
+削除の前に、[安全のための規則](#delete-safety)を読んでください。SR を削除または切り離すコマンド（`sr-destroy`、`sr-forget`）や、ホストのネットワーク設定を変えるコマンドは、このページでは扱いません。テスト済みの復旧手順がないまま実行しないでください。
 
 ## よくある問題 {#problems}
 
@@ -342,4 +407,5 @@ VM、ディスク、SR を削除するコマンド（`vm-uninstall`、`vdi-destr
 - **NFS と SMB の ISO 設定:** [Xen Orchestra での ISO SR の作成](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/api/sr.mjs)と[NFS ISO のアドレス形式](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-web/src/xo-app/new/sr/index.js)。
 - **XO Lite の画面:** XO Lite 0.21.0 の [VM のメニュー](https://github.com/vatesfr/xen-orchestra/blob/xo-lite-v0.21.0/@xen-orchestra/lite/src/components/vm/VmHeader.vue)と[VM のストレージタブ](https://github.com/vatesfr/xen-orchestra/blob/xo-lite-v0.21.0/@xen-orchestra/lite/src/pages/vm/%5Buuid%5D/storage.vue)。
 - **コマンドの書式:** XCP-ng 8.3.0 での `xe help <command>`。
+- **削除の動作:** 2026-12-20 に XCP-ng 8.3.0 の使い捨ての VM で、`vm-uninstall`、`vdi-destroy`、`vbd-uuids=` フィルターを実行しました。XO Lite 0.21.0 の[VM のアクションバー](https://github.com/vatesfr/xen-orchestra/blob/xo-lite-v0.21.0/@xen-orchestra/lite/src/components/vm/VmsActionsBar.vue)と[削除の処理](https://github.com/vatesfr/xen-orchestra/blob/xo-lite-v0.21.0/@xen-orchestra/lite/src/libs/xen-api/operations/vm-operations.ts)。
 {{< /details >}}

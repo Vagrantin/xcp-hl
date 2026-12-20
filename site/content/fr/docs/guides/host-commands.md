@@ -1,18 +1,18 @@
 ---
 title: "Commandes de l’hôte pour les utilisateurs de XO Lite"
 linkTitle: "Commandes de l’hôte"
-description: "Commandes xe prêtes à copier pour la console de l’hôte : trouver les UUID, ajouter des ISO, gérer les VM, vérifier l’hôte et son réseau."
+description: "Commandes xe prêtes à copier pour la console de l’hôte : trouver les UUID, ajouter des ISO, gérer et supprimer en sécurité les VM et les disques, vérifier l’hôte et son réseau."
 weight: 93
 translationKey: xoa-manual-host-commands
-translationStatus: reviewed
-sourceRevision: sha256:0e23aeaa15c3b899f3c2fd9eb2f0d5dcd660744799aa299d669b4a8ae8eb1550
+translationStatus: draft
+sourceRevision: sha256:706498862a63c24c31543f1f8567e020e8d7b69079b008a35e6f5c339a24f017
 glossaryTerms: ["host", "sr", "vm", "snapshot", "xo-lite"]
 ---
 
 Sans XOA-HL, certaines tâches n’ont pas encore d’écran dans XO Lite : ajouter des fichiers ISO, insérer un CD dans une VM existante, changer le CPU ou la mémoire, ajouter un disque ou revenir à un instantané. Cette page donne les commandes de ces tâches. Vous les tapez dans la console de l’hôte, en tant qu’utilisateur `root`.
 
 {{< callout type="info" >}}
-**S’applique aux** hôtes XCP-hl basés sur XCP-ng 8.3, avec XO Lite CE `0.21.0-40` et `xcp-hl-release` `0.0.5` (les paquets livrés avec les versions ISO `v8.3-ce56` et `v8.3-ce57`). La syntaxe des commandes a été vérifiée avec `xe help` et des commandes de liste en lecture seule sur un hôte de laboratoire XCP-ng 8.3.0 le 2026-12-17. Les commandes qui modifient quelque chose n’ont pas été exécutées pour cette page. Entraînez-vous d’abord sur une VM de test.
+**S’applique aux** hôtes XCP-hl basés sur XCP-ng 8.3, avec XO Lite CE `0.21.0-40` et `xcp-hl-release` `0.0.5` (les paquets livrés avec les versions ISO `v8.3-ce56` et `v8.3-ce57`). La syntaxe des commandes a été vérifiée avec `xe help` et des commandes de liste en lecture seule sur un hôte de laboratoire XCP-ng 8.3.0 le 2026-12-17. Les commandes qui modifient quelque chose n’ont pas été exécutées pour cette page, sauf les commandes de suppression, exécutées sur une VM jetable le 2026-12-20. Entraînez-vous d’abord sur une VM de test.
 {{< /callout >}}
 
 ## Avant de commencer {#before-you-begin}
@@ -35,6 +35,7 @@ XO Lite montre ce qu’il modifie, et le risque d’erreur est plus faible. N’
 | Changer les vCPU ou la mémoire | Pas d’écran (l’onglet **Système** de la VM affiche seulement les valeurs) | [Changer les vCPU et la mémoire](#vm-resources) |
 | Ajouter un disque, revenir à un instantané, ajouter des ISO | Pas d’écran | Cette page |
 | Vérifier la mémoire et les réseaux de l’hôte | Onglets **Tableau de bord** et **Réseau** de l’hôte | [Hôte et réseau](#host-network) |
+| Supprimer une VM | Liste **VMs** : sélectionnez la VM, puis **Supprimer**. Les disques restent sur le SR ([#452](https://github.com/Vagrantin/xcp-hl/issues/452)) | [Supprimer des VM et des disques](#delete) |
 
 ## Trouver les UUID {#find-uuids}
 
@@ -269,6 +270,67 @@ xe snapshot-uninstall snapshot-uuid=<snapshot-uuid>
 
 Un instantané est stocké sur le même SR que la VM. Ce n’est pas une sauvegarde : si le SR est perdu, l’instantané l’est aussi.
 
+## Supprimer des VM et des disques {#delete}
+
+{{< callout type="warning" >}}
+**Une suppression est définitive.** Il n’y a pas de corbeille, et XO Lite `0.21.0` ne peut pas exporter une VM dans un fichier : son menu **Exporter** n’enregistre que le tableau des VM. `vdi-destroy` ne pose aucune question et supprime un disque même s’il est attaché à une VM arrêtée. Respectez toutes les règles ci-dessous. Les commandes de cette section ont été exécutées sur une VM jetable le 2026-12-20.
+{{< /callout >}}
+
+### Règles de sécurité {#delete-safety}
+
+1. **Sauvegardez d’abord ce dont vous avez besoin.** Copiez les fichiers importants hors de l’invité. Si le SR a assez de place, gardez une copie complète : dans XO Lite, sélectionnez la VM dans la liste **VMs**, puis **Copier**. Un instantané ne vous protège pas : `vm-uninstall` supprime aussi les instantanés de la VM.
+2. **Vérifiez avant de supprimer.** Lancez d’abord la commande de liste avec l’UUID exact. Vérifiez qu’elle affiche un seul objet, avec le nom attendu.
+3. **Utilisez toujours `uuid=`.** Ne supprimez jamais par nom et n’omettez jamais le sélecteur. Une commande sans sélecteur agit sur tous les objets.
+4. **Arrêtez d’abord la VM** avec `xe vm-shutdown uuid=<vm-uuid>`.
+5. **Vérifiez qu’aucune VM n’utilise le disque.** `xe vbd-list vdi-uuid=<vdi-uuid> params=vm-name-label` ne doit rien afficher avant `vdi-destroy`.
+6. **Ne touchez pas aux objets système.** Ne supprimez jamais le domaine de contrôle, un modèle, un SR ISO ou un disque que vous ne savez pas nommer. En cas de doute, gardez-le : un disque inutilisé ne coûte que de la place.
+7. **Notez tout.** Recopiez les UUID et les noms dans une note avant de supprimer. Vous en aurez besoin en cas de problème.
+8. **N’ajoutez pas `--force`.** Sans cette option, `vm-uninstall` affiche la liste de ce qu’il va détruire et attend que vous tapiez `yes`. Lisez cette liste. Toute autre réponse annule.
+
+### Supprimer une VM et ses disques {#delete-vm}
+
+Vérifiez la VM, ses disques et ses instantanés :
+
+```bash
+xe vm-list uuid=<vm-uuid> params=uuid,name-label,power-state
+xe vm-disk-list uuid=<vm-uuid> vdi-params=uuid,name-label,virtual-size
+xe snapshot-list snapshot-of=<vm-uuid> params=uuid,name-label
+```
+
+Arrêtez-la, puis désinstallez-la :
+
+```bash
+xe vm-shutdown uuid=<vm-uuid>
+xe vm-uninstall uuid=<vm-uuid>
+```
+
+`vm-uninstall` affiche les VM et les disques qu’il va détruire, puis `Type 'yes' to continue`. Il supprime la VM, ses instantanés et les disques dont la VM est propriétaire. Un disque appartient à la VM quand son lien avec la VM porte un indicateur `owner`. Les VM créées à partir d’un modèle l’ont. Deux sortes de disques ne l’ont pas et restent donc sur le SR :
+
+- un disque ajouté avec `vdi-create` et `vbd-create` ([Ajouter un disque](#vm-add-disk)) ;
+- le disque d’une VM importée depuis un fichier XVA, comme un déploiement XOA-HL.
+
+Après `vm-uninstall`, cherchez ces disques comme dans la section suivante. N’utilisez pas `xe vm-destroy` : il supprime seulement la VM et garde tous les disques. L’action **Supprimer** de XO Lite `0.21.0` fait la même chose ([#452](https://github.com/Vagrantin/xcp-hl/issues/452)).
+
+### Trouver et supprimer les disques qu’aucune VM n’utilise {#orphan-disks}
+
+Un disque reste sur le SR après **Supprimer** dans XO Lite, après `vm-destroy`, après `vm-uninstall` d’une VM avec des disques dont elle n’est pas propriétaire, et après un déploiement XOA annulé ou échoué ([#453](https://github.com/Vagrantin/xcp-hl/issues/453)). Listez les disques d’un SR qui ne sont attachés à aucune VM :
+
+```bash
+xe vdi-list sr-uuid=<sr-uuid> vbd-uuids= is-a-snapshot=false managed=true params=uuid,name-label,virtual-size
+```
+
+`vbd-uuids=` ne garde que les disques sans lien avec une VM. Les disques d’instantanés et les copies internes sont exclus. Tous les disques de cette liste ne sont pas inutiles : les fichiers ISO stockés sur le SR et les disques gardés volontairement y apparaissent aussi. Vérifiez chacun par son nom, sa taille et vos notes. Le disque d’un déploiement XOA-HL fait environ 10 Go et s’appelle `Packer-disk-0`.
+
+Vérifiez encore une fois le disque, puis supprimez-le :
+
+```bash
+xe vdi-list uuid=<vdi-uuid> params=uuid,name-label,virtual-size,vbd-uuids
+xe vbd-list vdi-uuid=<vdi-uuid> params=vm-name-label
+xe vdi-destroy uuid=<vdi-uuid>
+```
+
+La commande `vbd-list` ne doit rien afficher. `vdi-destroy` n’affiche rien et ne demande rien quand il réussit.
+
 ## Hôte et réseau {#host-network}
 
 ```bash
@@ -312,12 +374,15 @@ L’hôte se met à jour avec `yum`, depuis les dépôts XCP-ng et XCP-hl. Sans 
 | `vm-shutdown --force`, `vm-reboot --force` | Arrête la VM comme une coupure de courant. Les données non enregistrées dans l’invité sont perdues. |
 | `snapshot-revert` | Ramène la VM à l’instantané. Tout ce qui a été écrit après est perdu. |
 | `snapshot-uninstall` | Supprime l’instantané et ses disques. |
+| `vm-uninstall` | Supprime la VM, ses instantanés et les disques dont elle est propriétaire. |
+| `vm-destroy` | Supprime la VM et laisse tous ses disques sur le SR. |
+| `vdi-destroy` | Supprime le disque et ses données, sans confirmation, même si le disque est attaché à une VM arrêtée. |
 | `rm` dans un dossier de bibliothèque ISO | Supprime le fichier ISO. |
 | `mkfs.ext4` | Efface tout le disque indiqué. |
 | `xe-toolstack-restart` | Interrompt les tâches en cours, comme les imports et les copies. |
 | Toute commande `xe vm-` sans `uuid=` | Peut agir sur toutes les VM. |
 
-Cette page ne traite pas des commandes qui suppriment des VM, des disques ou des SR (`vm-uninstall`, `vdi-destroy`, `sr-destroy`, `sr-forget`), ni de celles qui changent les réglages réseau de l’hôte. Ne les lancez pas sans un plan de reprise testé.
+Avant toute suppression, lisez les [règles de sécurité](#delete-safety). Cette page ne traite pas des commandes qui suppriment ou oublient des SR (`sr-destroy`, `sr-forget`), ni de celles qui changent les réglages réseau de l’hôte. Ne les lancez pas sans un plan de reprise testé.
 
 ## Problèmes courants {#problems}
 
@@ -342,4 +407,5 @@ Cette page ne traite pas des commandes qui suppriment des VM, des disques ou des
 - **Paramètres ISO NFS et SMB** : [création d’un SR ISO dans Xen Orchestra](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-server/src/api/sr.mjs) et le [format d’adresse NFS ISO](https://github.com/vatesfr/xen-orchestra/blob/e281c536d3b1e97ccfb3b0826f91b7dbb6c4478c/packages/xo-web/src/xo-app/new/sr/index.js).
 - **Écrans de XO Lite** : [menus de la VM](https://github.com/vatesfr/xen-orchestra/blob/xo-lite-v0.21.0/@xen-orchestra/lite/src/components/vm/VmHeader.vue) et [onglet Stockage de la VM](https://github.com/vatesfr/xen-orchestra/blob/xo-lite-v0.21.0/@xen-orchestra/lite/src/pages/vm/%5Buuid%5D/storage.vue) dans XO Lite 0.21.0.
 - **Syntaxe des commandes** : `xe help <command>` sur XCP-ng 8.3.0.
+- **Comportement des suppressions** : `vm-uninstall`, `vdi-destroy` et le filtre `vbd-uuids=` ont été exécutés sur une VM jetable sous XCP-ng 8.3.0 le 2026-12-20. Dans XO Lite 0.21.0 : [barre d’actions des VM](https://github.com/vatesfr/xen-orchestra/blob/xo-lite-v0.21.0/@xen-orchestra/lite/src/components/vm/VmsActionsBar.vue) et [opération de suppression](https://github.com/vatesfr/xen-orchestra/blob/xo-lite-v0.21.0/@xen-orchestra/lite/src/libs/xen-api/operations/vm-operations.ts).
 {{< /details >}}
