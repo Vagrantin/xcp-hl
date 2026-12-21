@@ -4,8 +4,8 @@ linkTitle: "Desplegar sin Internet"
 description: "Descargue la imagen de XOA-HL en otro ordenador, compártala en su red y despliéguela desde XO Lite con una URL personalizada."
 weight: 5
 translationKey: xoa-manual-offline-deploy
-translationStatus: reviewed
-sourceRevision: sha256:a3253d8e0064e8ff11516d8782be20a0b88df5b842911164d3369d929d40af2b
+translationStatus: draft
+sourceRevision: sha256:07cc7bf65288dbb9f66d929334c8a3cb1d5655ccd43ae3915f89769930b085cc
 glossaryTerms: ["appliance", "host", "sr", "vm", "xo-lite"]
 ---
 
@@ -29,17 +29,15 @@ Con **Custom URL**, no se obtiene nada de Internet. El host descarga la imagen d
 ## Antes de empezar {#before}
 
 - Un ordenador con acceso a Internet, para descargar la imagen una vez (unos 900 MB).
-- Un ordenador en la misma red que la interfaz de gestión del host, con Python 3 instalado. Puede ser el mismo ordenador. También sirve cualquier servidor web que entregue archivos simples por HTTP.
+- Un ordenador en la misma red que la interfaz de gestión del host. Puede ser el mismo ordenador. Necesita un servidor web que entregue archivos simples por HTTP: esta guía usa Python 3, pero puede usar otro.
 - Unos 20 GB libres en el repositorio de almacenamiento (SR) del host que alojará el appliance.
 - El correo electrónico y la contraseña de administrador que desea para Xen Orchestra. XO Lite los envía al appliance durante el despliegue, igual que con la opción predeterminada.
 - La contraseña de `root` del host, para XO Lite y para una comprobación opcional desde la shell del host.
 
 ## 1. Descargar la imagen y comprobarla {#download}
 
-1. En un ordenador con acceso a Internet, abra las [versiones de la imagen de XOA-HL](https://github.com/Vagrantin/build-xoa-hl/releases).
-2. Abra la versión más reciente cuya etiqueta empiece por `xoa-image-`. Descargue su archivo `XOA-hl.xva`. Mantenga ese nombre de archivo: el host usa la extensión `.xva` para reconocer el formato de la imagen.
-3. En la página de la versión, copie el valor SHA-256 que aparece junto al archivo (`sha256:...`).
-4. Calcule la suma de comprobación de su copia y compare los dos valores:
+1. En un ordenador con acceso a Internet, descargue [XOA-hl.xva](https://github.com/Vagrantin/build-xoa-hl/releases/download/xoa-image-20261208-6bff115/XOA-hl.xva) (imagen `xoa-image-20261208-6bff115`, unos 900 MB). Mantenga ese nombre de archivo: el host usa la extensión `.xva` para reconocer el formato de la imagen.
+2. Calcule la suma de comprobación de su copia:
 
    ```bash
    sha256sum XOA-hl.xva                          # Linux
@@ -47,17 +45,21 @@ Con **Custom URL**, no se obtiene nada de Internet. El host descarga la imagen d
    Get-FileHash .\XOA-hl.xva -Algorithm SHA256   # Windows PowerShell
    ```
 
-**Comprobación:** los dos valores son iguales. Para `xoa-image-20261208-6bff115`, el valor es `c6482402d41b7380428115cace8153305b3c51bcbf83c851dce15c94b82197d2`. Si son distintos, descargue el archivo de nuevo.
+**Comprobación:** el resultado es `c6482402d41b7380428115cace8153305b3c51bcbf83c851dce15c94b82197d2`. Si es distinto, descargue el archivo de nuevo.
+
+Este enlace da la imagen con la que se probó esta guía. Las imágenes más recientes están en la página de [versiones de la imagen de XOA-HL](https://github.com/Vagrantin/build-xoa-hl/releases). Cada una muestra su propio valor SHA-256 junto al archivo `XOA-hl.xva`.
 
 ## 2. Compartir la imagen en su red {#serve}
 
 1. Copie `XOA-hl.xva` al ordenador de la red del host, por ejemplo con una unidad USB.
 2. Colóquelo en una carpeta que no contenga nada más. El servidor web muestra todos los archivos de esa carpeta a toda la red.
-3. Abra un terminal en esa carpeta e inicie un servidor web en el puerto 8000:
+3. Inicie un servidor web en esa carpeta, en el puerto 8000. Le proponemos Python porque suele estar ya instalado, pero puede usar cualquier servidor web que entregue archivos simples por HTTP. Con Python, abra un terminal en esa carpeta y ejecute:
 
    ```bash
    python3 -m http.server 8000    # en Windows: py -m http.server 8000
    ```
+
+   Si usa otro servidor web u otro puerto, adapte la URL de la imagen y la comprobación de abajo.
 
 4. Si el ordenador tiene un cortafuegos, permita las conexiones entrantes al puerto 8000 solo desde su red local.
 5. Busque la dirección IP de este ordenador, por ejemplo `192.168.1.50`. La URL de su imagen es entonces `http://192.168.1.50:8000/XOA-hl.xva`. Use la dirección IP en lugar de un nombre, porque es posible que el host no resuelva los nombres locales.

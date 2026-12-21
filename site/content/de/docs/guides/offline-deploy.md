@@ -4,8 +4,8 @@ linkTitle: "Ohne Internet bereitstellen"
 description: "Laden Sie das XOA-HL-Image auf einem anderen Computer herunter, stellen Sie es in Ihrem Netzwerk bereit und installieren Sie es aus XO Lite über eine eigene URL."
 weight: 5
 translationKey: xoa-manual-offline-deploy
-translationStatus: reviewed
-sourceRevision: sha256:a3253d8e0064e8ff11516d8782be20a0b88df5b842911164d3369d929d40af2b
+translationStatus: draft
+sourceRevision: sha256:07cc7bf65288dbb9f66d929334c8a3cb1d5655ccd43ae3915f89769930b085cc
 glossaryTerms: ["appliance", "host", "sr", "vm", "xo-lite"]
 ---
 
@@ -29,17 +29,15 @@ Mit **Custom URL** wird nichts aus dem Internet geladen. Der Host lädt das Imag
 ## Bevor Sie beginnen {#before}
 
 - Ein Computer mit Internetzugang, um das Image einmal herunterzuladen (etwa 900 MB).
-- Ein Computer im selben Netzwerk wie die Management-Schnittstelle des Hosts, mit installiertem Python 3. Das kann derselbe Computer sein. Jeder Webserver, der einfache Dateien über HTTP ausliefert, funktioniert ebenfalls.
+- Ein Computer im selben Netzwerk wie die Management-Schnittstelle des Hosts. Das kann derselbe Computer sein. Er braucht einen Webserver, der einfache Dateien über HTTP ausliefert: Diese Anleitung verwendet Python 3, Sie können aber auch einen anderen verwenden.
 - Etwa 20 GB freier Platz im Speicher-Repository (SR) des Hosts, das die Appliance aufnehmen soll.
 - Die Administrator-E-Mail-Adresse und das Passwort, die Sie für Xen Orchestra verwenden möchten. XO Lite übergibt sie bei der Bereitstellung an die Appliance, wie bei der Standardauswahl.
 - Das `root`-Passwort des Hosts, für XO Lite und für eine optionale Prüfung in der Shell des Hosts.
 
 ## 1. Das Image herunterladen und prüfen {#download}
 
-1. Öffnen Sie auf einem Computer mit Internetzugang die [Releases des XOA-HL-Images](https://github.com/Vagrantin/build-xoa-hl/releases).
-2. Öffnen Sie das neueste Release, dessen Tag mit `xoa-image-` beginnt. Laden Sie die Datei `XOA-hl.xva` herunter. Behalten Sie den Dateinamen: Der Host erkennt das Format des Images an der Endung `.xva`.
-3. Kopieren Sie auf der Release-Seite den SHA-256-Wert, der neben der Datei angezeigt wird (`sha256:...`).
-4. Berechnen Sie die Prüfsumme Ihrer Kopie und vergleichen Sie die beiden Werte:
+1. Laden Sie auf einem Computer mit Internetzugang [XOA-hl.xva](https://github.com/Vagrantin/build-xoa-hl/releases/download/xoa-image-20261208-6bff115/XOA-hl.xva) herunter (Image `xoa-image-20261208-6bff115`, etwa 900 MB). Behalten Sie den Dateinamen: Der Host erkennt das Format des Images an der Endung `.xva`.
+2. Berechnen Sie die Prüfsumme Ihrer Kopie:
 
    ```bash
    sha256sum XOA-hl.xva                          # Linux
@@ -47,17 +45,21 @@ Mit **Custom URL** wird nichts aus dem Internet geladen. Der Host lädt das Imag
    Get-FileHash .\XOA-hl.xva -Algorithm SHA256   # Windows PowerShell
    ```
 
-**Prüfen:** Beide Werte sind gleich. Für `xoa-image-20261208-6bff115` lautet der Wert `c6482402d41b7380428115cace8153305b3c51bcbf83c851dce15c94b82197d2`. Wenn sie sich unterscheiden, laden Sie die Datei erneut herunter.
+**Prüfen:** Das Ergebnis ist `c6482402d41b7380428115cace8153305b3c51bcbf83c851dce15c94b82197d2`. Wenn es abweicht, laden Sie die Datei erneut herunter.
+
+Dieser Link liefert das Image, mit dem diese Anleitung getestet wurde. Neuere Images finden Sie auf der Seite [Releases des XOA-HL-Images](https://github.com/Vagrantin/build-xoa-hl/releases). Jedes Release zeigt neben der Datei `XOA-hl.xva` seinen eigenen SHA-256-Wert.
 
 ## 2. Das Image im Netzwerk bereitstellen {#serve}
 
 1. Kopieren Sie `XOA-hl.xva` auf den Computer im Netzwerk des Hosts, zum Beispiel mit einem USB-Stick.
 2. Legen Sie die Datei in einen Ordner, der sonst nichts enthält. Der Webserver zeigt jede Datei in diesem Ordner dem ganzen Netzwerk.
-3. Öffnen Sie in diesem Ordner ein Terminal und starten Sie einen Webserver auf Port 8000:
+3. Starten Sie in diesem Ordner einen Webserver auf Port 8000. Wir schlagen Python vor, weil es oft schon installiert ist, Sie können aber jeden Webserver verwenden, der einfache Dateien über HTTP ausliefert. Mit Python öffnen Sie in diesem Ordner ein Terminal und führen aus:
 
    ```bash
    python3 -m http.server 8000    # unter Windows: py -m http.server 8000
    ```
+
+   Mit einem anderen Webserver oder Port passen Sie die Image-URL und die Prüfung unten entsprechend an.
 
 4. Wenn der Computer eine Firewall hat, erlauben Sie eingehende Verbindungen auf Port 8000 nur aus Ihrem lokalen Netzwerk.
 5. Ermitteln Sie die IP-Adresse dieses Computers, zum Beispiel `192.168.1.50`. Die URL Ihres Images lautet dann `http://192.168.1.50:8000/XOA-hl.xva`. Verwenden Sie die IP-Adresse statt eines Namens, denn der Host kann lokale Namen eventuell nicht auflösen.

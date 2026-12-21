@@ -5,7 +5,7 @@ description: "Download the XOA-HL image on another computer, serve it on your ne
 weight: 5
 translationKey: xoa-manual-offline-deploy
 translationStatus: source
-sourceRevision: sha256:a3253d8e0064e8ff11516d8782be20a0b88df5b842911164d3369d929d40af2b
+sourceRevision: sha256:07cc7bf65288dbb9f66d929334c8a3cb1d5655ccd43ae3915f89769930b085cc
 glossaryTerms: ["appliance", "host", "sr", "vm", "xo-lite"]
 ---
 
@@ -29,17 +29,15 @@ With **Custom URL**, nothing is fetched from the internet. The host downloads th
 ## Before you begin {#before}
 
 - A computer with internet access, to download the image once (about 900 MB).
-- A computer on the same network as the host management interface, with Python 3 installed. It can be the same computer. Any web server that serves plain files over HTTP also works.
+- A computer on the same network as the host management interface. It can be the same computer. It needs a web server that serves plain files over HTTP: this guide uses Python 3, but you can use another one.
 - About 20 GB free on the host storage repository (SR) that will hold the appliance.
 - The administrator email and password that you want for Xen Orchestra. XO Lite sends them to the appliance during deployment, as with the default choice.
 - The host `root` password, for XO Lite and for an optional check from the host shell.
 
 ## 1. Download the image and check it {#download}
 
-1. On a computer with internet access, open the [XOA-HL image releases](https://github.com/Vagrantin/build-xoa-hl/releases).
-2. Open the newest release whose tag starts with `xoa-image-`. Download its asset `XOA-hl.xva`. Keep the file name: the host uses the `.xva` ending to recognise the image format.
-3. On the release page, copy the SHA-256 value shown next to the asset (`sha256:...`).
-4. Compute the checksum of your copy, then compare the two values:
+1. On a computer with internet access, download [XOA-hl.xva](https://github.com/Vagrantin/build-xoa-hl/releases/download/xoa-image-20261208-6bff115/XOA-hl.xva) (image `xoa-image-20261208-6bff115`, about 900 MB). Keep the file name: the host uses the `.xva` ending to recognise the image format.
+2. Compute the checksum of your copy:
 
    ```bash
    sha256sum XOA-hl.xva                          # Linux
@@ -47,17 +45,21 @@ With **Custom URL**, nothing is fetched from the internet. The host downloads th
    Get-FileHash .\XOA-hl.xva -Algorithm SHA256   # Windows PowerShell
    ```
 
-**Check:** both values are the same. For `xoa-image-20261208-6bff115`, the value is `c6482402d41b7380428115cace8153305b3c51bcbf83c851dce15c94b82197d2`. If they differ, download the file again.
+**Check:** the result is `c6482402d41b7380428115cace8153305b3c51bcbf83c851dce15c94b82197d2`. If it differs, download the file again.
+
+This link gives the image that this guide was tested with. Newer images are on the [XOA-HL image releases](https://github.com/Vagrantin/build-xoa-hl/releases) page. Each one shows its own SHA-256 value next to the `XOA-hl.xva` asset.
 
 ## 2. Share the image on your network {#serve}
 
 1. Copy `XOA-hl.xva` to the computer on the host network, for example with a USB drive.
 2. Put it in a folder that holds nothing else. The web server shows every file in that folder to the whole network.
-3. Open a terminal in that folder and start a web server on port 8000:
+3. Start a web server in that folder, on port 8000. We suggest Python because it is often already installed, but you can use any web server that serves plain files over HTTP. With Python, open a terminal in that folder and run:
 
    ```bash
    python3 -m http.server 8000    # on Windows: py -m http.server 8000
    ```
+
+   With another web server or port, adapt the image URL and the check below.
 
 4. If the computer has a firewall, allow incoming connections on port 8000 from your local network only.
 5. Find the IP address of this computer, for example `192.168.1.50`. Your image URL is then `http://192.168.1.50:8000/XOA-hl.xva`. Use the IP address rather than a name, because the host may not resolve local names.
