@@ -53,3 +53,4 @@ releaseMatrixAmbiguousAssets: "複数のイメージがあり、正規ファイ�
 releaseMatrixLegacyIso: "初期の ISO リリース"
 releaseMatrixLegacyNote: "初期リリースのタグ名は当時のままです。収録 RPM の正確な識別情報とインストール済みビルド番号は確認できていません。"
 releaseMatrixReleaseFiles: "公開ファイル"
+xoaImageReleaseSha256: "リリースページで XOA-hl.xva の横に表示されている SHA-256 の値"

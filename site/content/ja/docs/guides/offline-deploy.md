@@ -5,14 +5,14 @@ description: "別のコンピューターで XOA-HL のイメージをダウン�
 weight: 5
 translationKey: xoa-manual-offline-deploy
 translationStatus: draft
-sourceRevision: sha256:07cc7bf65288dbb9f66d929334c8a3cb1d5655ccd43ae3915f89769930b085cc
+sourceRevision: sha256:e9bea36508573ec9ec1cf68a6bb87c5fe718e71c1c5185bc955e8a242b10f28a
 glossaryTerms: ["appliance", "host", "sr", "vm", "xo-lite"]
 ---
 
 ホストのインターネット接続が遅い場合や、接続がない場合は、このガイドを使います。別のコンピューターで XOA-HL のイメージを一度だけダウンロードし、ローカルネットワークで共有して、XO Lite の **Custom URL** で展開します。
 
 {{< callout type="info" >}}
-**対象:** イメージ `xoa-image-20261208-6bff115`（ファイル `XOA-hl.xva`）、XCP-hl 8.3 上の XO Lite `xo-lite-ce-0.21.0-40.gad43fa2` と `xoa-proxy-0.1.3.2-74.gffd1e24`（v8.3-ce56 と v8.3-ce57 で一緒にリリース）。2026-12-17 にラボのホストでテストしました。ホストはローカルネットワーク上の通常の HTTP サーバーからイメージをダウンロードして VM を作成し、アプライアンスは起動してアドレスを取得しました。このテストでは XO Lite のフォーム自体は使っていません。ラボのホストでは、コードが同じ `xoa-proxy-0.1.3.1-73.g1b44984` を使いました。ほかのバージョンでは動作が異なる場合があります。
+**対象:** イメージ `xoa-image-20261208-6bff115`（ファイル `XOA-hl.xva`）、XCP-hl 8.3 上の XO Lite `xo-lite-ce-0.21.0-40.gad43fa2` と `xoa-proxy-0.1.3.2-74.gffd1e24`（v8.3-ce56 と v8.3-ce57 で一緒にリリース）。2026-12-17 にラボのホストでテストしました。ホストはローカルネットワーク上の通常の HTTP サーバーからイメージをダウンロードして VM を作成し、アプライアンスは起動してアドレスを取得しました。このテストでは XO Lite のフォーム自体は使っていません。ラボのホストでは、コードが同じ `xoa-proxy-0.1.3.1-73.g1b44984` を使いました。ほかのバージョンでは動作が異なる場合があります。手順 1 のダウンロードリンクは常に最新の公開イメージを指すため、テストしたイメージより新しい場合があります。
 {{< /callout >}}
 
 ## 既定の選択肢にインターネットが必要な理由 {#why}
@@ -36,7 +36,7 @@ glossaryTerms: ["appliance", "host", "sr", "vm", "xo-lite"]
 
 ## 1. イメージをダウンロードして確認する {#download}
 
-1. インターネットに接続できるコンピューターで、[XOA-hl.xva](https://github.com/Vagrantin/build-xoa-hl/releases/download/xoa-image-20261208-6bff115/XOA-hl.xva)（イメージ `xoa-image-20261208-6bff115`、約 900 MB）をダウンロードします。ファイル名は変えないでください。ホストは `.xva` という拡張子でイメージの形式を判断します。
+1. インターネットに接続できるコンピューターで、[XOA-hl.xva]({{< latest-xoa-image url >}})（最新のイメージ `{{< latest-xoa-image tag >}}`、約 900 MB）をダウンロードします。ファイル名は変えないでください。ホストは `.xva` という拡張子でイメージの形式を判断します。
 2. ダウンロードしたファイルのチェックサムを計算します。
 
    ```bash
@@ -45,9 +45,9 @@ glossaryTerms: ["appliance", "host", "sr", "vm", "xo-lite"]
    Get-FileHash .\XOA-hl.xva -Algorithm SHA256   # Windows PowerShell
    ```
 
-**確認:** 結果が `c6482402d41b7380428115cace8153305b3c51bcbf83c851dce15c94b82197d2` です。違う場合は、ファイルをもう一度ダウンロードしてください。
+**確認:** 結果が {{< latest-xoa-image sha256 >}} です。違う場合は、ファイルをもう一度ダウンロードしてください。
 
-このリンクは、このガイドのテストに使ったイメージです。新しいイメージは [XOA-HL イメージのリリース](https://github.com/Vagrantin/build-xoa-hl/releases)のページにあります。各リリースでは、ファイル `XOA-hl.xva` の横にそのイメージの SHA-256 の値が表示されます。
+このリンクと値は、毎日最新のイメージに更新されます。以前のイメージは [XOA-HL イメージのリリース](https://github.com/Vagrantin/build-xoa-hl/releases)のページにあり、それぞれに SHA-256 の値が表示されます。
 
 ## 2. イメージをネットワークで共有する {#serve}
 

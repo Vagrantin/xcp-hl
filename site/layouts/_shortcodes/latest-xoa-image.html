@@ -1,0 +1,14 @@
+{{- /*
+  Newest XOA-HL image, filled in at build time (see _partials/latest-xoa-image.html).
+  Usage: {{< latest-xoa-image url >}}, tag, release or sha256.
+  sha256 links to the release page when the build could not read the digest.
+*/ -}}
+{{- $image := partial "latest-xoa-image.html" . -}}
+{{- $field := .Get 0 -}}
+{{- if eq $field "sha256" -}}
+  {{- with $image.sha256 -}}<code>{{ . }}</code>{{- else -}}<a href="{{ $image.release }}">{{ T "xoaImageReleaseSha256" }}</a>{{- end -}}
+{{- else if in (slice "url" "tag" "release") $field -}}
+  {{- index $image $field -}}
+{{- else -}}
+  {{- errorf "latest-xoa-image: unknown field %q at %s" $field .Position -}}
+{{- end -}}

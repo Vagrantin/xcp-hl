@@ -1,0 +1,17 @@
+{{- /* Newest XOA-HL image: data/latest_xoa_image.yml from build_docs.sh, else the newest XOA-hl.xva matrix row. */ -}}
+{{- $tag := "" -}}
+{{- $sha := "" -}}
+{{- with site.Data.latest_xoa_image -}}
+  {{- $tag = .image_tag -}}
+  {{- $sha = .sha256 -}}
+{{- else -}}
+  {{- with where (sort site.Data.xoa_releases "build_date" "desc") "asset" "XOA-hl.xva" -}}
+    {{- $tag = (index . 0).image_tag -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $tag -}}
+  {{- errorf "latest-xoa-image: no XOA-hl.xva image in data/latest_xoa_image.yml or data/xoa_releases.yml" -}}
+{{- end -}}
+{{- $release := printf "https://github.com/Vagrantin/build-xoa-hl/releases/tag/%s" $tag -}}
+{{- $url := printf "https://github.com/Vagrantin/build-xoa-hl/releases/download/%s/XOA-hl.xva" $tag -}}
+{{- return dict "tag" $tag "sha256" $sha "url" $url "release" $release -}}

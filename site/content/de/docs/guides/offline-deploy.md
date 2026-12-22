@@ -5,14 +5,14 @@ description: "Laden Sie das XOA-HL-Image auf einem anderen Computer herunter, st
 weight: 5
 translationKey: xoa-manual-offline-deploy
 translationStatus: draft
-sourceRevision: sha256:07cc7bf65288dbb9f66d929334c8a3cb1d5655ccd43ae3915f89769930b085cc
+sourceRevision: sha256:e9bea36508573ec9ec1cf68a6bb87c5fe718e71c1c5185bc955e8a242b10f28a
 glossaryTerms: ["appliance", "host", "sr", "vm", "xo-lite"]
 ---
 
 Verwenden Sie diese Anleitung, wenn der Host eine langsame oder gar keine Internetverbindung hat. Sie laden das XOA-HL-Image einmal auf einem anderen Computer herunter, stellen es in Ihrem lokalen Netzwerk bereit und installieren es aus XO Lite über **Custom URL**.
 
 {{< callout type="info" >}}
-**Gilt für** das Image `xoa-image-20261208-6bff115` (Datei `XOA-hl.xva`), XO Lite `xo-lite-ce-0.21.0-40.gad43fa2` und `xoa-proxy-0.1.3.2-74.gffd1e24` auf XCP-hl 8.3 (gemeinsam ausgeliefert in v8.3-ce56 und v8.3-ce57). Am 2026-12-17 auf einem Labor-Host getestet: Der Host hat das Image von einem einfachen HTTP-Server im lokalen Netzwerk geladen und die VM erstellt, und die Appliance ist gestartet und hat eine Adresse erhalten. Das XO-Lite-Formular selbst wurde bei diesem Test nicht verwendet. Auf dem Labor-Host lief `xoa-proxy-0.1.3.1-73.g1b44984` mit identischem Code. Andere Versionen können abweichen.
+**Gilt für** das Image `xoa-image-20261208-6bff115` (Datei `XOA-hl.xva`), XO Lite `xo-lite-ce-0.21.0-40.gad43fa2` und `xoa-proxy-0.1.3.2-74.gffd1e24` auf XCP-hl 8.3 (gemeinsam ausgeliefert in v8.3-ce56 und v8.3-ce57). Am 2026-12-17 auf einem Labor-Host getestet: Der Host hat das Image von einem einfachen HTTP-Server im lokalen Netzwerk geladen und die VM erstellt, und die Appliance ist gestartet und hat eine Adresse erhalten. Das XO-Lite-Formular selbst wurde bei diesem Test nicht verwendet. Auf dem Labor-Host lief `xoa-proxy-0.1.3.1-73.g1b44984` mit identischem Code. Andere Versionen können abweichen. Der Download-Link in Schritt 1 liefert immer das neueste veröffentlichte Image, das neuer als das getestete sein kann.
 {{< /callout >}}
 
 ## Warum die Standardauswahl Internet braucht {#why}
@@ -36,7 +36,7 @@ Mit **Custom URL** wird nichts aus dem Internet geladen. Der Host lädt das Imag
 
 ## 1. Das Image herunterladen und prüfen {#download}
 
-1. Laden Sie auf einem Computer mit Internetzugang [XOA-hl.xva](https://github.com/Vagrantin/build-xoa-hl/releases/download/xoa-image-20261208-6bff115/XOA-hl.xva) herunter (Image `xoa-image-20261208-6bff115`, etwa 900 MB). Behalten Sie den Dateinamen: Der Host erkennt das Format des Images an der Endung `.xva`.
+1. Laden Sie auf einem Computer mit Internetzugang [XOA-hl.xva]({{< latest-xoa-image url >}}) herunter (neuestes Image, `{{< latest-xoa-image tag >}}`, etwa 900 MB). Behalten Sie den Dateinamen: Der Host erkennt das Format des Images an der Endung `.xva`.
 2. Berechnen Sie die Prüfsumme Ihrer Kopie:
 
    ```bash
@@ -45,9 +45,9 @@ Mit **Custom URL** wird nichts aus dem Internet geladen. Der Host lädt das Imag
    Get-FileHash .\XOA-hl.xva -Algorithm SHA256   # Windows PowerShell
    ```
 
-**Prüfen:** Das Ergebnis ist `c6482402d41b7380428115cace8153305b3c51bcbf83c851dce15c94b82197d2`. Wenn es abweicht, laden Sie die Datei erneut herunter.
+**Prüfen:** Das Ergebnis ist {{< latest-xoa-image sha256 >}}. Wenn es abweicht, laden Sie die Datei erneut herunter.
 
-Dieser Link liefert das Image, mit dem diese Anleitung getestet wurde. Neuere Images finden Sie auf der Seite [Releases des XOA-HL-Images](https://github.com/Vagrantin/build-xoa-hl/releases). Jedes Release zeigt neben der Datei `XOA-hl.xva` seinen eigenen SHA-256-Wert.
+Der Link und dieser Wert werden täglich auf das neueste Image aktualisiert. Ältere Images finden Sie auf der Seite [Releases des XOA-HL-Images](https://github.com/Vagrantin/build-xoa-hl/releases), jeweils mit ihrem eigenen SHA-256-Wert.
 
 ## 2. Das Image im Netzwerk bereitstellen {#serve}
 
