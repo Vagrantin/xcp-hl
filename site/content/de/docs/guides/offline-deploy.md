@@ -4,7 +4,7 @@ linkTitle: "Ohne Internet bereitstellen"
 description: "Laden Sie das XOA-HL-Image auf einem anderen Computer herunter, stellen Sie es in Ihrem Netzwerk bereit und installieren Sie es aus XO Lite über eine eigene URL."
 weight: 5
 translationKey: xoa-manual-offline-deploy
-translationStatus: draft
+translationStatus: reviewed
 sourceRevision: sha256:e9bea36508573ec9ec1cf68a6bb87c5fe718e71c1c5185bc955e8a242b10f28a
 glossaryTerms: ["appliance", "host", "sr", "vm", "xo-lite"]
 ---

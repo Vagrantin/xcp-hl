@@ -4,7 +4,7 @@ linkTitle: "Desplegar sin Internet"
 description: "Descargue la imagen de XOA-HL en otro ordenador, compártala en su red y despliéguela desde XO Lite con una URL personalizada."
 weight: 5
 translationKey: xoa-manual-offline-deploy
-translationStatus: draft
+translationStatus: reviewed
 sourceRevision: sha256:e9bea36508573ec9ec1cf68a6bb87c5fe718e71c1c5185bc955e8a242b10f28a
 glossaryTerms: ["appliance", "host", "sr", "vm", "xo-lite"]
 ---

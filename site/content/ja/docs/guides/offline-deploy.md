@@ -4,7 +4,7 @@ linkTitle: "インターネットなしで展開"
 description: "別のコンピューターで XOA-HL のイメージをダウンロードし、ネットワークで共有して、XO Lite からカスタム URL で展開します。"
 weight: 5
 translationKey: xoa-manual-offline-deploy
-translationStatus: draft
+translationStatus: reviewed
 sourceRevision: sha256:e9bea36508573ec9ec1cf68a6bb87c5fe718e71c1c5185bc955e8a242b10f28a
 glossaryTerms: ["appliance", "host", "sr", "vm", "xo-lite"]
 ---
