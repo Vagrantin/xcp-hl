@@ -90,7 +90,7 @@ survivent à un `SR.scan`.
 
 | Outil | Réglage |
 |---|---|
-| `xoa-vm-agent` dans [Vagrantin/buildorchestration](https://github.com/Vagrantin/buildorchestration), qui construit l'image XOA-HL publiée. À partir de la version de l'agent qui inclut [buildorchestration#52](https://github.com/Vagrantin/buildorchestration/pull/52) | `SR_ISO_NAME` dans son build.config (par défaut `XCP-HL ISO library` ; `""` envoie les ISO sur `SR_NAME`) |
+| `xoa-vm-agent` dans [Vagrantin/buildorchestration](https://github.com/Vagrantin/buildorchestration), qui construit l'image XOA-HL publiée. À partir de xoa-vm-agent 0.3.9.6 ([xcp-orchestrator-v0.3.9.6](https://github.com/Vagrantin/buildorchestration/releases/tag/xcp-orchestrator-v0.3.9.6), [buildorchestration#52](https://github.com/Vagrantin/buildorchestration/pull/52)) | `SR_ISO_NAME` dans son build.config (par défaut `XCP-HL ISO library` ; `""` envoie les ISO sur `SR_NAME`) |
 
 Un nouvel outil qui envoie des ISO sur un hôte XCP-hl suit la même règle et
 documente son réglage ici.

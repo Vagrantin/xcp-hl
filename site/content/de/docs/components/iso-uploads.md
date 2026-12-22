@@ -91,7 +91,7 @@ in die Bibliothek (gleiche sha256) und nur den VM-Datenträger auf
 
 | Werkzeug | Einstellung |
 |---|---|
-| `xoa-vm-agent` in [Vagrantin/buildorchestration](https://github.com/Vagrantin/buildorchestration), das das veröffentlichte XOA-HL-Image baut. Ab der Agent-Version, die [buildorchestration#52](https://github.com/Vagrantin/buildorchestration/pull/52) enthält | `SR_ISO_NAME` in seiner build.config (Standard `XCP-HL ISO library`; `""` schickt ISOs an `SR_NAME`) |
+| `xoa-vm-agent` in [Vagrantin/buildorchestration](https://github.com/Vagrantin/buildorchestration), das das veröffentlichte XOA-HL-Image baut. Ab xoa-vm-agent 0.3.9.6 ([xcp-orchestrator-v0.3.9.6](https://github.com/Vagrantin/buildorchestration/releases/tag/xcp-orchestrator-v0.3.9.6), [buildorchestration#52](https://github.com/Vagrantin/buildorchestration/pull/52)) | `SR_ISO_NAME` in seiner build.config (Standard `XCP-HL ISO library`; `""` schickt ISOs an `SR_NAME`) |
 
 Ein neues Werkzeug, das ISOs auf einen XCP-hl-Host lädt, folgt derselben Regel
 und dokumentiert seine Einstellung hier.

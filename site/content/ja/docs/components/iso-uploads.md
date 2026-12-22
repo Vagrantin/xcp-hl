@@ -86,7 +86,7 @@ xe vdi-destroy uuid=<uuid>
 
 | ツール | 設定 |
 |---|---|
-| [Vagrantin/buildorchestration](https://github.com/Vagrantin/buildorchestration) の `xoa-vm-agent`（公開されている XOA-HL イメージをビルドする）。[buildorchestration#52](https://github.com/Vagrantin/buildorchestration/pull/52) を含むエージェントのリリース以降 | build.config の `SR_ISO_NAME`（既定値 `XCP-HL ISO library`。`""` にすると ISO は `SR_NAME` に送られる） |
+| [Vagrantin/buildorchestration](https://github.com/Vagrantin/buildorchestration) の `xoa-vm-agent`（公開されている XOA-HL イメージをビルドする）。xoa-vm-agent 0.3.9.6（[xcp-orchestrator-v0.3.9.6](https://github.com/Vagrantin/buildorchestration/releases/tag/xcp-orchestrator-v0.3.9.6)、[buildorchestration#52](https://github.com/Vagrantin/buildorchestration/pull/52)）以降 | build.config の `SR_ISO_NAME`（既定値 `XCP-HL ISO library`。`""` にすると ISO は `SR_NAME` に送られる） |
 
 XCP-hl ホストに ISO をアップロードする新しいツールも同じルールに従い、その設定を
 ここに記載します。

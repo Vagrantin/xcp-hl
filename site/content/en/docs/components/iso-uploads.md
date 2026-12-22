@@ -84,7 +84,7 @@ and a renamed label survive an `SR.scan`.
 
 | Tool | Setting |
 |---|---|
-| `xoa-vm-agent` in [Vagrantin/buildorchestration](https://github.com/Vagrantin/buildorchestration), which builds the published XOA-HL image. From the agent release that includes [buildorchestration#52](https://github.com/Vagrantin/buildorchestration/pull/52) | `SR_ISO_NAME` in its build.config (default `XCP-HL ISO library`; `""` sends ISOs to `SR_NAME`) |
+| `xoa-vm-agent` in [Vagrantin/buildorchestration](https://github.com/Vagrantin/buildorchestration), which builds the published XOA-HL image. From xoa-vm-agent 0.3.9.6 ([xcp-orchestrator-v0.3.9.6](https://github.com/Vagrantin/buildorchestration/releases/tag/xcp-orchestrator-v0.3.9.6), [buildorchestration#52](https://github.com/Vagrantin/buildorchestration/pull/52)) | `SR_ISO_NAME` in its build.config (default `XCP-HL ISO library`; `""` sends ISOs to `SR_NAME`) |
 
 A new tool that uploads ISOs to an XCP-hl host follows the same rule and
 documents its setting here.
