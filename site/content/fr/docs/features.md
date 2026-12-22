@@ -166,7 +166,7 @@ répertoire et lancer `xe sr-create` à la main. XCP-hl le fait pour vous.
 **Ce que vous obtenez.** Une installation neuve réserve une partition de
 20 Go, la formate en ext4 avec l'étiquette `xcphl-iso`, la monte sur
 `/var/opt/xen/xcp-hl-iso` et l'enregistre auprès de XAPI comme SR d'ISO nommé
-**XCP-hl ISO library**. Elle apparaît immédiatement dans Xen Orchestra : vous
+**XCP-HL ISO library**. Elle apparaît immédiatement dans Xen Orchestra : vous
 pouvez donc envoyer une ISO (*Import → Disk*, en sélectionnant le SR d'ISO) et
 démarrer une VM dessus sans configuration supplémentaire.
 

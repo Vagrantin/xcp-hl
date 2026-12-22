@@ -116,7 +116,7 @@ El archivo de clave pública contiene ambas subclaves de firma. Basta importarlo
 
 Por defecto, XCP-ng no tiene dónde guardar las ISO de instalación: no existe ningún SR de ISO, y crearlo implica elegir una ruta, crear un directorio y ejecutar `xe sr-create` manualmente. XCP-hl lo hace por usted.
 
-**Qué obtiene.** Una instalación nueva reserva una partición de 20 GB, la formatea en ext4 con la etiqueta `xcphl-iso`, la monta en `/var/opt/xen/xcp-hl-iso` y la registra en XAPI como SR de ISO llamado **XCP-hl ISO library**. Aparece inmediatamente en Xen Orchestra, para que pueda subir una ISO (*Import → Disk*, seleccionando el SR de ISO) y arrancar una VM con ella sin configuración adicional.
+**Qué obtiene.** Una instalación nueva reserva una partición de 20 GB, la formatea en ext4 con la etiqueta `xcphl-iso`, la monta en `/var/opt/xen/xcp-hl-iso` y la registra en XAPI como SR de ISO llamado **XCP-HL ISO library**. Aparece inmediatamente en Xen Orchestra, para que pueda subir una ISO (*Import → Disk*, seleccionando el SR de ISO) y arrancar una VM con ella sin configuración adicional.
 
 **Requisito de disco.** XCP-hl pide un disco de **100 GB**, que se reparte aproximadamente así:
 

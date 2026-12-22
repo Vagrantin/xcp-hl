@@ -162,3 +162,4 @@ XCP-hl verwendet ein einziges Schl√ºsselpaar mit dem Modell **Offline-Hauptschl√
 | [xcp-ng-ce-iso](/docs/components/xcp-ng-ce-iso) | ISO-Zusammenstellung, Toolchain, CI-Workflow |
 | [xoa-hl](/docs/components/xoa-hl) | Angepasstes Xen Orchestra (XOA-HL), als RPM gebaut und verpackt |
 | [build-xoa-hl](/docs/components/build-xoa-hl) | Packer-Pipeline zum Erstellen des XOA-XVA-Images auf XCP-ng |
+| [ISO-Uploads in Builds](/docs/components/iso-uploads) | Build-Werkzeuge laden ISOs in die XCP-HL ISO library des Hosts; Packer-Option `sr_iso_name` setzen |

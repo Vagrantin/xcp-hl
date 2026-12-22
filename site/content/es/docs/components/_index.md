@@ -160,3 +160,4 @@ XCP-hl utiliza un solo par de claves siguiendo el modelo de **clave maestra sin 
 | [xcp-ng-ce-iso](/docs/components/xcp-ng-ce-iso) | Ensamblado de la ISO, herramientas y flujo CI |
 | [xoa-hl](/docs/components/xoa-hl) | Xen Orchestra modificado (XOA-HL), construido y empaquetado como RPM |
 | [build-xoa-hl](/docs/components/build-xoa-hl) | Proceso Packer para construir la imagen XOA XVA en XCP-ng |
+| [Subida de ISO en los builds](/docs/components/iso-uploads) | Las herramientas de build suben las ISO a la XCP-HL ISO library del host; defina `sr_iso_name` en Packer |

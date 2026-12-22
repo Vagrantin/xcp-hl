@@ -175,3 +175,4 @@ are derived from it, one that signs the RPMs, one for the ISO.
 | [xcp-ng-ce-iso](/docs/components/xcp-ng-ce-iso) | ISO assembly, toolchain, CI workflow |
 | [xoa-hl](/docs/components/xoa-hl) | patched Xen Orchestra (XOA-HL), built and packaged as an RPM |
 | [build-xoa-hl](/docs/components/build-xoa-hl) | Packer pipeline building the XOA XVA image on XCP-ng |
+| [ISO uploads in builds](/docs/components/iso-uploads) | Build tools upload ISOs to the host's XCP-HL ISO library; set Packer's `sr_iso_name` |

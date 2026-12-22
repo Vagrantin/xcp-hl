@@ -116,7 +116,7 @@ XCP-hl のすべての成果物は **XCP-hl の GPG 鍵**で署名していま�
 
 XCP-ng は初期状態ではインストーラーの ISO を置く場所がありません。ISO SR は存在せず、作るにはパスを決め、ディレクトリを作り、`xe sr-create` を手で実行する必要があります。XCP-hl はこれを代わりに行います。
 
-**用意されるもの。** 新規インストール時に 20 GB のパーティションを確保し、`xcphl-iso` というラベルで ext4 にフォーマットして `/var/opt/xen/xcp-hl-iso` にマウントし、**XCP-hl ISO library** という名前の ISO SR として XAPI に登録します。Xen Orchestra からすぐ見えるので、ISO をアップロードし（*Import → Disk* で ISO SR を選択）、追加の設定なしにそこから VM を起動できます。
+**用意されるもの。** 新規インストール時に 20 GB のパーティションを確保し、`xcphl-iso` というラベルで ext4 にフォーマットして `/var/opt/xen/xcp-hl-iso` にマウントし、**XCP-HL ISO library** という名前の ISO SR として XAPI に登録します。Xen Orchestra からすぐ見えるので、ISO をアップロードし（*Import → Disk* で ISO SR を選択）、追加の設定なしにそこから VM を起動できます。
 
 **必要なディスク容量。** XCP-hl は **100 GB** のディスクを求めます。内訳はおおよそ次のとおりです。
 
