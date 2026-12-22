@@ -82,7 +82,7 @@ floppy from the library attached to a VM that started.
 
 | Tool | Setting |
 |---|---|
-| `xoa-vm-agent` in [Vagrantin/buildorchestration](https://github.com/Vagrantin/buildorchestration), which builds the published XOA-HL image | `SR_ISO_NAME` in its build.config (default `XCP-HL ISO library`; `""` sends ISOs to `SR_NAME`) |
+| `xoa-vm-agent` in [Vagrantin/buildorchestration](https://github.com/Vagrantin/buildorchestration), which builds the published XOA-HL image. From the agent release that includes [buildorchestration#52](https://github.com/Vagrantin/buildorchestration/pull/52) | `SR_ISO_NAME` in its build.config (default `XCP-HL ISO library`; `""` sends ISOs to `SR_NAME`) |
 
 A new tool that uploads ISOs to an XCP-hl host follows the same rule and
 documents its setting here.

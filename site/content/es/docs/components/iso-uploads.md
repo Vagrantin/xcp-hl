@@ -87,7 +87,7 @@ que arrancó.
 
 | Herramienta | Ajuste |
 |---|---|
-| `xoa-vm-agent` en [Vagrantin/buildorchestration](https://github.com/Vagrantin/buildorchestration), que construye la imagen XOA-HL publicada | `SR_ISO_NAME` en su build.config (predeterminado `XCP-HL ISO library`; `""` envía las ISO a `SR_NAME`) |
+| `xoa-vm-agent` en [Vagrantin/buildorchestration](https://github.com/Vagrantin/buildorchestration), que construye la imagen XOA-HL publicada. Desde la versión del agente que incluye [buildorchestration#52](https://github.com/Vagrantin/buildorchestration/pull/52) | `SR_ISO_NAME` en su build.config (predeterminado `XCP-HL ISO library`; `""` envía las ISO a `SR_NAME`) |
 
 Una herramienta nueva que sube ISO a un host XCP-hl sigue la misma regla y
 documenta su ajuste aquí.

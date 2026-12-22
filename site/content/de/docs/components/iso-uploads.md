@@ -88,7 +88,7 @@ wurden an eine VM angebunden, die startete.
 
 | Werkzeug | Einstellung |
 |---|---|
-| `xoa-vm-agent` in [Vagrantin/buildorchestration](https://github.com/Vagrantin/buildorchestration), das das veröffentlichte XOA-HL-Image baut | `SR_ISO_NAME` in seiner build.config (Standard `XCP-HL ISO library`; `""` schickt ISOs an `SR_NAME`) |
+| `xoa-vm-agent` in [Vagrantin/buildorchestration](https://github.com/Vagrantin/buildorchestration), das das veröffentlichte XOA-HL-Image baut. Ab der Agent-Version, die [buildorchestration#52](https://github.com/Vagrantin/buildorchestration/pull/52) enthält | `SR_ISO_NAME` in seiner build.config (Standard `XCP-HL ISO library`; `""` schickt ISOs an `SR_NAME`) |
 
 Ein neues Werkzeug, das ISOs auf einen XCP-hl-Host lädt, folgt derselben Regel
 und dokumentiert seine Einstellung hier.

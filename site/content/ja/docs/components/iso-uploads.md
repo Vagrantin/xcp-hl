@@ -84,7 +84,7 @@ XAPI 呼び出し（`other_config temp=temp` 付きの `VDI.create`、続いて
 
 | ツール | 設定 |
 |---|---|
-| [Vagrantin/buildorchestration](https://github.com/Vagrantin/buildorchestration) の `xoa-vm-agent`（公開されている XOA-HL イメージをビルドする） | build.config の `SR_ISO_NAME`（既定値 `XCP-HL ISO library`。`""` にすると ISO は `SR_NAME` に送られる） |
+| [Vagrantin/buildorchestration](https://github.com/Vagrantin/buildorchestration) の `xoa-vm-agent`（公開されている XOA-HL イメージをビルドする）。[buildorchestration#52](https://github.com/Vagrantin/buildorchestration/pull/52) を含むエージェントのリリース以降 | build.config の `SR_ISO_NAME`（既定値 `XCP-HL ISO library`。`""` にすると ISO は `SR_NAME` に送られる） |
 
 XCP-hl ホストに ISO をアップロードする新しいツールも同じルールに従い、その設定を
 ここに記載します。
