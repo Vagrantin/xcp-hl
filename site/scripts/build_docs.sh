@@ -54,6 +54,22 @@ if [[ "$latest_tag" =~ ^v[0-9]+\.[0-9]+-ce[0-9]+$ ]]; then
 else
   echo "WARNING: GitHub latest ISO release unavailable; showing the newest release-matrix row" >&2
 fi
+# Newest XOA-HL image and the XOA-hl.xva digest GitHub records for it (offline deploy guide).
+rm -f "$source_root/site/data/latest_xoa_image.yml"
+latest_xoa="$(curl -fsSL --retry 3 ${GITHUB_TOKEN:+-H "Authorization: Bearer $GITHUB_TOKEN"} \
+  https://api.github.com/repos/Vagrantin/build-xoa-hl/releases/latest 2>/dev/null \
+  | python3 -c '
+import json, sys
+release = json.load(sys.stdin)
+digest = next(a.get("digest") or "" for a in release["assets"] if a["name"] == "XOA-hl.xva")
+print(release["tag_name"], digest.removeprefix("sha256:"))' 2>/dev/null || true)"
+read -r xoa_tag xoa_sha256 <<< "$latest_xoa" || true
+if [[ "$xoa_tag" =~ ^xoa-image-[0-9]{8}-[0-9a-f]{7}$ && "$xoa_sha256" =~ ^[0-9a-f]{64}$ ]]; then
+  printf 'image_tag: "%s"\nsha256: "%s"\n' "$xoa_tag" "$xoa_sha256" > "$source_root/site/data/latest_xoa_image.yml"
+  echo "Latest XOA-HL image: $xoa_tag (sha256 $xoa_sha256)"
+else
+  echo "WARNING: latest XOA-HL image or digest unavailable; showing the newest matrix row without its SHA-256" >&2
+fi
 python3 "$source_root/site/scripts/check_translation_parity.py"
 manual_flags=()
 case "${XOA_PUBLICATION_MODE:-preview}" in

@@ -5,14 +5,14 @@ description: "Téléchargez l’image XOA-HL sur un autre ordinateur, partagez-l
 weight: 5
 translationKey: xoa-manual-offline-deploy
 translationStatus: reviewed
-sourceRevision: sha256:a3253d8e0064e8ff11516d8782be20a0b88df5b842911164d3369d929d40af2b
+sourceRevision: sha256:e9bea36508573ec9ec1cf68a6bb87c5fe718e71c1c5185bc955e8a242b10f28a
 glossaryTerms: ["appliance", "host", "sr", "vm", "xo-lite"]
 ---
 
 Suivez ce guide si l’hôte a une connexion Internet lente ou absente. Vous téléchargez une seule fois l’image XOA-HL sur un autre ordinateur, vous la partagez sur votre réseau local, puis vous la déployez depuis XO Lite avec **Custom URL**.
 
 {{< callout type="info" >}}
-**S’applique à** l’image `xoa-image-20261208-6bff115` (fichier `XOA-hl.xva`), XO Lite `xo-lite-ce-0.21.0-40.gad43fa2` et `xoa-proxy-0.1.3.2-74.gffd1e24` sur XCP-hl 8.3 (livrés ensemble dans v8.3-ce56 et v8.3-ce57). Testé sur un hôte de laboratoire le 2026-12-17 : l’hôte a téléchargé l’image depuis un serveur HTTP simple du réseau local, a créé la VM, et l’appliance a démarré et obtenu une adresse. Le formulaire XO Lite lui-même n’a pas servi pendant ce test. L’hôte de laboratoire utilisait `xoa-proxy-0.1.3.1-73.g1b44984`, dont le code est identique. D’autres versions peuvent différer.
+**S’applique à** l’image `xoa-image-20261208-6bff115` (fichier `XOA-hl.xva`), XO Lite `xo-lite-ce-0.21.0-40.gad43fa2` et `xoa-proxy-0.1.3.2-74.gffd1e24` sur XCP-hl 8.3 (livrés ensemble dans v8.3-ce56 et v8.3-ce57). Testé sur un hôte de laboratoire le 2026-12-17 : l’hôte a téléchargé l’image depuis un serveur HTTP simple du réseau local, a créé la VM, et l’appliance a démarré et obtenu une adresse. Le formulaire XO Lite lui-même n’a pas servi pendant ce test. L’hôte de laboratoire utilisait `xoa-proxy-0.1.3.1-73.g1b44984`, dont le code est identique. D’autres versions peuvent différer. Le lien de téléchargement de l’étape 1 donne toujours l’image publiée la plus récente, qui peut être plus récente que celle testée.
 {{< /callout >}}
 
 ## Pourquoi le choix par défaut a besoin d’Internet {#why}
@@ -29,17 +29,15 @@ Avec **Custom URL**, rien n’est récupéré sur Internet. L’hôte téléchar
 ## Avant de commencer {#before}
 
 - Un ordinateur avec accès à Internet, pour télécharger l’image une fois (environ 900 Mo).
-- Un ordinateur sur le même réseau que l’interface de gestion de l’hôte, avec Python 3 installé. Ce peut être le même ordinateur. Tout serveur web qui sert des fichiers simples en HTTP convient aussi.
+- Un ordinateur sur le même réseau que l’interface de gestion de l’hôte. Ce peut être le même ordinateur. Il lui faut un serveur web qui sert des fichiers simples en HTTP : ce guide utilise Python 3, mais vous pouvez en utiliser un autre.
 - Environ 20 Go libres sur le dépôt de stockage (SR) de l’hôte qui recevra l’appliance.
 - L’adresse e-mail et le mot de passe administrateur souhaités pour Xen Orchestra. XO Lite les transmet à l’appliance pendant le déploiement, comme avec le choix par défaut.
 - Le mot de passe `root` de l’hôte, pour XO Lite et pour une vérification facultative depuis le shell de l’hôte.
 
 ## 1. Télécharger l’image et la vérifier {#download}
 
-1. Sur un ordinateur avec accès à Internet, ouvrez les [versions de l’image XOA-HL](https://github.com/Vagrantin/build-xoa-hl/releases).
-2. Ouvrez la version la plus récente dont l’étiquette commence par `xoa-image-`. Téléchargez son fichier `XOA-hl.xva`. Gardez ce nom de fichier : l’hôte utilise l’extension `.xva` pour reconnaître le format de l’image.
-3. Sur la page de la version, copiez la valeur SHA-256 affichée à côté du fichier (`sha256:...`).
-4. Calculez la somme de contrôle de votre copie, puis comparez les deux valeurs :
+1. Sur un ordinateur avec accès à Internet, téléchargez [XOA-hl.xva]({{< latest-xoa-image url >}}) (image la plus récente, `{{< latest-xoa-image tag >}}`, environ 900 Mo). Gardez ce nom de fichier : l’hôte utilise l’extension `.xva` pour reconnaître le format de l’image.
+2. Calculez la somme de contrôle de votre copie :
 
    ```bash
    sha256sum XOA-hl.xva                          # Linux
@@ -47,17 +45,21 @@ Avec **Custom URL**, rien n’est récupéré sur Internet. L’hôte téléchar
    Get-FileHash .\XOA-hl.xva -Algorithm SHA256   # Windows PowerShell
    ```
 
-**Vérification :** les deux valeurs sont identiques. Pour `xoa-image-20261208-6bff115`, la valeur est `c6482402d41b7380428115cace8153305b3c51bcbf83c851dce15c94b82197d2`. Si elles diffèrent, téléchargez de nouveau le fichier.
+**Vérification :** le résultat est {{< latest-xoa-image sha256 >}}. S’il diffère, téléchargez de nouveau le fichier.
+
+Le lien et cette valeur sont mis à jour chaque jour vers l’image la plus récente. Les images plus anciennes se trouvent sur la page des [versions de l’image XOA-HL](https://github.com/Vagrantin/build-xoa-hl/releases), chacune avec sa propre valeur SHA-256.
 
 ## 2. Partager l’image sur votre réseau {#serve}
 
 1. Copiez `XOA-hl.xva` sur l’ordinateur du réseau de l’hôte, par exemple avec une clé USB.
 2. Placez-le dans un dossier qui ne contient rien d’autre. Le serveur web montre chaque fichier de ce dossier à tout le réseau.
-3. Ouvrez un terminal dans ce dossier et lancez un serveur web sur le port 8000 :
+3. Lancez un serveur web dans ce dossier, sur le port 8000. Nous proposons Python, car il est souvent déjà installé, mais vous pouvez utiliser tout serveur web qui sert des fichiers simples en HTTP. Avec Python, ouvrez un terminal dans ce dossier et lancez :
 
    ```bash
    python3 -m http.server 8000    # sous Windows : py -m http.server 8000
    ```
+
+   Avec un autre serveur web ou un autre port, adaptez l’URL de l’image et la vérification ci-dessous.
 
 4. Si l’ordinateur a un pare-feu, autorisez les connexions entrantes sur le port 8000 depuis votre réseau local uniquement.
 5. Notez l’adresse IP de cet ordinateur, par exemple `192.168.1.50`. L’URL de votre image est alors `http://192.168.1.50:8000/XOA-hl.xva`. Utilisez l’adresse IP plutôt qu’un nom, car l’hôte ne résout pas forcément les noms locaux.

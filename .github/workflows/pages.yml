@@ -87,6 +87,8 @@ jobs:
           # and legacy alias stub inherits that scheme. The production address
           # is deliberate: https on the custom domain.
           DOCS_BASE_URL: https://www.xcp-hl.org
+          # Authenticated GitHub API reads for the latest ISO and XOA image.
+          GITHUB_TOKEN: ${{ github.token }}
         run: site/scripts/build_docs.sh "${DOCS_BASE_URL%/}/" _site
 
       - name: Check generated changelog

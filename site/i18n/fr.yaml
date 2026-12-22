@@ -53,3 +53,4 @@ releaseMatrixAmbiguousAssets: "Plusieurs images ; aucun fichier canonique enregi
 releaseMatrixLegacyIso: "Anciennes versions ISO"
 releaseMatrixLegacyNote: "Ces premières versions conservent leurs noms historiques. Les identités RPM et les numéros de build installés n’ont pas été retrouvés."
 releaseMatrixReleaseFiles: "Fichiers publiés"
+xoaImageReleaseSha256: "la valeur SHA-256 affichée à côté de XOA-hl.xva sur la page de la version"
