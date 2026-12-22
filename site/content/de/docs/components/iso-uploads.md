@@ -51,10 +51,13 @@ xe vdi-list sr-name-label="XCP-HL ISO library" params=uuid,name-label,virtual-si
 xe vdi-destroy uuid=<uuid>
 ```
 
-Wurde das PBD der Bibliothek ohne Neustart getrennt und wieder verbunden, ist
-die Partition nicht eingehängt (siehe [ISO-Speicher](/docs/features#iso-storage)),
-und ein Upload landete im Root-Dateisystem von dom0. Führen Sie auf so einem
-Host vor einem Build `mountpoint /var/opt/xen/xcp-hl-iso` aus.
+Ist die Partition der Bibliothek nicht eingehängt, zeigt XAPI das SR weiter
+als angebunden und meldet die Größe des Root-Dateisystems von dom0, ein Upload
+landet dann auf der Root-Platte. [ISO-Speicher](/docs/features#iso-storage)
+nennt ein ohne Neustart neu verbundenes PBD als eine Ursache; mit
+`xcp-hl-release-0.0.5-5` blieb die Partition bei einem einfachen
+`xe pbd-unplug` und `xe pbd-plug` eingehängt (2026-12-22). Im Zweifel vor einem
+Build `mountpoint /var/opt/xen/xcp-hl-iso` ausführen.
 
 ## Packer: `sr_iso_name` setzen {#packer}
 
@@ -77,12 +80,12 @@ Das Plugin sucht einen wiederverwendbaren Datenträger (`iso_name`) über sein
 Label auf allen SRs, ein Datenträger in der Bibliothek wird also genauso
 gefunden wie einer auf `Local storage`.
 
-Am 2026-12-22 wurden die XAPI-Aufrufe von Plugin v0.11.4 auf einem
-XCP-hl-Host mit `xcp-hl-release-0.0.5-5` nachgespielt: `VDI.create` mit
-`other_config temp=temp`, dann `import_raw_vdi`. Das ISO kam unverändert in
-der Bibliothek an, das Kennzeichen `temp=temp` und ein umbenanntes Label
-überstanden einen `SR.scan`, und eine CD und eine Diskette aus der Bibliothek
-wurden an eine VM angebunden, die startete.
+Am 2026-12-22 legte auf einem XCP-hl-Host mit `xcp-hl-release-0.0.5-5` ein
+echter Packer-Lauf mit Plugin v0.11.4 das ISO und eine `floppy_files`-Diskette
+in die Bibliothek (gleiche sha256) und nur den VM-Datenträger auf
+`Local storage`. Mit umbenannter Bibliothek legte derselbe Lauf alle drei auf
+`Local storage`. Das Kennzeichen `temp=temp` und ein umbenanntes Label
+überstehen einen `SR.scan`.
 
 ## Werkzeuge, die der Regel folgen {#tools}
 

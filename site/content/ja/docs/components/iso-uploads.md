@@ -49,11 +49,13 @@ xe vdi-list sr-name-label="XCP-HL ISO library" params=uuid,name-label,virtual-si
 xe vdi-destroy uuid=<uuid>
 ```
 
-ライブラリの PBD を再起動せずに外して付け直した場合、パーティションはマウント
-されていません（[ISO ストレージ](/docs/features#iso-storage)を参照）。この状態で
-アップロードすると dom0 のルートファイルシステムに書き込まれます。そのような
-ホストでは、ビルドの前に `mountpoint /var/opt/xen/xcp-hl-iso` を実行して
-ください。
+ライブラリのパーティションがマウントされていない場合でも、XAPI は SR を接続済みと
+表示し、dom0 のルートファイルシステムのサイズを報告します。このときアップロードは
+ルートディスクに書き込まれます。[ISO ストレージ](/docs/features#iso-storage)は原因の
+一つとして再起動なしの PBD の付け直しを挙げていますが、`xcp-hl-release-0.0.5-5` では
+単純な `xe pbd-unplug` と `xe pbd-plug` でパーティションはマウントされたままでした
+（2026-12-22）。迷ったときは、ビルドの前に `mountpoint /var/opt/xen/xcp-hl-iso` を
+実行してください。
 
 ## Packer: `sr_iso_name` を設定する {#packer}
 
@@ -74,11 +76,11 @@ xe vdi-destroy uuid=<uuid>
 プラグインは再利用するディスク（`iso_name`）をすべての SR でラベルから探すので、
 ライブラリにあるディスクも `Local storage` にあるディスクと同じように見つかります。
 
-2026-12-22 に、`xcp-hl-release-0.0.5-5` の XCP-hl ホストでプラグイン v0.11.4 の
-XAPI 呼び出し（`other_config temp=temp` 付きの `VDI.create`、続いて
-`import_raw_vdi`）を再現しました。ISO はそのままの内容でライブラリに入り、
-`temp=temp` の目印と変更したラベルは `SR.scan` の後も残り、ライブラリの CD と
-フロッピーを接続した VM が起動しました。
+2026-12-22 に、`xcp-hl-release-0.0.5-5` の XCP-hl ホストで、プラグイン v0.11.4 を
+使った実際の Packer 実行が ISO と `floppy_files` のフロッピーをライブラリに置き
+（sha256 は同一）、`Local storage` には VM ディスクだけを置きました。ライブラリの名前を
+変えた状態では、同じ実行が 3 つすべてを `Local storage` に置きました。`temp=temp` の
+目印と変更したラベルは `SR.scan` の後も残ります。
 
 ## このルールに従うツール {#tools}
 

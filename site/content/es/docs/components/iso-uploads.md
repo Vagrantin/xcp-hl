@@ -50,11 +50,13 @@ xe vdi-list sr-name-label="XCP-HL ISO library" params=uuid,name-label,virtual-si
 xe vdi-destroy uuid=<uuid>
 ```
 
-Si el PBD de la biblioteca se desconectó y se volvió a conectar sin reiniciar,
-la partición no está montada (consulte
-[Almacenamiento ISO](/docs/features#iso-storage)) y una subida acabaría en
-el sistema de archivos raíz del dom0. En ese host, ejecute
-`mountpoint /var/opt/xen/xcp-hl-iso` antes de un build.
+Si la partición de la biblioteca no está montada, XAPI sigue mostrando el SR
+como conectado e indica el tamaño del sistema de archivos raíz del dom0, así
+que una subida acaba en el disco raíz. [Almacenamiento ISO](/docs/features#iso-storage)
+cita como causa un PBD reconectado sin reiniciar; con `xcp-hl-release-0.0.5-5`,
+un simple `xe pbd-unplug` seguido de `xe pbd-plug` dejó la partición montada
+(2026-12-22). En caso de duda, ejecute `mountpoint /var/opt/xen/xcp-hl-iso`
+antes de un build.
 
 ## Packer: definir `sr_iso_name` {#packer}
 
@@ -76,12 +78,12 @@ El plugin busca un disco para reutilizar (`iso_name`) por su etiqueta en todos
 los SR, así que un disco que ya está en la biblioteca se encuentra igual que
 uno en `Local storage`.
 
-El 2026-12-22 se repitieron las llamadas XAPI del plugin v0.11.4 en un host
-XCP-hl con `xcp-hl-release-0.0.5-5`: `VDI.create` con
-`other_config temp=temp` y luego `import_raw_vdi`. La ISO llegó intacta a la
-biblioteca, el marcador `temp=temp` y una etiqueta renombrada sobrevivieron a
-un `SR.scan`, y un CD y un disquete de la biblioteca se conectaron a una VM
-que arrancó.
+El 2026-12-22, en un host XCP-hl con `xcp-hl-release-0.0.5-5`, una ejecución
+real de Packer con el plugin v0.11.4 puso la ISO y un disquete `floppy_files`
+en la biblioteca (mismo sha256), y solo el disco de la VM en `Local storage`.
+Con la biblioteca renombrada, la misma ejecución puso los tres en
+`Local storage`. El marcador `temp=temp` y una etiqueta renombrada sobreviven a
+un `SR.scan`.
 
 ## Herramientas que siguen la regla {#tools}
 

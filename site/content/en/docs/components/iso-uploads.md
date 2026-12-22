@@ -48,10 +48,12 @@ xe vdi-list sr-name-label="XCP-HL ISO library" params=uuid,name-label,virtual-si
 xe vdi-destroy uuid=<uuid>
 ```
 
-If the library's PBD was unplugged and plugged back without a reboot, the
-partition is not mounted (see [ISO storage](/docs/features#iso-storage)) and
-an upload would land on the dom0 root filesystem. Run
-`mountpoint /var/opt/xen/xcp-hl-iso` on such a host before a build.
+If the library's partition is not mounted, XAPI still shows the SR as
+attached and reports the size of the dom0 root filesystem, so an upload lands
+on the root disk. [ISO storage](/docs/features#iso-storage) names a PBD replug
+without a reboot as one cause; on `xcp-hl-release-0.0.5-5` a plain
+`xe pbd-unplug` and `xe pbd-plug` kept the partition mounted (2026-12-22).
+When in doubt, run `mountpoint /var/opt/xen/xcp-hl-iso` before a build.
 
 ## Packer: set `sr_iso_name` {#packer}
 
@@ -72,11 +74,11 @@ the pool's default SR. Always write the resolved name.
 The plugin finds a disk to reuse (`iso_name`) by its label on every SR, so a
 disk already in the library is found like one on `Local storage`.
 
-On 2026-12-22 the XAPI calls of plugin v0.11.4 were replayed on an XCP-hl host
-with `xcp-hl-release-0.0.5-5`: `VDI.create` with `other_config temp=temp`,
-then `import_raw_vdi`. The ISO landed in the library byte for byte, the
-`temp=temp` marker and a renamed label survived an `SR.scan`, and a CD and a
-floppy from the library attached to a VM that started.
+On 2026-12-22, on an XCP-hl host with `xcp-hl-release-0.0.5-5`, a real Packer
+run with plugin v0.11.4 put the ISO and a `floppy_files` floppy in the library
+(same sha256) and only the VM disk on `Local storage`. With the library
+renamed, the same run put all three on `Local storage`. The `temp=temp` marker
+and a renamed label survive an `SR.scan`.
 
 ## Tools that follow the rule {#tools}
 
