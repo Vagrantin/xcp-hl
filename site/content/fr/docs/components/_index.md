@@ -178,3 +178,4 @@ une pour les RPM, une pour l'ISO.
 | [xcp-ng-ce-iso](/docs/components/xcp-ng-ce-iso) | Assemblage de l'ISO, chaîne d'outils, workflow de CI |
 | [xoa-hl](/docs/components/xoa-hl) | Xen Orchestra modifié (XOA-HL), construit et empaqueté en RPM |
 | [build-xoa-hl](/docs/components/build-xoa-hl) | Chaîne Packer qui construit l'image XVA de XOA sur XCP-ng |
+| [Envoi des ISO pendant les builds](/docs/components/iso-uploads) | Les outils de build envoient les ISO dans la XCP-HL ISO library de l'hôte ; renseigner `sr_iso_name` dans Packer |

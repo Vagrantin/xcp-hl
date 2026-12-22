@@ -151,7 +151,7 @@ and creating one means picking a path, making a directory and running
 
 **What you get.** A fresh install reserves a 20 GB partition, formats it
 ext4 with the label `xcphl-iso`, mounts it at `/var/opt/xen/xcp-hl-iso` and
-registers it with XAPI as an ISO SR named **XCP-hl ISO library**. It shows
+registers it with XAPI as an ISO SR named **XCP-HL ISO library**. It shows
 up in Xen Orchestra straight away, so you can upload an ISO
 (*Import → Disk*, selecting the ISO SR) and boot a VM from it with no extra setup.
 

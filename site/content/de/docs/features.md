@@ -116,7 +116,7 @@ Die öffentliche Schlüsseldatei enthält beide Signatur-Unterschlüssel. Ein ei
 
 Direkt nach der Installation bietet XCP-ng keinen Ablageort für Installations-ISOs: Es gibt kein ISO-SR, und seine Erstellung erfordert die manuelle Auswahl eines Pfads, das Anlegen eines Verzeichnisses und `xe sr-create`. XCP-hl übernimmt das für Sie.
 
-**Was Sie erhalten.** Eine Neuinstallation reserviert eine Partition mit 20 GB, formatiert sie mit ext4 und dem Label `xcphl-iso`, hängt sie unter `/var/opt/xen/xcp-hl-iso` ein und registriert sie in XAPI als ISO-SR namens **XCP-hl ISO library**. Es erscheint sofort in Xen Orchestra. Sie können ein ISO hochladen (*Import → Disk*, ISO-SR auswählen) und ohne weitere Einrichtung eine VM davon starten.
+**Was Sie erhalten.** Eine Neuinstallation reserviert eine Partition mit 20 GB, formatiert sie mit ext4 und dem Label `xcphl-iso`, hängt sie unter `/var/opt/xen/xcp-hl-iso` ein und registriert sie in XAPI als ISO-SR namens **XCP-HL ISO library**. Es erscheint sofort in Xen Orchestra. Sie können ein ISO hochladen (*Import → Disk*, ISO-SR auswählen) und ohne weitere Einrichtung eine VM davon starten.
 
 **Datenträgeranforderung.** XCP-hl sieht einen Datenträger mit **100 GB** vor, der ungefähr so aufgeteilt wird:
 

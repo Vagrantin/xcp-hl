@@ -160,3 +160,4 @@ XCP-hl は、**オフラインのマスターキーとサブキー**という形
 | [xcp-ng-ce-iso](/docs/components/xcp-ng-ce-iso) | ISO の組み立て、ツールチェーン、CI のワークフロー |
 | [xoa-hl](/docs/components/xoa-hl) | 手を入れた Xen Orchestra（XOA-HL）。ビルドして RPM にパッケージ化 |
 | [build-xoa-hl](/docs/components/build-xoa-hl) | XCP-ng 上で XOA の XVA イメージを作る Packer のパイプライン |
+| [ビルドでの ISO アップロード](/docs/components/iso-uploads) | ビルドツールは ISO をホストの XCP-HL ISO library にアップロードする。Packer の `sr_iso_name` を設定する |
